@@ -56,7 +56,7 @@ _Branch label._ A branch label is a marker that is used to match up landmarks. F
 
     html = Spark.attachEvents({ ... event map ...}, html)
 
-Attach some events to a region of HTML. The format of the event map is similar to that used elsewhere in Meteor: {'click .item1, click .item2': function (event, landmark) { ... } }. The arguments to the event handler are:
+Attach some events to a region of HTML. The format of the event map is similar to that used elsewhere in Meteor: {'click .item1, click .item2': function (event, landmark) { ... } }. (The values may be arrays of functions instead of a single function, too.) The arguments to the event handler are:
 
 event: a cross-browser-normalized description of the event. The event is normalized roughly to the HTML5 spec.
 landmark: the nearest landmark enclosing the event annotation (not the nearest landmark enclosing the node where the event occurred.)
