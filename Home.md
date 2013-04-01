@@ -41,7 +41,7 @@ Here are drafts of docs that haven't made it into http://docs.meteor.com yet.  Y
 
 ### Community Packages
 
-There is a small but growing list of community-created packages on [Atmosphere](https://atmosphere.meteor.com/).  These are packages that have been created with [Meteorite](https://github.com/possibilities/meteorite).
+There are over 180 community-created packages on [Atmosphere](https://atmosphere.meteor.com/).  These are packages that have been created with [Meteorite](https://github.com/possibilities/meteorite).
 
 ### Meteor Blogs
 
