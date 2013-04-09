@@ -48,6 +48,8 @@ Unfortunately, since `Template.myTemplate` is a function object as well as a pla
 
 Avoid naming a helper `name`, `length`, `arity`, `arguments`, `caller`, `call`, or `apply` (to name a few).  Only helpers have this problem; you can call the properties of your data context object whatever you want.
 
+The `Template.foo.helpers({})` syntax does not have this problem: you can create a helper called `name` this way.
+
 ### Expressions with Dots
 
 Handlebars allows expressions of the form `{{foo.bar}}`, which in the basic case means `data.foo.bar`.  With function/value coercion (see next section), it can also mean `data.foo.bar()`, `data.foo().bar`, or `data.foo().bar()`.  If there exists a helper `foo`, the helper is called instead to evalute the first segment of the expression.  Multi-segment expressions can take arguments, as in `{{foo.bar baz}}`, where `baz` will be passed as an argument to `bar` (though only if `bar` is a function).
