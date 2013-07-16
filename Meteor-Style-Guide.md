@@ -287,3 +287,7 @@ However, this is just a guideline. You should do whatever will make life easiest
 ## Error objects
 
 All errors that are thrown or passed to callbacks should all be instances of `Error`. They should not be instances of `Meteor.Error` unless they are errors meant to go over the wire via DDP. That is, only use a `Meteor.Error` to specifically tell the client something, not to indicate a programming error or an unexpected condition in common code.
+
+## Future objects
+
+In any *package* code, when calling the `return` and `throw` methods on `Future` objects, always call them using the `fut['return']()` syntax instead of `fut.return()`, so that if the code ends up in a shared-between-server-and-client file, it doesn't fail to parse on old browsers.  (It's OK to use the simpler syntax in code in the `tools` directory.)
