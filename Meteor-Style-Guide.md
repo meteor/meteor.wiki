@@ -291,3 +291,13 @@ All errors that are thrown or passed to callbacks should all be instances of `Er
 ## Future objects
 
 In any *package* code, when calling the `return` and `throw` methods on `Future` objects, always call them using the `fut['return']()` syntax instead of `fut.return()`, so that if the code ends up in a shared-between-server-and-client file, it doesn't fail to parse on old browsers.  (It's OK to use the simpler syntax in code in the `tools` directory.)
+
+## Deprecated code and backwards compatibility
+
+When making breaking changes to Meteor, we try to preserve backwards compatibility when feasible. For example, if we rename a function, we also keep the old name available. When doing this, mark any backwards-compatibility code with a comment like:
+
+    // XXX COMPAT WITH 0.6.4
+
+where 0.6.4 is the last release which had the old behavior. (Ignore patch releases like 0.6.4.1, which generally should not change any interfaces.)
+
+In addition, when feasible (eg, aliasing a function name), put the backwards compatibility code in a file called `deprecated.js` in the package.
