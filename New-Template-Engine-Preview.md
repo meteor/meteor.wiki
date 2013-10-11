@@ -1,4 +1,7 @@
 * Certain things are known not to work. These include TEXTAREA and SELECT tags.
+* Mostly backwards compatible
+* First preview release! Some rough edges, give us feedback!
+* YMMV. If you have a large app you'll likely hit some issues.
 
 ### Fine-grained updates
 * No more patching
