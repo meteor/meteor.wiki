@@ -2,6 +2,7 @@
 * Mostly backwards compatible
 * First preview release! Some rough edges, give us feedback!
 * YMMV. If you have a large app you'll likely hit some issues.
+* `{{> loginButtons}}` instead of `{{loginButtons}}`
 
 ### Fine-grained updates
 * No more patching
@@ -17,10 +18,11 @@
 ### `Meteor.render` has been removed
 * Instead, use `UI.render` and `UI.insert`
 
-### `{{...}}` walks up the template tree for fields or helpers 
+### `{{foo}}` walks up the template tree for fields or helpers 
+* `{{..}}` is no longer available. The implementation in Spark didn't adhere to the Handlebars spec.
 
 ### Spark has been removed
-### Custom block helpers now invoke templates
+### Custom block helpers now invoke templates or functions
 * `{{> content}}`, {{> elseContent}}
 
 ### Rendered callback has new semantics
