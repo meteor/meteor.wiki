@@ -16,16 +16,14 @@ The following sections, listed here, explain the major changes in Stage I of Met
 * Rendered callback has new semantics
 * Events use jQuery
 
-For the adventurous user, you can play with the current work-in-progress version of the code on the "meteorui" branch, but expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
+For the adventurous user, you can play with the current work-in-progress version of the code on the "shark" branch, or by using the "rendering-preview-0" release (run your app with `meteor --release rendering-preview-0`). Expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
 
 
 ### No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
 
 Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape various consequences of the old rendering model, these directives have all been removed.
 
-XXX Actually, we should probably make them no-ops for a bit first.
-
-The new rendering model doesn't replace a template when its data changes, it just replaces its parts, like text nodes and element attributes.  This approach is not only more efficient, it means that DOM elements generally remain in place as long their parent elements and templates are not removed by an `#if`, an `#each`, or other conditional logic.  Even if a template's data context changes, or its parent's data context, or an attribute on an enclosing element, the changes are reactively propagated to where they affect the DOM, rather than causing whole parts of the DOM to replaced as before.  Structural changes to the DOM or template hierarchy are only made when a clear reason exists, and you can expect criticial elements such as text fields and videos to be automatically preserved.
+The new rendering model doesn't replace a template when its data changes, it just replaces its parts, like text nodes and element attributes.  This approach is not only more efficient, it means that DOM elements generally remain in place as long their parent elements and templates are not removed by an `#if`, an `#each`, or other conditional logic.  Even if a template's data context changes, or its parent's data context, or an attribute on an enclosing element, the changes are reactively propagated to where they affect the DOM, rather than causing whole parts of the DOM to replaced as before.  Structural changes to the DOM or template hierarchy are only made when a clear reason exists, and you can expect critical elements such as text fields and videos to be automatically preserved.
 
 
 ### New Template Parser
@@ -41,8 +39,6 @@ Precompilation.  The Spacebars compiler generates simple procedural code that ca
 Syntax extensions.  Handlebars syntax is extremely minimal, and we foresee adding some additional well-chosen extensions over time.  (We will also implement the top features of current Handlebars that are missing from Meteor, like `#each` that supports objects and lets you access the current index or key.)
 
 Future pluggable template engines.  Having our own template parser marks a shift from trying to support existing template languages with only minor code changes.  It's become clear over time how much value comes from a great reactive templating experience, and our top priority in that area is figuring out what that looks like even if it's not possible to do using existing string-based template engines.  The good news, if you're a fan of other styles of template language, is that the long-term story actually just got better.  The interface between the Spacebars and Meteor UI packages opens the door for first-class pluggable template systems by providing a compilation target for third-party template compilers.
-
-XXX We really need to link to a Spacebars wiki page here, to catch the long tail of changes and replace Handlebars and our old wiki page as the main reference for what features we support, where you can put different stache tags, etc.  I've started it.
 
 
 ### `Template.foo` is not a function and does not return a string
@@ -77,7 +73,31 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
 
   Template inclusions now search the namespace of helpers and data for template objects, so it's easy to programmatically choose which template to use.  This is a powerful feature, and will allow patterns like assigning one template as a helper of another so that it can be overridden.
 
-2. Helper calculates how to wrap a template.
+2. Helper calculates which template to display, passing a data context to the template.
+
+  Old:
+
+  ```
+  {{{post}}}
+
+  Template.foo.post = function () {
+    return Template[this.postName]({foo: "bar"});
+  }
+  ```
+
+  New:
+
+  ```
+  {{> post}}
+
+  Template.foo.post = function () {
+    return Template[this.postName].withData({foo: "bar"});
+  }
+  ```
+
+XXX==stop here===
+
+3. Helper calculates how to wrap a template.
 
   Suppose you want to define a block helper `maybeDiv`:
 
