@@ -12,7 +12,7 @@ The following sections, listed here, explain the major changes in the new templa
 * [New Template Parser](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-template-parser)
 * [`Template.foo` is not a function and does not return a string](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#templatefoo-is-not-a-function-and-does-not-return-a-string)
 * [`Meteor.render` has been removed](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#meteorrender-has-been-removed)
-* [No more `{{..}}`](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#no-more--)
+* [No more `{{..}}`](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#no-more-)
 * [New pattern for defining custom block helpers](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers)
 * [Events use jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#events-use-jquery)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
