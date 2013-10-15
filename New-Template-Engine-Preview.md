@@ -106,29 +106,7 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   }
   ```
 
-3. Helper calculates how to wrap a template.
-
-  Suppose you want to define a block helper `maybeDiv`:
-
-  ```
-  {{#maybeDiv isBlock=true}}
-    ... content ...
-  {{/maybeDiv}}
-  ```
-
-  If the argument `isBlock` is `true`, a `div` wrapper element is used, and if it's `false`, no wrapper element is used.
-
-  We can now implement this block helper using a template, which would look something like:
-
-  ```
-  <template name="maybeDiv">
-    {{#if isBlock}}
-      <div>{{> content}}</div>
-    {{else}}
-      {{> content}}
-    {{/if}}
-  </template>
-  ```
+3. Helper calculates how to wrap a template.  See section 'New pattern for defining custom block helpers' below.
 
 4. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
 
@@ -169,10 +147,6 @@ Here are examples of the two ways to define custom block helpers.
 
 1. Defining `{{#ifEven}}` as a template:
 
-  Within templates that are used as block helpers, use `{{> content}}`
-  and `{{> elseContent}}` to insert the main or else contents passed
-  to your helper.
-
   Definition:
   ```
   <template name="ifEven">
@@ -197,37 +171,46 @@ Here are examples of the two ways to define custom block helpers.
   {{/if}}
   ```
 
-  When defining a block helper as a template, there is no way to access positional
-  arguments.
+  Within templates that are used as block helpers, use `{{> content}}`
+  and `{{> elseContent}}` to insert the main or else contents passed
+  to your helper. When defining a block helper as a template, there is
+  no way to access positional arguments.
 
 2. Defining `{{#maybeDiv}}` as a helper returning a template:
 
+  This block helper accepts one boolean positional argument. If it evaluates
+  to `true`, a `div` wrapper element is used. Otherwise, no wrapper element
+  is used.
+
   Definition:
   ```
-  <template name="_wrapInDiv">
+  <template name="_maybeDiv_wrapInDiv">
     <div>
       {{> content}}
     </div>
   </template>
 
-  <template name="_noop">
+  <template name="_maybeDiv_noop">
     {{> content}}
   </template>
 
-  Handlebars.registerHelper('maybeDiv', function (inDiv) {
-    if (inDiv)
-      return Template._wrapInDiv;
+  Handlebars.registerHelper('maybeDiv', function (isBlock) {
+    if (isBlock)
+      return Template._maybeDiv_wrapInDiv;
     else
-      return Template._noop;
+      return Template._maybeDiv_noop;
   });
   ```
 
   Usage:
   ```
-  {{#maybeDiv trueOrFalse}}
+  {{#maybeDiv true}}
     contents
   {{/maybeDiv}}
   ```
+
+  Components defined as helper functions accept any number of positional arguments,
+  with an additional final `options` argument with any keyword arguments (if they exist).
 
 Today's templates are a special case of tomorrow's components, and
 it's super useful to be able to invoke a component and also pass a
