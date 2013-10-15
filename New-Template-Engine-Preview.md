@@ -1,6 +1,6 @@
 The first stage of "Meteor UI" is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This email describes the major changes to expect in the first stage, landing in the next month or two.
 
-This preview includes a brand-new template parser and replaces Spark with a new rendering system.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping higher parts of the UI stack mostly the same.  For example, we're holding back on some major improvements to the Template API, including events, helpers, template instances, and callbacks, in order to keep the syntax the same for Stage I (except where noted below, notably the rendered callback).
+This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping higher parts of the UI stack mostly the same.  For example, we're holding back on some major improvements to the Template API, including events, helpers, template instances, and callbacks, in order to keep the syntax the same for Stage I (except where noted below, notably the rendered callback).
 
 The following sections, listed here, explain the major changes in the new template engine:
 
@@ -15,7 +15,7 @@ The following sections, listed here, explain the major changes in the new templa
 * [Events use jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#events-use-jquery)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
-For the adventurous user, you can play with the current work-in-progress version of the code on the "shark" branch, or with the "rendering-preview-0" release (run your app with `meteor --release template-engine-preview-0`). Expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps and packages.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
+For the adventurous user, you can play with the current work-in-progress version of the code on the "shark" branch, or with the "template-engine-preview-0" release (run your app with `meteor --release template-engine-preview-0`). Expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps and packages.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
 
 ### Current known limitations to be resolved prior to release
 
