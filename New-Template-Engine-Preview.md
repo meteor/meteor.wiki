@@ -4,7 +4,7 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 
 The following sections, listed here, explain the major changes in the new template engine:
 
-* [Fine-grained updates that play nicely with jQuery](#fine-grained-updates-that-play-nicely-with-jquery)
+* [Fine-grained updates that play nicely with jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#fine-grained-updates-that-play-nicely-with-jquery)
 * No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 * New Template Parser
