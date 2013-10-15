@@ -95,14 +95,12 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   }
   ```
 
-XXX==stop here===
-
 3. Helper calculates how to wrap a template.
 
   Suppose you want to define a block helper `maybeDiv`:
 
   ```
-  {{#maybeDiv isBlock}}
+  {{#maybeDiv isBlock=true}}
     ... content ...
   {{/maybeDiv}}
   ```
@@ -113,7 +111,7 @@ XXX==stop here===
 
   ```
   <template name="maybeDiv">
-    {{#if arg}}
+    {{#if isBlock}}
       <div>{{> content}}</div>
     {{else}}
       {{> content}}
@@ -121,59 +119,24 @@ XXX==stop here===
   </template>
   ```
 
-  XXX the name `arg` and the issue of how data contexts work here haven't been finalized, but the idea is that `content` and maybe `arg` are properties that all templates have.  We could also introduce special names like `@arg` when appropriate.
-
-  If you want to drop down to the string level for some reason, there's the low-level "render buffer" API, which looks something like:
-
-  ```
-  maybeDiv = UI.Component.extend({
-    render: function (buf) {
-      if (this.arg)
-        buf.write("<div>");
-
-      buf.write(this.content);
-
-      if (this.arg)
-        buf.write("</div>");
-    }
-  });
-  ```
-
-  This API will not be documented as part of Stage I.  It should be rare that it's useful to use instead of a template.  There's no significant difference in the level of performance or element preservation between the two examples.  Reactive dependencies in `render` will cause a full re-render of the entire template and its sub-templates, while the template compiler simply doesn't generate code with non-isolated reactive dependencies that would cause such a re-render.  The bottom line is that any additional expressive power of writing a `render` method comes with the cost of falling back to a full re-render.
-
-3. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
+4. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
 
 
 ### `Meteor.render` has been removed
 
 `Meteor.render` was a thin wrapper around `Spark.render` and used the old string-based paradigm.
 
-The most common use of `Meteor.render` was for inserting some reactive Meteor UI content into an existing document.  You'll be able to do this using a new API that looks like:
+The most common use of `Meteor.render` was for inserting some reactive Meteor UI content into an existing document.  At present, this is the API used to achieve this:
 
 ```
-UI.insert(Template.foo, document.body)
+UI.insert(UI.render(Template.foo), document.body)
 
-UI.insert(Template.bar, parentNode, beforeNode)
+UI.insert(UI.render(Template.bar), parentNode, beforeNode)
 
-UI.insert(Template.baz.extend({data: myData}), containerDiv)
+UI.insert(UI.render(Template.baz.withData(myData)), containerDiv)
 ```
 
-In other words, `UI.insert` instantiates a template and adds it as a child of some element in the DOM.
-
-The reason Meteor UI doesn't have a simple way to create and return a document fragment, which you can then add to the document yourself, is that Meteor UI prefers to know when a template acquires a parent element.  For example, it attaches event handlers at that time.
-
-
-### Spark has been removed
-
-It should be clear from the above sections that Meteor UI's internals work very differently from Spark, Meteor's previous rendering system.
-
-In Spark, rendering a template produced an annotated string of HTML, and updating a template required replacing it with a new string of annotated HTML.  This approach traced back to the idea, "templates are (just) functions," which dates back to the very beginning of Meteor, and fits with how traditional, server-side template engines work.  The main problem with this in a reactive setting was that replacing an entire template is too coarse an operation, even with Spark's match-and-patch algorithm (which required hints from the "preserve" directive and internally from the template engine, sometimes throwing mysterious errors like "Duplicate landmark").  Spark had to do a lot of work after receiving a chunk of annotated HTML to analyze the structure and update the DOM in a reasonable way.
-
-Meteor UI maintains the tree of template instances (soon: component instances) in a much more explicit way, and gives each template ownership of its own DOM and responsibility for updating it.  The advantages of this model will become more and more clear as time goes on, with features like resuable widgets and animations.
-
-The Spark API is therefore no longer available for use in conjunction with templating.
-
-XXX We could still let people use Spark stand-alone in the name of back-compat, but they can create their own stand-alone Spark package if they *really* need to.  Most people probably shouldn't be using Spark.
+In other words, `UI.render` instantiates a template and `UI.insert` adds it as a child of some element in the DOM.
 
 
 ### Custom block helpers now invoke templates
@@ -182,24 +145,12 @@ If you've defined any custom block helpers (those besides the built-in `#if`, `#
 
 Today's templates are a special case of tomorrow's components, and it's super useful to be able to invoke a component and also pass a block a content.  The component may simply render the content with some behavior attached (like events), or enclosed in a wrapper element, or it may display the content conditionally or in a loop.
 
-
-### Block helpers no longer allow a "nested" helper
-
-Meteor has long supported a special extension to Handlebars block-helper syntax, allowing you to nest a second helper in the tag.  For example:
-
-* From the docs: `{{#if isLeague "junior"}}`
-* `{{#if equal a b}}`
-
-This syntax is discontinued in the new parser.  It was never very elegant, but it is certainly expressive.  We plan to address these cases by introducing inline expressions into tags, in the style of Ractive.
-
-XXX Link to a particular article where Rich explains why templates should have a little logic.
+XXX explain that block helpers can be templates or functions
 
 
 ### Rendered callback has new semantics
 
 The `rendered` callback now only fires once per template instance, when the template is first rendered.  Template instances are never re-rendered in the new rendering model.  We expect this to greatly simplify dealing with the `rendered` callback!
-
-(In the future, components with custom rendering may receive multiple `rendered` callbacks in their lifetime, but only when they are completely re-rendered from scratch due to an invalidated dependency of their rendering code.)
 
 
 ### Events use jQuery
@@ -210,7 +161,7 @@ The broader story is that there is some kernel of DOM compatibility code that ev
 
 If you don't use jQuery and are concerned about having a dependency on it, we are defining a "DOM backend" connector interface between Meteor and jQuery that will allow other libraries such as Zepto, or something even smaller, to play the same role.  As for today, there are suitable builds of jQuery starting at 17K on the wire, depending on whether you need IE 8 support and whether you want jQuery's extended selector syntax.  This is small considering that we haven't done much yet to optimize the downloaded code size of Meteor apps.  In the future, there's always the possibility of creating a super-slim jQuery build to bring the file size down more.
 
-There's also the future possibility of using browser feature detection to download different code on different browsrs, so that only IE 8 would ever receive IE 8 compatibility hacks.
+There's also the future possibility of using browser feature detection to download different code on different browsers, so that only IE 8 would ever receive IE 8 compatibility hacks.
 
 
 ===XXX===
