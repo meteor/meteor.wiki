@@ -1,29 +1,40 @@
 "Meteor UI" is a core package we're developing that overhauls Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates and modular UI components.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This email describes the major changes to expect in the first stage, landing in the next month or two.
 
-Meteor UI, Stage I includes a brand-new template parser and replaces Spark with a new rendering system.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping higher parts of the UI stack mostly the same.  For example, we're holding back on some major improvements to the Template API, including events, helpers, template instances, and callbacks, in order to keep the syntax the same for Stage I (except where noted below, notably the rendered callback).
+This preview includes a brand-new template parser and replaces Spark with a new rendering system.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping higher parts of the UI stack mostly the same.  For example, we're holding back on some major improvements to the Template API, including events, helpers, template instances, and callbacks, in order to keep the syntax the same for Stage I (except where noted below, notably the rendered callback).
 
-Subsequent stages of Meteor UI will complete the picture with a full-fledged component system.  In addition to the features templates currently have, components will be extensible by subclassing, configurable, and support local reactive state and controller logic.  Supporting these features in natural, idiomatic ways has been the main guiding force of the internal architecture of Meteor UI.
+The following sections, listed here, explain the major changes in the new template engine:
 
-The following sections, listed here, explain the major changes in Stage I of Meteor UI:
-
+* Fine-grained updates that play nicely with jQuery
 * No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
+* `{{> loginButtons}}` instead of `{{loginButtons}}`
 * New Template Parser
 * `Template.foo` is not a function and does not return a string
 * `Meteor.render` has been removed
-* Spark has been removed
-* Custom block helpers now invoke templates
-* Block helpers no longer allow a "nested" helper
+* No more `{{..}}`; fields and helpers walk up the template tree
+* New pattern for custom block helpers
 * Rendered callback has new semantics
 * Events use jQuery
 
-For the adventurous user, you can play with the current work-in-progress version of the code on the "shark" branch, or by using the "rendering-preview-0" release (run your app with `meteor --release rendering-preview-0`). Expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
+For the adventurous user, you can play with the current work-in-progress version of the code on the "shark" branch, or with the "rendering-preview-0" release (run your app with `meteor --release rendering-preview-0`). Expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
 
+### Current known limitations to be resolved prior to release
+
+* `{{#markdown}}` no longer works. There will be a replacement pattern.
+* TEXTAREA and SELECT tags with contents that call helpers don't work.
+
+
+### Fine-grained updates that play nicely with jQuery
+
+The new rendering model doesn't replace a template when its data changes, it just replaces its parts, like text nodes and element attributes.  This approach is not only more efficient, it means that DOM elements generally remain in place as long their parent elements and templates are not removed by an `#if`, an `#each`, or other conditional logic.  Even if a template's data context changes, or its parent's data context, or an attribute on an enclosing element, the changes are reactively propagated to where they affect the DOM, rather than causing whole parts of the DOM to replaced as before.  Structural changes to the DOM or template hierarchy are only made when a clear reason exists, and you can expect critical elements such as text fields and videos to be automatically preserved.
+
+Thanks to this new model, Meteor will no longer assume it has complete control over rendered templates. This allows jQuery plugins to mostly work out of the box, even in the presence of template re-renders. For example, an element created with `<div class="foo {{bar}}"` interoperates perfectly with jQuery's `$('.foo').addClass(...)`. Here's a [https://www.youtube.com/watch?v=ISNEhPG0wnA](short video) demonstating using jQuery UI to create a reorderable list.
+
+It's worth noting that Spark's match-and-patch algorithm is gone. Therefore, form fields (eg INPUT, SELECT, TEXTAREA, ...) generated via HTML strings returned from helpers will suffer from the "input preservation problem". When the helpers gets executed the active input field will lose selection. To work around this, use templates to generate your forms.
 
 ### No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
 
 Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape various consequences of the old rendering model, these directives have all been removed.
 
-The new rendering model doesn't replace a template when its data changes, it just replaces its parts, like text nodes and element attributes.  This approach is not only more efficient, it means that DOM elements generally remain in place as long their parent elements and templates are not removed by an `#if`, an `#each`, or other conditional logic.  Even if a template's data context changes, or its parent's data context, or an attribute on an enclosing element, the changes are reactively propagated to where they affect the DOM, rather than causing whole parts of the DOM to replaced as before.  Structural changes to the DOM or template hierarchy are only made when a clear reason exists, and you can expect critical elements such as text fields and videos to be automatically preserved.
 
 
 ### New Template Parser
@@ -32,7 +43,7 @@ Meteor UI has a new template parser and compiler based on Handlebars, with the i
 
 HTML-aware updates.  The template parser now parses HTML tags in addition to stache tags, making finer-grained reactive updates possible, including attribute-level updates to DOM elements.
 
-Component syntax.  If you have a component named MyWidget, you'll be able to invoke it using `{{> MyWidget}}`, or as a block with content: `{{#MyWidget}} ... content ... {{/MyWidget}}`.  Both syntaxes will take keyword arguments, so our parser will parse `{{> foo n=1}}` even though it's not legal Handlebars.  (See sections below for more about changes to block helpers.)
+Component syntax.  If you have a component named MyWidget, you'll be able to invoke it using `{{> MyWidget}}`, or as a block with content: `{{#MyWidget}} ... content ... {{/MyWidget}}`.  See 'New pattern for defining custom block helpers' below.
 
 Precompilation.  The Spacebars compiler generates simple procedural code that calls an internal Meteor interface which in the future will perform either client-side or server-side rendering.  This is more efficient than either interpreting the template or parsing its HTML output at runtime.
 
@@ -104,7 +115,7 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
     ... content ...
   {{/maybeDiv}}
   ```
-  
+
   If the argument `isBlock` is `true`, a `div` wrapper element is used, and if it's `false`, no wrapper element is used.
 
   We can now implement this block helper using a template, which would look something like:
@@ -139,13 +150,90 @@ UI.insert(UI.render(Template.baz.withData(myData)), containerDiv)
 In other words, `UI.render` instantiates a template and `UI.insert` adds it as a child of some element in the DOM.
 
 
-### Custom block helpers now invoke templates
+### No more `{{..}}`; fields and helpers walk up the template tree
 
-If you've defined any custom block helpers (those besides the built-in `#if`, `#each`, `#with`, and `#unless`), you'll have to convert them to templates.  See the `maybeDiv` example in the section above titled "`Template.foo` is not a function".
+Using `{{..}}` in template to access the patern data context no longer works. The old
+implementation (search the parent data context) was different than the Handlebars specification
+(search the parent template). Instead, any usage of `{{foo}}` to access fields or helpers
+will always search up the data context tree.
 
-Today's templates are a special case of tomorrow's components, and it's super useful to be able to invoke a component and also pass a block a content.  The component may simply render the content with some behavior attached (like events), or enclosed in a wrapper element, or it may display the content conditionally or in a loop.
 
-XXX explain that block helpers can be templates or functions
+### New pattern for defining custom block helpers
+
+If you've defined any custom block helpers (those besides the built-in
+`#if`, `#each`, `#with`, and `#unless`), you'll have to convert them.
+Block helpers are now defined either as templates or as helper
+functions that return templates.
+
+Here are examples of the two ways to define custom block helpers.
+
+1. Defining `{{#ifEven}}` as a template:
+
+  Within templates that are used as block helpers, use `{{> content}}`
+  and `{{> elseContent}}` to insert the main or else contents passed
+  to your helper.
+
+  Definition:
+  ```
+  <template name="ifEven">
+    {{#if isEven value}}
+      {{> content}}
+    {{else}}
+      {{> elseContent}}
+    {{/if}}
+  </template>
+
+  Template.ifEven.isEven = function (value) {
+    return (value % 2) === 0;
+  }
+  ```
+
+  Usage:
+  ```
+  {{#ifEven value=2}}
+    2 is even
+  {{else}}
+    2 is odd
+  {{/if}}
+  ```
+
+  When defining a block helper as a template, there is no way to access positional
+  arguments.
+
+2. Defining `{{#maybeDiv}}` as a helper returning a template:
+
+  Definition:
+  ```
+  <template name="_wrapInDiv">
+    <div>
+      {{> content}}
+    </div>
+  </template>
+
+  <template name="_noop">
+    {{> content}}
+  </template>
+
+  Handlebars.registerHelper('maybeDiv', function (inDiv) {
+    if (inDiv)
+      return Template._wrapInDiv;
+    else
+      return Template._noop;
+  });
+  ```
+
+  Usage:
+  ```
+  {{#maybeDiv trueOrFalse}}
+    contents
+  {{/maybeDiv}}
+  ```
+
+Today's templates are a special case of tomorrow's components, and
+it's super useful to be able to invoke a component and also pass a
+block a content.  The component may simply render the content with
+some behavior attached (like events), or enclosed in a wrapper
+element, or it may display the content conditionally or in a loop.
 
 
 ### Rendered callback has new semantics
@@ -163,39 +251,3 @@ If you don't use jQuery and are concerned about having a dependency on it, we ar
 
 There's also the future possibility of using browser feature detection to download different code on different browsers, so that only IE 8 would ever receive IE 8 compatibility hacks.
 
-
-===XXX===
-
-
-
-XXX Certain things are known not to work. These include TEXTAREA and SELECT tags.
-XXX Mostly backwards compatible
-XXX First preview release! Some rough edges, give us feedback!
-XXX YMMV. If you have a large app you'll likely hit some issues.
-XXX `{{> loginButtons}}` instead of `{{loginButtons}}`
-
-### Fine-grained updates
-* No more patching
-
-### Plays nicely with jQuery
-* Reactive classes like `<div class="foo {{bar}}">` interoperate perfectly with jQuery's `$(...).addClass(...)`.
-
-### No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
-### New Template Parser
-### `Template.foo` is not a function and does not return a string
-* Old pattern: `{{{foo}}}`, `foo: function () { return Template.bar(...); }`
-* New pattern: `{{> foo}}`, `foo: function () { return Template.bar.withData(...); }`
-
-### `Meteor.render` has been removed
-* Instead, use `UI.render` and `UI.insert`
-
-### `{{foo}}` walks up the template tree for fields or helpers 
-* `{{..}}` is no longer available. The implementation in Spark didn't adhere to the Handlebars spec.
-
-### Spark has been removed
-### Custom block helpers now invoke templates or functions
-
-* `{{> content}}`, {{> elseContent}}
-
-### Rendered callback has new semantics
-### Events use jQuery
