@@ -5,15 +5,15 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 The following sections, listed here, explain the major changes in the new template engine:
 
 * [Fine-grained updates that play nicely with jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#fine-grained-updates-that-play-nicely-with-jquery)
-* No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
+* [No more `{{#constant}}`, `{{#isolate}}`, or `preserve`](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#no-more-constant-isolate-or-preserve)
+* [Rendered callback has new semantics](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#rendered-callback-has-new-semantics)
+* [New Template Parser](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-template-parser)
+* [`Template.foo` is not a function and does not return a string](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#templatefoo-is-not-a-function-and-does-not-return-a-string)
+* [`Meteor.render` has been removed](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#meteorrender-has-been-removed)
+* [No more `{{..}}`; fields and helpers walk up the template tree](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#no-more--fields-and-helpers-walk-up-the-template-tree)
+* [New pattern for defining custom block helpers](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers)
+* [Events use jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#events-use-jquery)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
-* New Template Parser
-* `Template.foo` is not a function and does not return a string
-* `Meteor.render` has been removed
-* No more `{{..}}`; fields and helpers walk up the template tree
-* New pattern for custom block helpers
-* Rendered callback has new semantics
-* Events use jQuery
 
 For the adventurous user, you can play with the current work-in-progress version of the code on the "shark" branch, or with the "rendering-preview-0" release (run your app with `meteor --release rendering-preview-0`). Expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
 
@@ -36,6 +36,10 @@ It's worth noting that Spark's match-and-patch algorithm is gone. Therefore, for
 Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape various consequences of the old rendering model, these directives have all been removed.
 
 
+### Rendered callback has new semantics
+
+The `rendered` callback now only fires once per template instance, when the template is first rendered.  Template instances are never re-rendered in the new rendering model.  We expect this to greatly simplify dealing with the `rendered` callback!
+
 
 ### New Template Parser
 
@@ -43,7 +47,7 @@ Meteor UI has a new template parser and compiler based on Handlebars, with the i
 
 HTML-aware updates.  The template parser now parses HTML tags in addition to stache tags, making finer-grained reactive updates possible, including attribute-level updates to DOM elements.
 
-Component syntax.  If you have a component named MyWidget, you'll be able to invoke it using `{{> MyWidget}}`, or as a block with content: `{{#MyWidget}} ... content ... {{/MyWidget}}`.  See 'New pattern for defining custom block helpers' below.
+Component syntax.  If you have a component named MyWidget, you'll be able to invoke it using `{{> MyWidget}}`, or as a block with content: `{{#MyWidget}} ... content ... {{/MyWidget}}`.  See section ['New pattern for defining custom block helpers'](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers).
 
 Precompilation.  The Spacebars compiler generates simple procedural code that calls an internal Meteor interface which in the future will perform either client-side or server-side rendering.  This is more efficient than either interpreting the template or parsing its HTML output at runtime.
 
@@ -106,7 +110,7 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   }
   ```
 
-3. Helper calculates how to wrap a template.  See section 'New pattern for defining custom block helpers' below.
+3. Helper calculates how to wrap a template.  See section ['New pattern for defining custom block helpers'](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers).
 
 4. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
 
@@ -217,11 +221,6 @@ it's super useful to be able to invoke a component and also pass a
 block a content.  The component may simply render the content with
 some behavior attached (like events), or enclosed in a wrapper
 element, or it may display the content conditionally or in a loop.
-
-
-### Rendered callback has new semantics
-
-The `rendered` callback now only fires once per template instance, when the template is first rendered.  Template instances are never re-rendered in the new rendering model.  We expect this to greatly simplify dealing with the `rendered` callback!
 
 
 ### Events use jQuery
