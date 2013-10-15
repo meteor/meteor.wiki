@@ -17,7 +17,9 @@ The following sections, listed here, explain the major changes in the new templa
 * [Events use jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#events-use-jquery)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
-You can play with the current work-in-progress version of the code using the `template-engine-preview-0` release tag (run your app with `meteor --release template-engine-preview-0`). Expect major bugs and limitations.
+You can play with the current work-in-progress version of the code using the `template-engine-preview-0` release tag (run your app with `meteor --release template-engine-preview-0`), or by checking out the `shark` branch (it's an internal codename).
+
+Expect major bugs and limitations.
 
 #### Current known limitations to be resolved prior to release
 
