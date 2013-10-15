@@ -138,11 +138,8 @@ In other words, `UI.render` instantiates a template and `UI.insert` adds it as a
 
 ### No more `{{..}}`; fields and helpers walk up the template tree
 
-Using `{{..}}` in template to access the patern data context no longer works. The old
-implementation (search the parent data context) was different than the Handlebars specification
-(search the parent template). Instead, any usage of `{{foo}}` to access fields or helpers
-will always search up the data context tree.
-
+Using `{{..}}` in template to access the parent data context no longer works. The old
+implementation was buggy and different from Handlebars' implementation.
 
 ### New pattern for defining custom block helpers
 
