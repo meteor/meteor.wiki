@@ -12,7 +12,7 @@ The following sections, listed here, explain the major changes in the new templa
 * [New Template Parser](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-template-parser)
 * [`Template.foo` is not a function and does not return a string](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#templatefoo-is-not-a-function-and-does-not-return-a-string)
 * [`Meteor.render` has been removed](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#meteorrender-has-been-removed)
-* [No more `{{..}}`; fields and helpers walk up the template tree](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#no-more--fields-and-helpers-walk-up-the-template-tree)
+* [No more `{{..}}`](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#no-more--fields)
 * [New pattern for defining custom block helpers](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers)
 * [Events use jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#events-use-jquery)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
@@ -136,7 +136,7 @@ UI.insert(UI.render(Template.baz.withData(myData)), containerDiv)
 In other words, `UI.render` instantiates a template and `UI.insert` adds it as a child of some element in the DOM.
 
 
-### No more `{{..}}`; fields and helpers walk up the template tree
+### No more `{{..}}`
 
 Using `{{..}}` in template to access the parent data context no longer works. The old
 implementation was buggy and different from Handlebars' implementation.
