@@ -1,4 +1,4 @@
-The first stage of "Meteor UI" is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates and modular UI components.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This email describes the major changes to expect in the first stage, landing in the next month or two.
+The first stage of "Meteor UI" is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This email describes the major changes to expect in the first stage, landing in the next month or two.
 
 This preview includes a brand-new template parser and replaces Spark with a new rendering system.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping higher parts of the UI stack mostly the same.  For example, we're holding back on some major improvements to the Template API, including events, helpers, template instances, and callbacks, in order to keep the syntax the same for Stage I (except where noted below, notably the rendered callback).
 
@@ -6,7 +6,7 @@ The following sections, listed here, explain the major changes in the new templa
 
 * [Fine-grained updates that play nicely with jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#fine-grained-updates-that-play-nicely-with-jquery)
 * [No more `{{#constant}}`, `{{#isolate}}`, or `preserve`](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#no-more-constant-isolate-or-preserve)
-* [Rendered callback has new semantics](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#rendered-callback-has-new-semantics)
+* [Rendered callback only fires once](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#rendered-callback-only-fires-once)
 * [New Template Parser](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-template-parser)
 * [`Template.foo` is not a function and does not return a string](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#templatefoo-is-not-a-function-and-does-not-return-a-string)
 * [`Meteor.render` has been removed](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#meteorrender-has-been-removed)
@@ -15,7 +15,7 @@ The following sections, listed here, explain the major changes in the new templa
 * [Events use jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#events-use-jquery)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
-For the adventurous user, you can play with the current work-in-progress version of the code on the "shark" branch, or with the "rendering-preview-0" release (run your app with `meteor --release rendering-preview-0`). Expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
+For the adventurous user, you can play with the current work-in-progress version of the code on the "shark" branch, or with the "rendering-preview-0" release (run your app with `meteor --release template-engine-preview-0`). Expect major bugs and limitations.  We usually don't solicit feedback on code in such an unfinished state, but there's been so much interest and excitement about Meteor UI that we think our hardcore users might be willing to help bang on a buggy version.  We also want to know how these changes affect the patterns you use in your Meteor apps and packages.  Even if some patterns are no longer possible, we believe that there will be new, more elegant patterns to take their place.
 
 ### Current known limitations to be resolved prior to release
 
@@ -29,14 +29,14 @@ The new rendering model doesn't replace a template when its data changes, it jus
 
 Thanks to this new model, Meteor will no longer assume it has complete control over rendered templates. This allows jQuery plugins to mostly work out of the box, even in the presence of template re-renders. For example, an element created with `<div class="foo {{bar}}"` interoperates perfectly with jQuery's `$('.foo').addClass(...)`. Here's a [short video](https://www.youtube.com/watch?v=ISNEhPG0wnA) demonstating using jQuery UI to create a reorderable list.
 
-It's worth noting that Spark's match-and-patch algorithm is gone. Therefore, form fields (eg INPUT, SELECT, TEXTAREA, ...) generated via HTML strings returned from helpers will suffer from the "input preservation problem". When the helpers gets executed the active input field will lose selection. To work around this, use templates to generate your forms.
+It's worth noting that Spark's match-and-patch algorithm is gone. Therefore, form fields (eg INPUT, SELECT, TEXTAREA, ...) generated via HTML strings returned from helpers will suffer from the "input preservation problem". When the helpers gets executed, input field that is currently active will no longer be selected. To work around this, use templates instead of HTML strings to generate your forms.
 
 ### No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
 
 Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape various consequences of the old rendering model, these directives have all been removed.
 
 
-### Rendered callback has new semantics
+### Rendered callback only fires once
 
 The `rendered` callback now only fires once per template instance, when the template is first rendered.  Template instances are never re-rendered in the new rendering model.  We expect this to greatly simplify dealing with the `rendered` callback!
 
@@ -60,7 +60,7 @@ Future pluggable template engines.  Having our own template parser marks a shift
 
 The Spark templating model was engineered around the concept of a template as a function returning a string.  In the new world, templates don't construct strings, they construct reactive DOM through a rendering API (which can generate either HTML or DOM, for eventual server-side rendering).  You can write code manually against this rendering API, but in most cases it's easiest to use a template.
 
-When components land (after Stage I), templates will be thought of as simple component classes, which can have subclasses and instances participating in a prototype chain, which may help explain why they are now objects rather than functions.
+When components land (after the new template engine), templates will be thought of as simple component classes, which can have subclasses and instances participating in a prototype chain, which may help explain why they are now objects rather than functions.
 
 Here are the common cases for calling `Template.foo(...)` to get a string, and some new ways to do the same thing.
 
@@ -215,12 +215,6 @@ Here are examples of the two ways to define custom block helpers.
 
   Components defined as helper functions accept any number of positional arguments,
   with an additional final `options` argument with any keyword arguments (if they exist).
-
-Today's templates are a special case of tomorrow's components, and
-it's super useful to be able to invoke a component and also pass a
-block a content.  The component may simply render the content with
-some behavior attached (like events), or enclosed in a wrapper
-element, or it may display the content conditionally or in a loop.
 
 
 ### Events use jQuery
