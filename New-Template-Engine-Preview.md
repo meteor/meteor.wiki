@@ -49,15 +49,15 @@ The `rendered` callback now only fires once per template instance, when the temp
 
 Meteor UI has a new template parser and compiler based on Handlebars, with the internal codename "Spacebars."  This parser allows us to do several things that were previously impossible.
 
-HTML-aware updates.  The template parser now parses HTML tags in addition to stache tags, making finer-grained reactive updates possible, including attribute-level updates to DOM elements.
+**HTML-aware updates.**  The template parser now parses HTML tags in addition to stache tags, making finer-grained reactive updates possible, including attribute-level updates to DOM elements.
 
-Component syntax.  If you have a component named MyWidget, you'll be able to invoke it using `{{> MyWidget}}`, or as a block with content: `{{#MyWidget}} ... content ... {{/MyWidget}}`.  See section ['New pattern for defining custom block helpers'](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers).
+**Component syntax.**  If you have a component named MyWidget, you'll be able to invoke it using `{{> MyWidget}}`, or as a block with content: `{{#MyWidget}} ... content ... {{/MyWidget}}`.  See section ['New pattern for defining custom block helpers'](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers).
 
-Precompilation.  The Spacebars compiler generates simple procedural code that calls an internal Meteor interface which in the future will perform either client-side or server-side rendering.  This is more efficient than either interpreting the template or parsing its HTML output at runtime.
+**Precompilation.**  The Spacebars compiler generates simple procedural code that calls an internal Meteor interface which in the future will perform either client-side or server-side rendering.  This is more efficient than either interpreting the template or parsing its HTML output at runtime.
 
-Syntax extensions.  Handlebars syntax is extremely minimal, and we foresee adding some additional well-chosen extensions over time.  (We will also implement the top features of current Handlebars that are missing from Meteor, like `#each` that supports objects and lets you access the current index or key.)
+**Syntax extensions.**  Handlebars syntax is extremely minimal, and we foresee adding some additional well-chosen extensions over time.  (We will also implement the top features of current Handlebars that are missing from Meteor, like `#each` that supports objects and lets you access the current index or key.)
 
-Future pluggable template engines.  Having our own template parser marks a shift from trying to support existing template languages with only minor code changes.  It's become clear over time how much value comes from a great reactive templating experience, and our top priority in that area is figuring out what that looks like even if it's not possible to do using existing string-based template engines.  The good news, if you're a fan of other styles of template language, is that the long-term story actually just got better.  The interface between the Spacebars and Meteor UI packages opens the door for first-class pluggable template systems by providing a compilation target for third-party template compilers.
+**Future pluggable template engines.**  Having our own template parser marks a shift from trying to support existing template languages with only minor code changes.  It's become clear over time how much value comes from a great reactive templating experience, and our top priority in that area is figuring out what that looks like even if it's not possible to do using existing string-based template engines.  The good news, if you're a fan of other styles of template language, is that the long-term story actually just got better.  The interface between the Spacebars and Meteor UI packages opens the door for first-class pluggable template systems by providing a compilation target for third-party template compilers.
 
 
 ### `Template.foo` is not a function and does not return a string
