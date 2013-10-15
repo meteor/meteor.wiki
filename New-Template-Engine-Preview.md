@@ -4,7 +4,7 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 
 The following sections, listed here, explain the major changes in the new template engine:
 
-* Fine-grained updates that play nicely with jQuery
+* [Fine-grained updates that play nicely with jQuery](#fine-grained-updates-that-play-nicely-with-jquery)
 * No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 * New Template Parser
@@ -233,4 +233,3 @@ The broader story is that there is some kernel of DOM compatibility code that ev
 If you don't use jQuery and are concerned about having a dependency on it, we are defining a "DOM backend" connector interface between Meteor and jQuery that will allow other libraries such as Zepto, or something even smaller, to play the same role.  As for today, there are suitable builds of jQuery starting at 17K on the wire, depending on whether you need IE 8 support and whether you want jQuery's extended selector syntax.  This is small considering that we haven't done much yet to optimize the downloaded code size of Meteor apps.  In the future, there's always the possibility of creating a super-slim jQuery build to bring the file size down more.
 
 There's also the future possibility of using browser feature detection to download different code on different browsers, so that only IE 8 would ever receive IE 8 compatibility hacks.
-
