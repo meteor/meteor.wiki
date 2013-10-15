@@ -138,7 +138,7 @@ In other words, `UI.render` instantiates a template and `UI.insert` adds it as a
 
 ### No more `{{..}}`
 
-Using `{{..}}` in template to access the parent data context no longer works. The old
+Using `{{..}}` in templates to access the parent data context no longer works. The old
 implementation was buggy and different from Handlebars' implementation.
 
 ### New pattern for defining custom block helpers
