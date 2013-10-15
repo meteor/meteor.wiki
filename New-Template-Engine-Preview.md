@@ -110,7 +110,7 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   }
   ```
 
-3. Helper calculates how to wrap a template.  See section ['New pattern for defining custom block helpers'](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers).
+3. Custom block helpers.  See section ['New pattern for defining custom block helpers'](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers).
 
 4. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
 
