@@ -44,6 +44,8 @@ Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape va
 
 The `rendered` callback now only fires once per template instance, when the template is first rendered.  Template instances are never re-rendered in the new rendering model.  We expect this to greatly simplify dealing with the `rendered` callback!
 
+Here's an example of how to [port an app](https://github.com/avital/meteor-ui-new-rendered-callback) that depended on the old `rendered` semantics.
+
 
 ### New Template Parser
 
