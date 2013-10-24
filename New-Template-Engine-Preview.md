@@ -14,6 +14,7 @@ The following sections, listed here, explain the major changes in the new templa
 * [`Meteor.render` has been removed](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#meteorrender-has-been-removed)
 * [New pattern for defining custom block helpers](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers)
 * [Events use jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#events-use-jquery)
+* `UI.body` is now a template corresponding to the entire `BODY` element
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
 You can play with the current work-in-progress version of the code using the `template-engine-preview-1` release tag (run your app with `meteor --release template-engine-preview-1`), or by checking out the `shark` branch (it's an internal codename).
@@ -224,3 +225,8 @@ The broader story is that there is some kernel of DOM compatibility code that ev
 If you don't use jQuery and are concerned about having a dependency on it, we are defining a "DOM backend" connector interface between Meteor and jQuery that will allow other libraries such as Zepto, or something even smaller, to play the same role.  As for today, there are suitable builds of jQuery starting at 17K on the wire, depending on whether you need IE 8 support and whether you want jQuery's extended selector syntax.  This is small considering that we haven't done much yet to optimize the downloaded code size of Meteor apps.  In the future, there's always the possibility of creating a super-slim jQuery build to bring the file size down more.
 
 There's also the future possibility of using browser feature detection to download different code on different browsers, so that only IE 8 would ever receive IE 8 compatibility hacks.
+
+
+### `UI.body` is now a template corresponding to the entire `BODY` element.
+
+You can now define helpers and event handlers directly on `UI.body`. The API is the same as for any other template.
