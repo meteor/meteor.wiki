@@ -14,7 +14,7 @@ The following sections, listed here, explain the major changes in the new templa
 * [`Meteor.render` has been removed](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#meteorrender-has-been-removed)
 * [New pattern for defining custom block helpers](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers)
 * [Events use jQuery](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#events-use-jquery)
-* `UI.body` is now a template corresponding to the entire `BODY` element
+* [`UI.body` is now a template corresponding to the entire `BODY` element](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
 You can play with the current work-in-progress version of the code using the `template-engine-preview-1` release tag (run your app with `meteor --release template-engine-preview-1`), or by checking out the `shark` branch (it's an internal codename).
@@ -229,4 +229,12 @@ There's also the future possibility of using browser feature detection to downlo
 
 ### `UI.body` is now a template corresponding to the entire `BODY` element.
 
-You can now define helpers and event handlers directly on `UI.body`. The API is the same as for any other template.
+You no longer need to create a top-level container template to define helpers and event handlers. Define them directly on `UI.body`. The API is the same as for any other template. For example,
+
+```js
+UI.body.events({
+  'click': function () {
+    alert("clicked somewhere on the page");
+  }
+});
+```
