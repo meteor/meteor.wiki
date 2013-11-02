@@ -17,7 +17,7 @@ The following sections, listed here, explain the major changes in the new templa
 * [`UI.body` is now a template corresponding to the entire `BODY` element](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
-You can play with the current work-in-progress version of the code using the `template-engine-preview-2` release tag (run your app with `meteor --release template-engine-preview-2`), or by checking out the `shark` branch (it's an internal codename).
+You can play with the current work-in-progress version of the code using the `template-engine-preview-3` release tag (run your app with `meteor --release template-engine-preview-3`), or by checking out the `shark` branch (it's an internal codename).
 
 Expect major bugs and limitations.
 
