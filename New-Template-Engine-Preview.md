@@ -25,6 +25,7 @@ Expect major bugs and limitations.
 
 * `{{#markdown}}` no longer works. There will be a replacement pattern.
 * TEXTAREA and SELECT tags with contents that call helpers don't work.
+* `{{#if}}` (and other block helpers) don't work within HTML attributes.
 
 
 ### Fine-grained updates that play nicely with jQuery
