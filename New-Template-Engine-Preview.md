@@ -17,14 +17,14 @@ The following sections, listed here, explain the major changes in the new templa
 * [`UI.body` is now a template corresponding to the entire `BODY` element](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
-You can play with the current work-in-progress version of the code using the `template-engine-preview-3` release tag (run your app with `meteor --release template-engine-preview-3`), or by checking out the `shark` branch (it's an internal codename).
+You can play with the current work-in-progress version of the code using the `template-engine-preview-4` release tag (run your app with `meteor --release template-engine-preview-4`), or by checking out the `shark` branch (it's an internal codename).
 
 Expect major bugs and limitations.
 
 #### Current known limitations to be resolved prior to release
 
-* `{{#markdown}}` no longer works. There will be a replacement pattern.
-* TEXTAREA and SELECT tags with contents that call helpers don't work.
+* `TEXTAREA` tags with dynamic contents don't work.
+* `{{#markdown}}` doesn't work.
 * `{{#if}}` (and other block helpers) don't work within HTML attributes.
 
 
