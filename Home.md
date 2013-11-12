@@ -20,9 +20,7 @@ Make a good first effort to find an answer before asking your question. If you c
 
 ### <a name="bugs"></a>Filing bug reports and contributing new code
 
-Please see our [contributing guidelines](https://github.com/meteor/meteor/wiki/Contributing-to-Meteor) for details on how to file a bug report or submit a pull request.
-
-In brief:
+Please see our [contributing guidelines](https://github.com/meteor/meteor/wiki/Contributing-to-Meteor) for details on how to file a bug report or submit a pull request.  In brief:
 
 * Bug reports are welcome.  It's essential that they include a [full reproduction recipe](https://github.com/meteor/meteor/wiki/Contributing-to-Meteor) so that others can help fix the issue.
 
