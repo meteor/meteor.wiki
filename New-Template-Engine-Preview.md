@@ -23,7 +23,7 @@ Expect major bugs and limitations.
 
 #### Current known limitations to be resolved prior to release
 
-* `TEXTAREA` tags with dynamic contents don't work.
+* `TEXTAREA` tags with dynamic contents (anything with `{{` and `}}`) don't work.
 * `{{#markdown}}` doesn't work.
 * `{{#if}}` (and other block helpers) don't work within HTML attributes.
 
