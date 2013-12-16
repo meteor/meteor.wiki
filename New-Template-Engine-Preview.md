@@ -1,8 +1,8 @@
-October 14, 2013
+December 16, 2013
 
-The first stage of "Meteor UI" is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page describes the major changes to expect in the first stage, landing in the next month or two.
+The first stage of "Meteor UI" is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, currently in preview (i.e. available on a branch and in preview release builds).
 
-This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping higher parts of the UI stack mostly the same.  For example, we're holding back on some major improvements to the Template API, including events, helpers, template instances, and callbacks, in order to keep the syntax the same for Stage I (except where noted below, notably the rendered callback).
+This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the rendered callback).
 
 The following sections, listed here, explain the major changes in the new template engine:
 
@@ -17,16 +17,14 @@ The following sections, listed here, explain the major changes in the new templa
 * [`UI.body` is now a template corresponding to the entire `BODY` element](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
-You can play with the current work-in-progress version of the code using the `template-engine-preview-4` release tag (run your app with `meteor --release template-engine-preview-4`), or by checking out the `shark` branch (it's an internal codename).
-
-Expect major bugs and limitations.
+You can play with the current work-in-progress version of the code using the `template-engine-preview-10` release tag (run your app with `meteor --release template-engine-preview-10`), or by checking out the `shark` branch (it's an internal codename).
 
 #### Current known limitations to be resolved prior to release
 
-* `TEXTAREA` tags with dynamic contents (anything with `{{` and `}}`) don't work.
-* `{{#markdown}}` doesn't work.
-* `{{#if}}` (and other block helpers) don't work within HTML attributes.
-
+* Various known performance issues.
+* We're considering reinstating the `{{#constant}}` helper, which is still useful in some cases.
+* Behavior of `{{#markdown}}` block helper is not finalized.
+* Some error message are poor.
 
 ### Fine-grained updates that play nicely with jQuery
 
@@ -50,7 +48,7 @@ If you depended on the old behavior, here's an example of how to [port a simple 
 
 ### New Template Parser
 
-Meteor UI has a new template parser and compiler based on Handlebars, with the internal codename "Spacebars."  This parser allows us to do several things that were previously impossible.
+Meteor UI has a new template parser and compiler based on Handlebars, named "Spacebars."  This parser allows us to do several things that were previously impossible.
 
 **HTML-aware updates.**  The template parser now parses HTML tags in addition to stache tags, making finer-grained reactive updates possible, including attribute-level updates to DOM elements.
 
@@ -61,6 +59,8 @@ Meteor UI has a new template parser and compiler based on Handlebars, with the i
 **Syntax extensions.**  Handlebars syntax is extremely minimal, and we foresee adding some additional well-chosen extensions over time.  (We will also implement the top features of current Handlebars that are missing from Meteor, like `#each` that supports objects and lets you access the current index or key.)
 
 **Future pluggable template engines.**  Having our own template parser marks a shift from trying to support existing template languages with only minor code changes.  It's become clear over time how much value comes from a great reactive templating experience, and our top priority in that area is figuring out what that looks like even if it's not possible to do using existing string-based template engines.  The good news, if you're a fan of other styles of template language, is that the long-term story actually just got better.  The interface between the Spacebars and Meteor UI packages opens the door for first-class pluggable template systems by providing a compilation target for third-party template compilers.
+
+**SVG support.**  Meteor templates may now contain embedded SVG elements in browsers that support them.
 
 
 ### `Template.foo` is not a function and does not return a string
