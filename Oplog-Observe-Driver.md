@@ -23,6 +23,45 @@ Currently, queries with the following restrictions will use `OplogObserveDriver`
 
 Oplog tailing is automatically enabled in development mode with `meteor run`, and can be enabled in production with the `MONGO_OPLOG_URL` environment variable.
 
-The following sections, listed here, explain the major changes in the new template engine:
 
-XXX finish this weekend
+### `OplogObserveDriver` in production
+
+To use oplog tailing in your production Meteor app, your MongoDB servers must be configured as a [replica set](http://docs.mongodb.org/manual/replication/); a single-`mongod` database has no oplog.
+
+Once you have set up your replica set, you need to provide read access to the oplog to a user; we recommend creating a special user (say, `oplogger`) that is used only for this purpose. Note that the oplog is shared between **all databases** served by your replica set of `mongod` processes; if you are sharing your cluster with unrelated apps, the `oplogger` user will be able to see **all changes to all databases** in your cluster. You will need Mongo administrator credentials to create this user.
+
+Log in to the `admin` database with the Mongo shell using your administrator credentials. (You must connect to the current primary in your replica set; if the prompt says `SECONDARY` instead of `PRIMARY`, type `db.isMaster()` in the `mongo` shell and try again connecting to the server listed under `primary`.)
+
+```
+$ mongo -u YourExistingAdminUserName -p YourExistingAdminPassword mongo-server-1.example.com/admin
+cluster:PRIMARY> db.addUser({user: "oplogger", pwd: "PasswordForOplogger", roles: [], otherDBRoles: {local: ["read"]}})
+```
+
+Then, when running your bundled Meteor app, set the `MONGO_OPLOG_URL` environment variable:
+
+```
+MONGO_OPLOG_URL=mongodb://oplogger:PasswordForOplogger@mongo-server-1.example.com,mongo-server-2.example.com,mongo-server-3.example.com/local?authSource=admin
+```
+
+(You may be used to running `db.addUser` inside the actual database that you want the new user to be able to access, instead of running it in `admin` and using the `authSource` flag to specify that you want to authenticate against `admin`.  While you could do this here (running `db.addUser` in the `local` database and eliding the `authSource` flag), you would find that you need to run `db.addUser` separately against each database server, because the `local` database is not itself replicated across servers.)
+
+`OplogObserveDriver` is currently not supported for apps deployed with `meteor deploy`.  Galaxy (the in-progress replacement for the `meteor deploy` servers which currently hosts some of Meteor Development Group's sites) will support `OplogObserveDriver`.
+
+
+### `OplogObserveDriver` during development
+
+Starting with Meteor 0.6.7, whenever you run your local development server, the `meteor` tool will set up your local development database as a single-member replica set and automatically enable `OplogObserveDriver`.
+
+Our goal is for `OplogObserveDriver` to be indistinguishable from `PollingObserveDriver` (except that it should notice database changes faster). However, if you do find a bug in `OplogObserveDriver` that affects your app's development, then (after [reporting it](https://github.com/meteor/meteor/wiki/Contributing-to-Meteor#reporting-a-bug-in-meteor)), you can disable `OplogObserveDriver` as a workaround.
+
+There are several ways to do so. For a specific query, you can specify the undocumented option `_disableOplog` to the find call:
+
+```js
+Meteor.publish("comments", function (postId) {
+  return Comments.find({post: postId}, {_disableOplog: true, fields: {secret: 0}});
+});
+```
+
+Or to entirely disable `OplogObserveDriver` for your app, run `$ meteor add disable-oplog`.  (And please let us know why!)
+
+When running Meteor's internal tests with `meteor test-packages`, pass the `--disable-oplog` flag to disable `OplogObserveDriver`. (We do this during our pre-release QA process, to ensure that our tests pass with both observe drivers.)
