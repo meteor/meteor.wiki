@@ -65,3 +65,21 @@ Meteor.publish("comments", function (postId) {
 Or to entirely disable `OplogObserveDriver` for your app, run `$ meteor add disable-oplog`.  (And please let us know why!)
 
 When running Meteor's internal tests with `meteor test-packages`, pass the `--disable-oplog` flag to disable `OplogObserveDriver`. (We do this during our pre-release QA process, to ensure that our tests pass with both observe drivers.)
+
+
+### How to tell if your queries are using `OplogObserveDriver`
+
+For now, we only have a crude way to tell how many `observeChanges` calls are using `OplogObserveDriver`, and not which calls they are.
+
+This uses the `facts` package, an internal Meteor package that exposes real-time metrics for the current Meteor server.  In your app, run `$ meteor add facts`, and add the `{{> serverFacts}}` template to your app.  If you are using the `autopublish` package, Meteor will automatically publish all metrics to all users. If you are not using `autopublish`, you will have to tell Meteor which users can see your metrics by calling `Facts.setUserIdFilter` in server code; for example:
+
+```js
+Facts.setUserIdFilter(function (userId) {
+  var user = Meteor.users.find(userId);
+  return user && user.admin;
+});
+```
+
+(When running your app locally, `Facts.setUserIdFilter(function () { return true; });` may be good enough!)
+
+Now look at your app. The `facts` template will render a variety of metrics; the ones we're looking for are `observe-drivers-oplog` and `observe-drivers-polling` in the `mongo-livedata` section. If `observe-drivers-polling` is zero or not rendered at all, then all of your `observeChanges` calls are using `OplogObserveDriver`!
