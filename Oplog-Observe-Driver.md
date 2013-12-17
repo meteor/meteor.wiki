@@ -8,12 +8,12 @@ Most users don't use `observeChanges` directly, but whenever you return a cursor
 
 Previous versions of Meteor only had one strategy for implementing `observeChanges`: the "poll-and-diff" algorithm, implemented by the `PollingObserveDriver` class.  This approach re-runs the query frequently and calculates the difference between each set of results. This code is simple and has historically contained very few bugs. But the cost of the `PollingObserveDriver` is proportional to the poll frequency and to the size of each query result, and the time from database change to callback invocation depends on whether the write originated in the same Meteor server process (very fast) or in another process (up to 10 seconds).
 
-Starting with Meteor 0.6.7, Meteor can use an additional strategy to implemnt `observeChanges`: **oplog tailing**, implemented by the `OplogObserveDriver` class.
-Meteor now knows how to read the MongoDB "operation log"-- a special collection that records all the write operations as they are applied to your database. This means changes to the database can be instantly noticed and reflected in Meteor, whether they originated from Meteor or from an external database client. Oplog tailing has different performance characteristics than "poll-and-diff" which are superior in many cases.
+Starting with Meteor 0.7.0, Meteor can use an additional strategy to implemnt `observeChanges`: **oplog tailing**, implemented by the `OplogObserveDriver` class.
+Meteor now knows how to read the MongoDB "operations log" --- a special collection that records all the write operations as they are applied to your database. This means changes to the database can be instantly noticed and reflected in Meteor, whether they originated from Meteor or from an external database client. Oplog tailing has different performance characteristics than "poll-and-diff" which are superior in many cases.
 
 `OplogObserveDriver` needs to understand the meaning of MongoDB [selectors](http://docs.meteor.com/#selectors), [field specifiers](http://docs.meteor.com/#fieldspecifiers), [modifiers](http://docs.meteor.com/#modifiers), and [sort specifiers](http://docs.meteor.com/#sortspecifiers) at a much deeper level than `PollingObserveDriver`. This is because it actually needs to understand how write operations that it sees in the oplog interact with queries, instead of just relying on the MongoDB server to repeatedly execute the query. To deal with these structures, `OplogObserveDriver` uses Meteor's implementation of the MongoDB query engine, [Minimongo](https://github.com/meteor/meteor/tree/master/packages/minimongo), which Meteor also uses as its client-side local database cache.
 
-In Meteor 0.6.7, we are taking a conservative approach and only using `OplogObserveDriver` for a subset of queries where we have carefully audited the Minimongo source and are relatively confident that its logic matches MongoDB's. We plan to expand the set of supported queries substantially before Meteor 1.0.
+In Meteor 0.7.0, we are taking a conservative approach and only using `OplogObserveDriver` for a subset of queries where we have carefully audited the Minimongo source and are relatively confident that its logic matches MongoDB's. We plan to expand the set of supported queries substantially before Meteor 1.0.
 Currently, queries with the following restrictions will use `OplogObserveDriver`:
 
  * [Selectors](http://docs.meteor.com/#selectors) may only contain equality checks against scalars (strings, numbers, booleans, [`ObjectID`s](http://docs.meteor.com/#collection_object_id), or `null`). Selectors with `$` operators or with equality checks against objects or arrays currently use `PollingObserveDriver`.
@@ -50,7 +50,7 @@ MONGO_OPLOG_URL=mongodb://oplogger:PasswordForOplogger@mongo-server-1.example.co
 
 ### `OplogObserveDriver` during development
 
-Starting with Meteor 0.6.7, whenever you run your local development server, the `meteor` tool will set up your local development database as a single-member replica set and automatically enable `OplogObserveDriver`.
+Starting with Meteor 0.7.0, whenever you run your local development server, the `meteor` tool will set up your local development database as a single-member replica set and automatically enable `OplogObserveDriver`.
 
 Our goal is for `OplogObserveDriver` to be indistinguishable from `PollingObserveDriver` (except that it should notice database changes faster). However, if you do find a bug in `OplogObserveDriver` that affects your app's development, then (after [reporting it](https://github.com/meteor/meteor/wiki/Contributing-to-Meteor#reporting-a-bug-in-meteor)), you can disable `OplogObserveDriver` as a workaround.
 
