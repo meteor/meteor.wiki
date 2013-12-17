@@ -26,7 +26,7 @@ Oplog tailing is automatically enabled in development mode with `meteor run`, an
 
 ### `OplogObserveDriver` in production
 
-To use oplog tailing in your production Meteor app, your MongoDB servers must be configured as a [replica set](http://docs.mongodb.org/manual/replication/); a single-`mongod` database has no oplog.
+To use oplog tailing in your production Meteor app, your MongoDB servers must be configured as a [replica set](http://docs.mongodb.org/manual/replication/); a single-`mongod` database has no oplog. Your cluster may not use Mongo sharding.
 
 Once you have set up your replica set, you need to provide read access to the oplog to a user; we recommend creating a special user (say, `oplogger`) that is used only for this purpose. Note that the oplog is shared between **all databases** served by your replica set of `mongod` processes; if you are sharing your cluster with unrelated apps, the `oplogger` user will be able to see **all changes to all databases** in your cluster. You will need Mongo administrator credentials to create this user.
 
