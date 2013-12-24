@@ -60,7 +60,7 @@ Meteor UI has a new template parser and compiler based on Handlebars, named "Spa
 
 **Future pluggable template engines.**  Having our own template parser marks a shift from trying to support existing template languages with only minor code changes.  It's become clear over time how much value comes from a great reactive templating experience, and our top priority in that area is figuring out what that looks like even if it's not possible to do using existing string-based template engines.  The good news, if you're a fan of other styles of template language, is that the long-term story actually just got better.  The interface between the Spacebars and Meteor UI packages opens the door for first-class pluggable template systems by providing a compilation target for third-party template compilers.
 
-**SVG support.**  Meteor templates may now contain embedded SVG elements in browsers that support them.
+**SVG support.**  Meteor templates may now contain embedded SVG elements in browsers that support them. See https://github.com/meteor/meteor/tree/shark/examples/clock
 
 
 ### `Template.foo` is not a function and does not return a string
