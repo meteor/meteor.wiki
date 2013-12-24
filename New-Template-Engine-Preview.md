@@ -23,7 +23,7 @@ You can play with the current work-in-progress version of the code using the `te
 
 * Various known performance issues.
 * We're considering reinstating the `{{#constant}}` helper, which is still useful in some cases.
-* Behavior of `{{#markdown}}` block helper is not finalized.
+* `{{#markdown}}` block helper only partially works at the moment.
 * Some error message are poor.
 
 ### Fine-grained updates that play nicely with jQuery
