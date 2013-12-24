@@ -75,7 +75,7 @@ This uses the `facts` package, an internal Meteor package that exposes real-time
 
 ```js
 Facts.setUserIdFilter(function (userId) {
-  var user = Meteor.users.find(userId);
+  var user = Meteor.users.findOne(userId);
   return user && user.admin;
 });
 ```
