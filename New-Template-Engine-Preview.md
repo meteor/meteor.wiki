@@ -212,7 +212,7 @@ Here are examples of the two ways to define custom block helpers.
   {{/maybeDiv}}
   ```
 
-  Components defined as helper functions accept any number of positional arguments,
+  Components defined as helper functions accept one positional argument,
   with an additional final `options` argument with any keyword arguments (if they exist).
 
 
