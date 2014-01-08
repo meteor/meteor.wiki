@@ -25,6 +25,8 @@ fixed. **We may not be able to tackle an issue opened without a
 reproduction recipe. If we can't, we'll close them it a pointer to this
 wiki section and a request for more information.**
 
+**A single code snippet is _not_ a reproduction recipe.**
+
 A reproduction recipe works like this:
 
  * Create a new Meteor app that displays the bug with as little code as
