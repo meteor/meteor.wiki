@@ -49,6 +49,77 @@ When functions or objects fit entirely on a single line, put a space inside the 
 
 `a(function () { return true; })`, not `a(function () {return true;})`
 
+## Comments
+
+Code should be well commented. Make sure to document the most important pieces of information for both users of the code and future maintainers of the code.
+
+Most functions should begin with a comment explaining what they do, what arguments they take, and what they return. A good function comment allows developers to use a function without having to read it's source.
+
+Most files should start with a comment explaining what functionality is in the file. A good file comment allows developers to understand how the different pieces in the system fit together without having to read a lot of code.
+
+Also comment liberally inside functions. For example, objects saved as class members should note what the object keys and values are. Any tricky bits of code should have a comment explaining what is going on. Focus on documenting _why_ the code is the way it is, not _what_ it does.
+
+Generally prefer `//` comments to `/*`. Use `/*` comments when putting a comment in the middle of a statement. Javadoc `/**` style comments are OK for function definitions.
+
+Bad:
+
+```javascript
+var Whirlygig = function (name) {
+  var self = this;
+  self.name = name;
+  self.values = {};
+};
+
+_.extend(Whirlygig.prototype, {
+  /* add a value */
+  addValue: function (x) {
+    self.values[x.key] = x.value - 1; // subtract 1 from value
+  },
+
+  /* get serialized list */
+  serialize: function () {
+    return _.map(self.values, function (v, k) {
+      var newVal = mungeValue(v, false);
+      return {key: k, value: v + 1}; // add 1 to values
+    });
+  }
+});
+```
+
+
+Good:
+
+```javascript
+// A Whirlygig represents a remote client's view of the global Weasel.
+// It can receive arbitrary values from the network and save them
+// for later use.
+var Whirlygig = function (name) {
+  var self = this;
+  self.name = name; // name of the remote weasel
+  self.values = {};  // remote key name -> 0-indexed value
+
+};
+
+_.extend(Whirlygig.prototype, {
+  // Take a key/value pair from the remote Weasel and save it locally.
+  addValue: function (x) {
+    // Weasels use 1-indexed arrays. Subtract 1 to convert to 0-indexed.
+    self.values[x.key] = x.value - 1;
+  },
+
+  // Return a list of stored values in a format suitable for sending to
+  // a Weasel.
+  serialize: function () {
+    return _.map(self.values, function (v, k) {
+      var newVal = mungeValue(v, false /* foldValue */);
+      // Weasels use 1-indexed arrays. Add 1 to convert back to 1-indexed.
+      newVal = newVal + 1;
+      return {key: k, value: newVal};
+    });
+  }
+});
+```
+
 ## Use camelCase for identifiers
 
 Functions should be named like `doAThing`, not `do_a_thing`.
