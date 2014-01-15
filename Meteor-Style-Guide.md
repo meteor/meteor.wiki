@@ -149,13 +149,23 @@ Use this brace style:
 
 ### Braces are optional around single-statement blocks
 
-Generally, prefer to leave out the curly braces when the body of a block is a statement that's short enough to fit on one line:
+You may leave out the curly braces when the block's condition and its body are each short enough to fit on one line:
 
     if (! alreadyDone)
       doSomething();
 
     while (node.parentNode)
       node = node.parentNode;
+
+    // BUT NOT:
+    if (somethingVeryVeryVeryVeryLong &&
+        somethingElseLong)
+      shortBody();
+    // AND NOT:
+    if (something)
+      someLongFunctionCall(
+          withThisArg,
+          andThatArg);
 
 If you feel that the code would be much easier to read with braces, though, you can add them at your discretion.
 
