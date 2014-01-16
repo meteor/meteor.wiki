@@ -373,6 +373,32 @@ All errors that are thrown or passed to callbacks should all be instances of `Er
 
 In any *package* code, when calling the `return` and `throw` methods on `Future` objects, always call them using the `fut['return']()` syntax instead of `fut.return()`, so that if the code ends up in a shared-between-server-and-client file, it doesn't fail to parse on old browsers.  (It's OK to use the simpler syntax in code in the `tools` directory.)
 
+## Functions should be consistent about whether they return a value
+
+Either: all `return`s in a function should either explicitly return a value (perhaps `undefined`), and function should end with an explicit `return` or `throw`; or there should be no `return`s in the function which return a value.  (`js2-mode.el` will complain if you don't, and often its complaints indicate an actual bug where you meant to `return false` or something.)
+
+```js
+var BAD1 = function () {
+  if (x)
+    return 5;
+};
+var BAD2 = function () {
+  if (x)
+    return;
+  return 5;
+};
+var GOOD1 = function () {
+  if (x)
+    return 5;
+  throw Error("Nope");
+};
+var GOOD2 = function () {
+  if (x)
+    return 5;
+  return undefined;
+};
+```
+
 ## Deprecated code and backwards compatibility
 
 When making breaking changes to Meteor, we try to preserve backwards compatibility when feasible. For example, if we rename a function, we also keep the old name available. When doing this, mark any backwards-compatibility code with a comment like:
