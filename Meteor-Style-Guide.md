@@ -23,13 +23,13 @@ Separate tokens with a single space as in these examples:
 
 `a = b + 1`, not `a=b+1`
 
-`function (a, b, c)`, not `function(a,b,c)`
+`function (a, b, c) { return 1; }`, not `function(a,b,c) {return 1;}`
 
 `for (i = 0; i < 3; i++)`, not `for(i=0;i<3;i++)`
 
 `a(1, 2, 3)`, not `a(1,2,3)`
 
-`{a: 1, b: 2}`, not `{a:1,b:2}`
+`{ a: 1, b: 2 }`, not `{a:1,b:2}`
 
 `if (a)`, not `if(a)`
 
@@ -48,6 +48,10 @@ When functions or objects fit entirely on a single line, put a space inside the 
 `stack.push({ parent: node, red: true })`, not `stack.push({parent:node, red: true})`
 
 `a(function () { return true; })`, not `a(function () {return true;})`
+
+Single-line arrays don't get that space though:
+
+`samples.concat([1, 2, 3])`, not `samples.concat([ 1, 2, 3 ])`
 
 ## Comments
 
@@ -126,7 +130,7 @@ Functions should be named like `doAThing`, not `do_a_thing`.
 
 Other variable names get the same treatment: `isConnected`, not `is_connected`.
 
-Originally Meteor used a different convention, in which underscores were sometimes encouraged. But now we want to move everything over to camelCase to match common JavaScript convention. Unfortunately there are functions_with_underscores in the public API and sometime before 1.0 we'll have to take a breaking change to rename them.
+Originally Meteor used a different convention, in which underscores were sometimes encouraged. But now we've moved everything over to camelCase to match common JavaScript convention. If you see old `inchworm_style` identifiers you're encouraged to convert them. There are a few places in public APIs where `inchworm_style` aliases are provided for backward compatibility. These will likely be removed for 1.0.
 
 ## Private identifiers start with underscores
 
@@ -204,17 +208,24 @@ If a function takes more arguments than there are formal parameters (via `argume
 
 ## `self` rather than `this`
 
-For methods that are more than a line or two long, always begin with `var self = this`, and always use `self`, never `this`. Ideally, do this everywhere. (Rationale: if the method contains lambdas, it is far too easy to write `this` inside the lambda, expecting to get the outer `this`. You need to use `self` in those cases. At that point, it's too hard to remember when to use `self` and when to use `this`, so you need to use `self` everywhere.)
+For methods that are more than a line or two long, always begin with `var self = this`, and always use `self`, never `this`. Ideally, do this everywhere. (Rationale: if the method contains callbacks or other local functions, it is far too easy to write `this` inside the function, expecting to get the outer `this`. You need to use `self` in those cases. At that point, it's too hard to remember when to use `self` and when to use `this`, so you need to use `self` everywhere.)
 
 ## IE limitations
 
 Do not index into strings (no `"abc"[1]`).  In `a = b.c; a()`; don't assume anything about `this` when `a` is called. If you need `this` to be something specific, always use bind, call, or apply. (Old IE will sometimes try to auto-bind a so that `this === b`!)
 
-## Don't use Javascript keywords in ways that will confuse syntax highlighters
+## Don't use Javascript keywords in ways that will confuse syntax highlighters or old browsers
 
-For example, don't name a method 'return', even if that's allowed by the Javascript grammar. Some emacs syntax highlighting modes will choke on that. Even if that doesn't happen, it's still grating to see it highlighted as a keyword.
+For example, don't name a method 'return', even if that's allowed by the Javascript grammar. Some emacs syntax highlighting modes will choke on that. Even if that doesn't happen, it's still grating to see it highlighted as a keyword. What's more, old browsers may fail to parse the code.
 
 This goes both for actual JavaScript keywords, as well as random words don't currently have special meaning in JS, but which at some point were reserved, or rumored to be reserved, or whatever, and thus have ended up in people's syntax highlighting tables. For example, 'class'. Lists of such words can be found [here](http://stackoverflow.com/questions/26255/reserved-keywords-in-javascript).
+
+Sometimes you will have to work with a third-party library that does not follow this rule. A prime offender is `Future` from the `node-fibers` library, which has a method named `return`. In this case you should use a string constant to protect the keyword, like so:
+
+    var f = new Future;
+    f['return'](123); // not f.return(123) since return is a keyword
+
+It's important that you do this, because if the code ended up in a file that is used on both the client and the server, then it could fail to parse on old browsers. The parse failure will happen even if the code can not actually ever run on the client.
 
 ## Class pattern
 
@@ -231,29 +242,29 @@ Reserve `undefined` to mean "argument not provided" or "no such key in object". 
 This code is broken:
 
     for (var a in foo) {
-      stuff.push(function () {console.log(a);}); // Broken
+      stuff.push(function () { console.log(a); }); // Broken
     }
-    _.each(stuff, function (f) {f();});
+    _.each(stuff, function (f) { f(); });
 
-If foo is `{x:1,y:2;z:3}`, it will print 'z' three times, because all three functions created inside the loop point at the same instance of the variable 'a', which will have the value it has at the end of the loop. This fix won't help:
+If foo is `{ x:1, y:2, z:3 }`, it will print 'z' three times, because all three functions created inside the loop point at the same instance of the variable `a`, which will have the value it has at the end of the loop. This fix won't help:
 
     for (var a in foo) {
       var x = a;
-      stuff.push(function () {console.log(x);}); // Still broken
+      stuff.push(function () { console.log(x); }); // Still broken
     }
-    _.each(stuff, function (f) {f();});
+    _.each(stuff, function (f) { f(); });
 
 because Javascript has only one scope per function (it is as if it floats the definition of 'x' up to the beginning of the nearest enclosing function.) You will need to do something more aggressive:
 
     // Use bind
-    var func = function (x) {console.log(x);};
+    var func = function (x) { console.log(x); };
     for (var a in foo) {
       stuff.push(_.bind(func, null, a)); // Works
     }
     _.each(stuff, function (f) {f();});
 
     // Or a higher-order function
-    var makeFunc = function (x) {return function () {console.log(x);};};
+    var makeFunc = function (x) { return function () { console.log(x); }; };
     for (var a in foo) {
       stuff.push(makeFunc(a)); // Works
     }
@@ -264,13 +275,13 @@ because Javascript has only one scope per function (it is as if it floats the de
     for (var a in foo) {
       addFunc(a); // Works
     }
-    _.each(stuff, function (f) {f();});
+    _.each(stuff, function (f) { f(); });
 
     // Or don't use a native loop
     _.each(_.keys(a), function (x) {
-      stuff.push(function () {console.log(x);}); // Works
+      stuff.push(function () { console.log(x); }); // Works
     });
-    _.each(stuff, function (f) {f();});
+    _.each(stuff, function (f) { f(); });
 
     // Or refactor to avoid
     for (var a in foo) {
@@ -304,6 +315,8 @@ If you have a value that could be truthy or falsey, and you want to convert it t
     this.name = this.name || "Anonymous";
 
     _.each(this.items || [], function () { ... });
+
+But be careful. This doesn't work if `false` is a valid value.
 
 ## `&&` for conditional function calls
 
@@ -368,10 +381,6 @@ However, this is just a guideline. You should do whatever will make life easiest
 ## Error objects
 
 All errors that are thrown or passed to callbacks should all be instances of `Error`. They should not be instances of `Meteor.Error` unless they are errors meant to go over the wire via DDP. That is, only use a `Meteor.Error` to specifically tell the client something, not to indicate a programming error or an unexpected condition in common code.
-
-## Future objects
-
-In any *package* code, when calling the `return` and `throw` methods on `Future` objects, always call them using the `fut['return']()` syntax instead of `fut.return()`, so that if the code ends up in a shared-between-server-and-client file, it doesn't fail to parse on old browsers.  (It's OK to use the simpler syntax in code in the `tools` directory.)
 
 ## Functions should be consistent about whether they return a value
 
