@@ -420,74 +420,75 @@ In addition, when feasible (eg, aliasing a function name), put the backwards com
 
 ## Exports in CommonJS modules (eg, node.js code)
 
-Normally in Meteor code, both packages and apps, you don't use CommonJS constructs such as `require` and `exports`. Instead you let the Meteor linker manage your imports and exports for you. However, if you work on the `meteor` command line tool, you're writing bare node.js code and the following applies.
+Normally in Meteor code, both packages and apps, you don't use CommonJS constructs such as `require` and `exports`. Instead you let Meteor set up your imports and exports for you. However, if you work on the `meteor` command line tool, you're writing bare node.js code and the following applies.
 
 This is the generally preferred style for module exports. It's a good all-around, general purpose style:
 
     // mypackage.js
-    //
-    // var mypackage = exports;
-    //
-    // mypackage.someFunction = function () {
-    //   ...
-    // };
-    //
-    // var helperFunction = function {
-    //   ...
-    // };
-    //
-    // mypackage.otherFunction = function () {
-    //   helperFunction();
-    //   mypackage.someFunction();
-    //   ...
-    // };
+    
+    var mypackage = exports;
+    
+    mypackage.someFunction = function () {
+      ...
+    };
+    
+    var helperFunction = function {
+      ...
+    };
+    
+    mypackage.otherFunction = function () {
+      helperFunction();
+      mypackage.someFunction();
+      ...
+    };
 
 Here's another acceptable style. It's good when you want to make it very clear what exactly symbols a module exports, since all of the exports are grouped at the bottom. However this comes at a cost: First, when you when you look at a given function, you can't tell whether it's exported. Second, it's harder to copy and paste between mypackage.js and other files, because you call `someFunction` as `someFunction()` inside the file, but `mypackage.someFunction()` from outside the file. Use this style when you have a specific reason to:
 
     // mypackage.js
-    //
-    // var someFunction = function () {
-    //   ...
-    // };
-    //
-    // var helperFunction = function {
-    //   ...
-    // };
-    //
-    // var otherFunction = function () {
-    //   helperFunction();
-    //   someFunction();
-    //   ...
-    // };
-    //
-    // _.extend(exports, {
-    //   someFunction: someFunction,
-    //   otherFunction: otherFunction
-    // });
+    
+    var someFunction = function () {
+      ...
+    };
+    
+    var helperFunction = function {
+      ...
+    };
+    
+    var otherFunction = function () {
+      helperFunction();
+      someFunction();
+      ...
+    };
+    
+    _.extend(exports, {
+      someFunction: someFunction,
+      otherFunction: otherFunction
+    });
 
 Don't use the following style. Besides requiring an extra indent level, it forces all variables and functions that aren't exported to move to the top or the bottom of the file. That harms readability and is obnoxious, and there are no compensating benefits:
 
     // WRONG -- DON'T DO THIS
-    //
-    // var helperFunction = function {
-    //   ...
-    // };
-    //
-    // var mypackage = exports;
-    // _.extend(mypackage, {
-    //
-    //   someFunction: function () {
-    //     ...
-    //   },
-    //
-    //   otherFunction = function () {
-    //     helperFunction();
-    //     mypackage.someFunction();
-    //     ...
-    //   }
-    //
-    // });
-    //
+
+    var mypackage = exports;
+    
+    var helperFunction = function {
+      ...
+    };
+    
+    _.extend(mypackage, {
+    
+      someFunction: function () {
+        ...
+      },
+    
+      otherFunction = function () {
+        helperFunction();
+        mypackage.someFunction();
+        ...
+      }
+    
+    });
+    
     // WRONG -- DON'T DO THIS
 
-Of course, to be clear, `_.extend` is great for putting methods onto prototypes. Just don't use it to put exported functions onto `exports` for the reasons noted above.
+To be clear, `_.extend` is great for putting methods onto prototypes. Just don't use it to put exported functions onto `exports` for the reasons noted above.
