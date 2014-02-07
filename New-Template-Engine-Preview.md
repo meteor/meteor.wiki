@@ -1,6 +1,6 @@
 December 16, 2013
 
-The first stage of "Meteor UI" is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, currently in preview (i.e. available on a branch and in preview release builds).
+Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, currently in preview (i.e. available on a branch and in preview release builds).
 
 This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the rendered callback).
 
@@ -22,9 +22,7 @@ You can play with the current work-in-progress version of the code using the `te
 #### Current known limitations to be resolved prior to release
 
 * Various known performance issues.
-* We're considering reinstating the `{{#constant}}` helper, which is still useful in some cases.
-* `{{#markdown}}` block helper only partially works at the moment.
-* Some error message are poor.
+* Error handling can be better
 
 ### Fine-grained updates that play nicely with jQuery
 
@@ -104,17 +102,21 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
 
   Template.foo.post = function () {
     return Template[this.postName]({foo: "bar"});
-  }
+  };
   ```
 
   New:
 
   ```
-  {{> post}}
+  {{> post postData}}
 
   Template.foo.post = function () {
-    return Template[this.postName].withData({foo: "bar"});
-  }
+    return Template[this.postName];
+  };
+
+  Template.foo.postData = function () {
+    return {foo: bar};
+  };
   ```
 
 3. Custom block helpers.  See section ['New pattern for defining custom block helpers'](https://github.com/meteor/meteor/wiki/New-Template-Engine-Preview#new-pattern-for-defining-custom-block-helpers).
@@ -132,8 +134,6 @@ The most common use of `Meteor.render` was for inserting some reactive Meteor UI
 UI.insert(UI.render(Template.foo), document.body)
 
 UI.insert(UI.render(Template.bar), parentNode, beforeNode)
-
-UI.insert(UI.render(Template.baz.withData(myData)), containerDiv)
 ```
 
 In other words, `UI.render` instantiates a template and `UI.insert` adds it as a child of some element in the DOM.
@@ -177,7 +177,9 @@ Here are examples of the two ways to define custom block helpers.
   Within templates that are used as block helpers, use `{{> content}}`
   and `{{> elseContent}}` to insert the main or else contents passed
   to your helper. When defining a block helper as a template, there is
-  no way to access positional arguments.
+  no way to access positional arguments. If keyword arguments are passed
+  and no positional argument, the keyword arguments are bundled into
+  an object which is set as the data context.
 
 2. Defining `{{#maybeDiv}}` as a helper returning a template:
 
