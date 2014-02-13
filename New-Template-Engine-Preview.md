@@ -1,4 +1,4 @@
-December 16, 2013
+February 12, 2014
 
 Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, currently in preview (i.e. available on a branch and in preview release builds).
 
