@@ -77,14 +77,14 @@ var Whirlygig = function (name) {
 _.extend(Whirlygig.prototype, {
   /* add a value */
   addValue: function (x) {
-    self.values[x.key] = x.value - 1; // subtract 1 from value
+    self.values[x.key] = x.value - 1;  // subtract 1 from value
   },
 
   /* get serialized list */
   serialize: function () {
     return _.map(self.values, function (v, k) {
       var newVal = mungeValue(v, false);
-      return {key: k, value: v + 1}; // add 1 to values
+      return {key: k, value: v + 1};  // add 1 to values
     });
   }
 });
@@ -99,7 +99,7 @@ Good:
 // for later use.
 var Whirlygig = function (name) {
   var self = this;
-  self.name = name; // name of the remote weasel
+  self.name = name;  // name of the remote weasel
   self.values = {};  // remote key name -> 0-indexed value
 
 };
