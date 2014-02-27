@@ -1,8 +1,10 @@
-February 12, 2014
+February 27, 2014
 
-Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Meteor UI is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, currently in preview (i.e. available on a branch and in preview release builds).
+Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Blaze is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, to be released with Meteor 0.8.0.
 
-This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for many apps, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the rendered callback).
+This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for some apps and packages, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the rendered callback).
+
+Use it now by running your app against the "blaze-rc0" release: run `meteor update --release blaze-rc0` in your app directory.
 
 The following sections, listed here, explain the major changes in the new template engine:
 
@@ -16,13 +18,6 @@ The following sections, listed here, explain the major changes in the new templa
 * [Events use jQuery](#wiki-events-use-jquery)
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
-
-You can play with the current work-in-progress version of the code by checking out the `shark` branch (it's an internal codename).
-
-#### Current known limitations to be resolved prior to release
-
-* Various known performance issues.
-* Error handling can be better
 
 ### Fine-grained updates that play nicely with jQuery
 
