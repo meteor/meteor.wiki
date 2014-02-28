@@ -56,6 +56,7 @@ Meteor UI has a new template parser and compiler based on Handlebars, named "Spa
 
 **SVG support.**  Meteor templates may now contain embedded SVG elements in browsers that support them. See https://github.com/meteor/meteor/tree/shark/examples/clock
 
+For a full description of Spacebars and how it differs from Handlebars take a look at the [Spacebars docs](https://github.com/meteor/meteor/blob/shark/packages/spacebars/README.md).
 
 ### `Template.foo` is not a function and does not return a string
 
