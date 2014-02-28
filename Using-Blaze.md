@@ -16,6 +16,7 @@ Use it now by running your app against the "blaze-rc0" release: run `meteor upda
 * [`Meteor.render` has been removed](#wiki-meteorrender-has-been-removed)
 * [New pattern for defining custom block helpers](#wiki-new-pattern-for-defining-custom-block-helpers)
 * [Events use jQuery](#wiki-events-use-jquery)
+* [Conditional attributes with no value (eg `checked`, `selected`)](#wiki-conditional-attributes-with-no-value-eg-checked-selected)
 * [New pattern for attributes with no value (eg `checked`, `selected`)]
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * [No more 'tap' event](#wiki-no-more-tap-event)
