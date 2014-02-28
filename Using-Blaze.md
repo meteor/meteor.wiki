@@ -6,7 +6,7 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 
 Use it now by running your app against the "blaze-rc0" release: run `meteor update --release blaze-rc0` in your app directory.
 
-**Most apps require very little changes** but some more advanced APIs have changed. The following sections, listed here, explain the major changes in the new template engine:
+**Most apps require very few changes** but some more advanced APIs have changed. The following sections, listed here, explain the major changes in the new template engine:
 
 * [Fine-grained updates that play nicely with jQuery](#wiki-fine-grained-updates-that-play-nicely-with-jquery)
 * [No more `{{#constant}}`, `{{#isolate}}`, or `preserve`](#wiki-no-more-constant-isolate-or-preserve)
