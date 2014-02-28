@@ -237,6 +237,8 @@ This is not yet supported on Blaze (you'll get an error). The replacement is:
 <input type="checkbox" checked={{isChecked}} />
 ```
 
+When `isChecked` returns a falsey value, the attribute is removed.
+
 ### `UI.body` is now a template corresponding to the entire `BODY` element.
 
 You no longer need to create a top-level container template to define helpers and event handlers. Define them directly on `UI.body`. The API is the same as for any other template. For example,
