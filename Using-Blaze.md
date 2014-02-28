@@ -235,3 +235,8 @@ UI.body.events({
   }
 });
 ```
+
+
+### No more 'tap' event
+
+Previous versions of Meteor ship with a synthesized 'tap' event, implementing a zero-delay click event on mobile browsers. Unfortunately this event never worked very well. We're eliminating it. If you still want this functionality, use one of the excellent third party solutions.
