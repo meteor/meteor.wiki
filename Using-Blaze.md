@@ -35,7 +35,7 @@ Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape va
 
 ### Rendered callback only fires once
 
-The `rendered` callback now only fires once per template instance, when the template is first rendered.  Template instances are never re-rendered in the new rendering model.  We expect this to greatly simplify dealing with the `rendered` callback!
+The `rendered` callback now only fires once per template instance, when the template is first rendered into the DOM.  Template instances are never re-rendered in the new rendering model.  We expect this to greatly simplify dealing with the `rendered` callback!
 
 If you depended on the old behavior, here's an example of how to [port a simple app](https://github.com/avital/meteor-ui-new-rendered-callback) using the old `rendered` semantics.
 
