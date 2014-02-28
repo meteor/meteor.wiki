@@ -17,6 +17,7 @@ Use it now by running your app against the "blaze-rc0" release: run `meteor upda
 * [New pattern for defining custom block helpers](#wiki-new-pattern-for-defining-custom-block-helpers)
 * [Events use jQuery](#wiki-events-use-jquery)
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
+* [No more 'tap' event](#wiki-no-more-tap-event)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
 ### Fine-grained updates that play nicely with jQuery
@@ -239,4 +240,4 @@ UI.body.events({
 
 ### No more 'tap' event
 
-Previous versions of Meteor ship with a synthesized 'tap' event, implementing a zero-delay click event on mobile browsers. Unfortunately this event never worked very well. We're eliminating it. If you still want this functionality, use one of the excellent third party solutions.
+Previous versions of Meteor ship with a synthesized 'tap' event, implementing a zero-delay click event on mobile browsers. Unfortunately this event never worked very well. We're eliminating it. Instead, use one of the excellent third party solutions.
