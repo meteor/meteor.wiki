@@ -16,6 +16,7 @@ Use it now by running your app against the "blaze-rc0" release: run `meteor upda
 * [`Meteor.render` has been removed](#wiki-meteorrender-has-been-removed)
 * [New pattern for defining custom block helpers](#wiki-new-pattern-for-defining-custom-block-helpers)
 * [Events use jQuery](#wiki-events-use-jquery)
+* [New pattern for attributes with no value (eg `checked`, `selected`)]
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * [No more 'tap' event](#wiki-no-more-tap-event)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
@@ -225,6 +226,16 @@ If you don't use jQuery and are concerned about having a dependency on it, we ar
 
 There's also the future possibility of using browser feature detection to download different code on different browsers, so that only IE 8 would ever receive IE 8 compatibility hacks.
 
+### Conditional attributes with no value (eg `checked`, `selected`)
+On spark, the following code snippet works:
+```js
+<input type="checkbox" {{#if isChecked}}checked{{/if}} />
+```
+
+This is not yet supported on Blaze (you'll get an error). The replacement is:
+```js
+<input type="checkbox" checked={{isChecked}} />
+```
 
 ### `UI.body` is now a template corresponding to the entire `BODY` element.
 
