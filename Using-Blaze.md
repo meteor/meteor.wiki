@@ -129,9 +129,9 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
 The most common use of `Meteor.render` was for inserting some reactive Meteor UI content into an existing document.  At present, this is the API used to achieve this:
 
 ```
-UI.DomRange.insert(UI.render(Template.foo), document.body)
+UI.DomRange.insert(UI.render(Template.foo).dom, document.body)
 
-UI.DomRange.insert(UI.render(Template.bar), parentNode, beforeNode)
+UI.DomRange.insert(UI.render(Template.bar).dom, parentNode, beforeNode)
 ```
 
 In other words, `UI.render` instantiates a template and `UI.DomRange.insert` adds it as a child of some element in the DOM.
