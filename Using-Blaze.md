@@ -169,7 +169,7 @@ Here are examples of the two ways to define custom block helpers.
     2 is even
   {{else}}
     2 is odd
-  {{/if}}
+  {{/ifEven}}
   ```
 
   Within templates that are used as block helpers, use `{{> content}}`
