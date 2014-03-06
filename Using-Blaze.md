@@ -65,8 +65,8 @@ For a full description of Spacebars and how it differs from Handlebars take a lo
 
 Due to the new template parser, your HTML must be well-formed. On shark,
 HTML parsing was done by the browser which is more lenient.
-In addition, currently our HTML parser [doesn't automatically close tags](https://github.com/meteor/meteor/issues/1842)
-such as <P> or <LI>.
+In addition, currently our HTML parser doesn't fully implement
+the HTML spec -- specifically, it [doesn't automatically close certain tags](https://github.com/meteor/meteor/issues/1842).
 
 ### `Template.foo` is not a function and does not return a string
 
