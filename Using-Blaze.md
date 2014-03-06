@@ -32,7 +32,8 @@ It's worth noting that Spark's match-and-patch algorithm is gone. Therefore, for
 
 ### No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
 
-Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape various consequences of the old rendering model, these directives have all been removed.
+Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape various consequences of the old rendering model, these directives have all been removed. In addition, the `preserve-inputs` package has no
+effect and is deprecated.
 
 
 ### Rendered callback only fires once
