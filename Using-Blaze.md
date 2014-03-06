@@ -12,6 +12,7 @@ Use it now by running your app against the "blaze-rc0" release: run `meteor upda
 * [No more `{{#constant}}`, `{{#isolate}}`, or `preserve`](#wiki-no-more-constant-isolate-or-preserve)
 * [Rendered callback only fires once](#wiki-rendered-callback-only-fires-once)
 * [New Template Parser](#wiki-new-template-parser)
+* [HTML must be well-formed)(#html-must-be-well-formed)
 * [`Template.foo` is not a function and does not return a string](#wiki-templatefoo-is-not-a-function-and-does-not-return-a-string)
 * [`Meteor.render` has been removed](#wiki-meteorrender-has-been-removed)
 * [New pattern for defining custom block helpers](#wiki-new-pattern-for-defining-custom-block-helpers)
@@ -58,6 +59,14 @@ Meteor UI has a new template parser and compiler based on Handlebars, named "Spa
 **SVG support.**  Meteor templates may now contain embedded SVG elements in browsers that support them. See https://github.com/meteor/meteor/tree/shark/examples/clock
 
 For a full description of Spacebars and how it differs from Handlebars take a look at the [Spacebars docs](https://github.com/meteor/meteor/blob/shark/packages/spacebars/README.md).
+
+
+### HTML must be well-formed
+
+Due to the new template parser, your HTML must be well-formed. On shark,
+HTML parsing was done by the browser which is more lenient.
+In addition, currently our HTML parser [doesn't automatically close tags](https://github.com/meteor/meteor/issues/1842)
+such as <P> or <LI>.
 
 ### `Template.foo` is not a function and does not return a string
 
