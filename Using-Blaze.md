@@ -12,7 +12,7 @@ Use it now by running your app against the "blaze-rc0" release: run `meteor upda
 * [No more `{{#constant}}`, `{{#isolate}}`, or `preserve`](#wiki-no-more-constant-isolate-or-preserve)
 * [Rendered callback only fires once](#wiki-rendered-callback-only-fires-once)
 * [New Template Parser](#wiki-new-template-parser)
-* [HTML must be well-formed)(#html-must-be-well-formed)
+* [HTML must be well-formed](#wiki-html-must-be-well-formed)
 * [`Template.foo` is not a function and does not return a string](#wiki-templatefoo-is-not-a-function-and-does-not-return-a-string)
 * [`Meteor.render` has been removed](#wiki-meteorrender-has-been-removed)
 * [New pattern for defining custom block helpers](#wiki-new-pattern-for-defining-custom-block-helpers)
