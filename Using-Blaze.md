@@ -189,9 +189,11 @@ Here are examples of the two ways to define custom block helpers.
   and no positional argument, the keyword arguments are bundled into
   an object which is set as the data context.
 
-2. Defining `{{#maybeDiv}}` as a helper returning a template:
+2. Defining `{{#maybeDiv}}` as a helper returning a template (via positional argument):
 
-  This block helper accepts one boolean positional argument. If it evaluates
+  This block helper accepts one boolean positional argument. Notably,
+  the positional argument to a template inclusion or block helper now
+  sets the data context. If it evaluates
   to `true`, a `div` wrapper element is used. Otherwise, no wrapper element
   is used.
 
@@ -207,7 +209,12 @@ Here are examples of the two ways to define custom block helpers.
     {{> content}}
   </template>
 
-  Handlebars.registerHelper('maybeDiv', function (isBlock) {
+  Handlebars.registerHelper('maybeDiv', function () {
+    // extract boolean value from data context. the data context is
+    // always an object -- in this case it's a wrapped boolean object.
+    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+    var isBlock = this.valueOf();
+
     if (isBlock)
       return Template._maybeDiv_wrapInDiv;
     else
