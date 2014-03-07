@@ -1,4 +1,4 @@
-February 27, 2014
+March 6, 2014
 
 Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Blaze is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, to be released with Meteor 0.8.0.
 
@@ -127,9 +127,38 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   };
   ```
 
-3. Custom block helpers.  See section ['New pattern for defining custom block helpers'](#wiki-new-pattern-for-defining-custom-block-helpers).
+3. Dynamically chooses a template to render with a given data context
 
-4. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
+  Old:
+
+  ```
+  {{dynamicTemplate name="templateName" data=dataContext}}
+
+  Template.foo.dynamicTemplate = function (opts) {
+    return Template[opts.name](opts.data);
+  };
+  ```
+
+  New:
+  ```
+  {{> dynamicTemplate name="templateName" data=dataContext}}
+
+  <template name="dynamicTemplate">
+    {{#with chooseTemplate name}}
+      {{#with ../data}}  {{! gets the original 'data' argument to DynamicTemplate}}
+        {{> ..}}         {{! gets the return value from chooseTemplate(name) }}
+      {{/with}}
+    {{/with}}
+  </template>
+
+  Template.dynamicTemplate.chooseTemplate = function (name) {
+    return Template[name];
+  }
+  ```
+
+4. Custom block helpers.  See section ['New pattern for defining custom block helpers'](#wiki-new-pattern-for-defining-custom-block-helpers).
+
+5. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
 
 
 ### `Meteor.render` has been removed
