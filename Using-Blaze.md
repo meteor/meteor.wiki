@@ -191,7 +191,7 @@ Here are examples of the two ways to define custom block helpers.
 
 2. Defining `{{#maybeDiv}}` as a helper returning a template (via positional argument):
 
-  This block helper accepts one boolean positional argument. Notably,
+  This block helper accepts one boolean positional argument. In Blaze,
   the positional argument to a template inclusion or block helper now
   sets the data context. If it evaluates
   to `true`, a `div` wrapper element is used. Otherwise, no wrapper element
@@ -229,9 +229,31 @@ Here are examples of the two ways to define custom block helpers.
   {{/maybeDiv}}
   ```
 
-  Components defined as helper functions accept one positional argument,
-  with an additional final `options` argument with any keyword arguments (if they exist).
+3. Defining `{{#maybeDiv}}` as a helper returning a template (via keyword argument):
 
+  This block helper does the same as the previous example, but it's argument is passed in a
+  keyword argument named 'inDiv' rather than as a positional argument.
+  In Blaze, keyword arguments to a template inclusion or block helper get bundled
+  together into a single object, which is set as the data context.
+
+  Definition (assuming the templates `_maybeDiv_wrapInDiv` and `_maybeDiv_noop` as before):
+  ```
+  Handlebars.registerHelper('maybeDiv', function () {
+    var isBlock = this.inDiv;
+
+    if (isBlock)
+      return Template._maybeDiv_wrapInDiv;
+    else
+      return Template._maybeDiv_noop;
+  });
+  ```
+
+  Usage:
+  ```
+  {{#maybeDiv inDiv=true}}
+    contents
+  {{/maybeDiv}}
+  ```
 
 ### Events use jQuery
 
