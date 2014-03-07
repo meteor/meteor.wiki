@@ -127,7 +127,7 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   };
   ```
 
-3. Dynamically chooses a template to render with a given data context
+3. Dynamically render a template with a given data context
 
   Old:
 
