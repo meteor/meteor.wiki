@@ -139,15 +139,15 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   };
   ```
 
-  New (notably, in Blaze, keyword arguments to inclusion or block helpers
-  are bundled into a single object which becomes the data context):
+  New: (Notably, in Blaze, keyword arguments to inclusion or block helpers
+  are bundled into a single object which becomes the new data context)
   ```
   {{> dynamicTemplate name="templateName" data=dataContext}}
 
   <template name="dynamicTemplate">
     {{#with chooseTemplate name}}
-      {{#with ../data}}  {{! gets the original 'data' argument to DynamicTemplate}}
-        {{> ..}}         {{! gets the return value from chooseTemplate(name) }}
+      {{#with ../data}}  {{! original 'data' argument to DynamicTemplate}}
+        {{> ..}}         {{! return value from chooseTemplate(name) }}
       {{/with}}
     {{/with}}
   </template>
