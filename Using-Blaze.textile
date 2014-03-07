@@ -64,7 +64,7 @@ For a full description of Spacebars and how it differs from Handlebars take a lo
 
 ### HTML must be well-formed
 
-Due to the new template parser, your HTML must be well-formed. On shark,
+Due to the new template parser, your HTML must be well-formed. In Spark,
 HTML parsing was done by the browser which is more lenient.
 In addition, currently our HTML parser doesn't fully implement
 the HTML spec -- specifically, it [doesn't automatically close certain tags](https://github.com/meteor/meteor/issues/1842).
