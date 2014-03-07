@@ -139,7 +139,8 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   };
   ```
 
-  New:
+  New (notably, in Blaze, keyword arguments to inclusion or block helpers
+  are bundled into a single object which becomes the data context):
   ```
   {{> dynamicTemplate name="templateName" data=dataContext}}
 
