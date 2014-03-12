@@ -229,9 +229,19 @@ It's important that you do this, because if the code ended up in a file that is 
 
 ## Class pattern
 
-Prefer singleton objects to closures if there is any chance your closure might ever possibly get refactored into an object (which is often the case).
-
 Use the native Javascript system: `new` and prototypes. Begin your constructor function with (1) `var self = this`, and then (2) define every single attribute that will ever be defined on the object, in straight-line code, commenting each one. If any of them are public, indicate this in the comments. Then, define methods on the class by extending its prototype. Private methods should start with `_`. For public (API) classes, avoid private methods if possible/convenient, but don't go to extreme lengths.
+
+## Singletons
+
+Don't use global variables (or a closure) instead of an object just because the object would be a singleton. That is: if you have something that can logically be seen as an object, with attributes and methods that act on the attributes, make it a proper object even if there will only ever be one instance of that object.
+
+Don't make the attributes into file-scope variables and make the methods into exported functions, and don't use the closure-based module pattern from "Javascript: The Good Parts".
+
+Instead, use the normal class pattern for your object, and then instantiate the object once at the end of the file.
+
+Good criteria for deciding whether you should use an object or file-scope variables:
+* In the future, is it even remotely conceivable that someone would ever want to have two instances of this thing?
+* Even if not, does this functionality add up to something that is logically an object? (Is it a set of methods that control access to some private state? If not, would it be clearer if it were expressed that way?)
 
 ## Avoid setting variables to `undefined` -- instead, use `null`
 
