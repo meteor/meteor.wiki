@@ -1,10 +1,10 @@
-March 6, 2014
+March 13, 2014
 
 Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Blaze is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, to be released with Meteor 0.8.0.
 
 This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for some apps and packages, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the rendered callback).
 
-Use it now by running your app against the "blaze-rc0" release: run `meteor update --release blaze-rc0` in your app directory.
+Use it now by running your app against the "blaze-rc1" release: run `meteor update --release blaze-rc1` in your app directory.
 
 **Most apps require very few changes** but some more advanced APIs have changed. The following sections, listed here, explain the major changes in the new template engine:
 
@@ -21,6 +21,7 @@ Use it now by running your app against the "blaze-rc0" release: run `meteor upda
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * [No more 'tap' event](#wiki-no-more-tap-event)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
+* `UI.getElementData` instead of `Spark.getDataContext`
 
 ### Fine-grained updates that play nicely with jQuery
 
@@ -169,13 +170,14 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
 The most common use of `Meteor.render` was for inserting some reactive Meteor UI content into an existing document.  At present, this is the API used to achieve this:
 
 ```
-UI.DomRange.insert(UI.render(Template.foo).dom, document.body)
+UI.insert(UI.render(Template.foo), document.body)
 
-UI.DomRange.insert(UI.render(Template.bar).dom, parentNode, beforeNode)
+UI.insert(UI.renderWithData(Template.foo, {bar: "baz"}), document.body)
+
+UI.insert(UI.render(Template.bar), parentNode, beforeNode)
 ```
 
-In other words, `UI.render` instantiates a template and `UI.DomRange.insert` adds it as a child of some element in the DOM.
-
+In other words, `UI.render` instantiates a template and `UI.insert` adds it as a child of some element in the DOM. `UI.renderWithData` is like `UI.render` which also sets the data context.
 
 ### New pattern for defining custom block helpers
 
@@ -192,9 +194,9 @@ Here are examples of the two ways to define custom block helpers.
   ```
   <template name="ifEven">
     {{#if isEven value}}
-      {{> content}}
+      {{> UI.contentBlock}}
     {{else}}
-      {{> elseContent}}
+      {{> UI.elseBlock}}
     {{/if}}
   </template>
 
@@ -212,8 +214,8 @@ Here are examples of the two ways to define custom block helpers.
   {{/ifEven}}
   ```
 
-  Within templates that are used as block helpers, use `{{> content}}`
-  and `{{> elseContent}}` to insert the main or else contents passed
+  Within templates that are used as block helpers, use `{{> UI.contentBlock}}`
+  and `{{> UI.elseBlock}}` to insert the main or else contents passed
   to your helper. When defining a block helper as a template, there is
   no way to access positional arguments. If keyword arguments are passed
   and no positional argument, the keyword arguments are bundled into
@@ -231,12 +233,12 @@ Here are examples of the two ways to define custom block helpers.
   ```
   <template name="_maybeDiv_wrapInDiv">
     <div>
-      {{> content}}
+      {{> UI.contentBlock}}
     </div>
   </template>
 
   <template name="_maybeDiv_noop">
-    {{> content}}
+    {{> UI.contentBlock}}
   </template>
 
   Handlebars.registerHelper('maybeDiv', function () {
