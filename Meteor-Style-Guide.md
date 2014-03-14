@@ -428,6 +428,26 @@ where 0.6.4 is the last release which had the old behavior. (Ignore patch releas
 
 In addition, when feasible (eg, aliasing a function name), put the backwards compatibility code in a file called `deprecated.js` in the package.
 
+## Initializing object member variables
+
+Always initialize all member variables in an object constructor. This is so you don't have to search through the file to find all the potential member variables. It's also a good place to comment on what each variable is.
+
+```
+var Foo = function (options) {
+  var self = this;
+  // Have we done the thing already?
+  self.doneThingYet = null;   // <- good
+};
+
+_.extend(Foo.prototype, {
+  doThing: function () {
+    var self = this;
+    self.doneThingYet = true;
+    self.thingResults = 4;  // <- bad. using an undeclared variable.
+  }
+});
+```
+
 ## Exports in CommonJS modules (eg, node.js code)
 
 Normally in Meteor code, both packages and apps, you don't use CommonJS constructs such as `require` and `exports`. Instead you let Meteor set up your imports and exports for you. However, if you work on the `meteor` command line tool, you're writing bare node.js code and the following applies.
