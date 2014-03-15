@@ -17,7 +17,7 @@ We are starting by taking a conservative approach and only using `OplogObserveDr
 In the current released version of Meteor (0.7.0.1), queries with the following restrictions will use `OplogObserveDriver`:
 
  * [Selectors](http://docs.meteor.com/#selectors) may only contain equality checks against scalars (strings, numbers, booleans, [`ObjectID`s](http://docs.meteor.com/#collection_object_id), or `null`). Selectors with `$` operators or with equality checks against objects or arrays currently use `PollingObserveDriver`.  (On the unreleased `devel` branch, this has been relaxed: any selector supported by Minimongo not containing `$where` or `$near` works. Run your app with `meteor --release oplog-with-operators` to try out a preview of what will come in the next release.)
- * Queries may not specify the `limit` or `skip` options.
+ * Queries may not specify the `skip` option.
  * [Field specifiers](http://docs.meteor.com/#fieldspecifiers) may not use `$` operators such as `$slice`.
  * Calls to `observeChanges` may not use the "ordered" callbacks `addedBefore` and `movedBefore`. (The implicit call to `observeChanges` which occurs when you return a cursor from a [publish function](http://docs.meteor.com/#meteor_publish) does not uses the ordered callbacks.)
 
