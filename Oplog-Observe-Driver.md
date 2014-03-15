@@ -16,7 +16,7 @@ Meteor now knows how to read the MongoDB "operations log" --- a special collecti
 We are starting by taking a conservative approach and only using `OplogObserveDriver` for a subset of queries where we have carefully audited the Minimongo source and are relatively confident that its logic matches MongoDB's. We plan to expand the set of supported queries substantially before Meteor 1.0.
 In the current released version of Meteor (0.7.0.1), queries with the following restrictions will use `OplogObserveDriver`:
 
- * [Selectors](http://docs.meteor.com/#selectors) may only contain equality checks against scalars (strings, numbers, booleans, [`ObjectID`s](http://docs.meteor.com/#collection_object_id), or `null`). Selectors with `$` operators or with equality checks against objects or arrays currently use `PollingObserveDriver`.  (On the unreleased `devel` branch, this has been relaxed: any selector supported by Minimongo not containing `$where` or `$near` works. Run your app with `meteor --release oplog-with-operators` to try out a preview of what will come in the next release.)
+ * [Selectors](http://docs.meteor.com/#selectors) containing geospatial operators or `$where` operator currently use `PollingObserveDriver`.
  * Queries may not specify the `skip` option.
  * [Field specifiers](http://docs.meteor.com/#fieldspecifiers) may not use `$` operators such as `$slice`.
  * Calls to `observeChanges` may not use the "ordered" callbacks `addedBefore` and `movedBefore`. (The implicit call to `observeChanges` which occurs when you return a cursor from a [publish function](http://docs.meteor.com/#meteor_publish) does not uses the ordered callbacks.)
