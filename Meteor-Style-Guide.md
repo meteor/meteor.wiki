@@ -17,6 +17,10 @@ Subsequent lines (if any) can be fairly verbose and detailed.  Use your judgemen
 
 Emacs users should check out [js2-mode](https://github.com/mooz/js2-mode) for a nice way to avoid silly javascript errors, and help enforce standards.
 
+## Line length
+
+Try to stick to 80 characters per line. Comments should be line-wrapped to under 80 characters. It's OK to occasionally go over 80 characters if it substantially improves later indentation, or if there is no good way to break the line.
+
 ## Spaces between tokens
 
 Separate tokens with a single space as in these examples:
