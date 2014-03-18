@@ -1,6 +1,6 @@
-December 13, 2013
+March 18, 2014
 
-We are beginning to rework how Meteor gets real-time database updates from MongoDB.
+In Meteor 0.7, we reworked how Meteor gets real-time database updates from MongoDB.
 
 The key method that Meteor adds to the MongoDB API which makes it into a real-time database API is [`cursor.observeChanges`](http://docs.meteor.com/#observe_changes). `observeChanges` run an arbitrary MongoDB query, returns its results via `added` callbacks, and then **continues to watch the query** and calls additional callbacks as its results change.
 
@@ -13,13 +13,11 @@ Meteor now knows how to read the MongoDB "operations log" --- a special collecti
 
 `OplogObserveDriver` needs to understand the meaning of MongoDB [selectors](http://docs.meteor.com/#selectors), [field specifiers](http://docs.meteor.com/#fieldspecifiers), [modifiers](http://docs.meteor.com/#modifiers), and [sort specifiers](http://docs.meteor.com/#sortspecifiers) at a much deeper level than `PollingObserveDriver`. This is because it actually needs to understand how write operations that it sees in the oplog interact with queries, instead of just relying on the MongoDB server to repeatedly execute the query. To deal with these structures, `OplogObserveDriver` uses Meteor's implementation of the MongoDB query engine, [Minimongo](https://github.com/meteor/meteor/tree/master/packages/minimongo), which Meteor also uses as its client-side local database cache.
 
-We are starting by taking a conservative approach and only using `OplogObserveDriver` for a subset of queries where we have carefully audited the Minimongo source and are relatively confident that its logic matches MongoDB's. We plan to expand the set of supported queries substantially before Meteor 1.0.
-In the current released version of Meteor (0.7.0.1), queries with the following restrictions will use `OplogObserveDriver`:
-
- * [Selectors](http://docs.meteor.com/#selectors) containing geospatial operators or `$where` operator currently use `PollingObserveDriver`.
- * Queries may not specify the `skip` option.
- * [Field specifiers](http://docs.meteor.com/#fieldspecifiers) may not use `$` operators such as `$slice`.
- * Calls to `observeChanges` may not use the "ordered" callbacks `addedBefore` and `movedBefore`. (The implicit call to `observeChanges` which occurs when you return a cursor from a [publish function](http://docs.meteor.com/#meteor_publish) does not uses the ordered callbacks.)
+As of Meteor 0.7.2, we use `OplogObserveDriver` for most queries. There are a few types of queries that still use `PollingObserveDriver`:
+ * [Selectors](http://docs.meteor.com/#selectors) containing geospatial operators, the `$where` operator, or any operator not supported by Minimongo
+ * Queries specifying the `skip` option
+ * [Field specifiers](http://docs.meteor.com/#fieldspecifiers) and [sort specifiers](http://docs.meteor.com/#sortspecifiers) with `$` operators such as `$slice` or `$natural`
+ * Calls to `observeChanges` using "ordered" callbacks `addedBefore` and `movedBefore`. (The implicit call to `observeChanges` which occurs when you return a cursor from a [publish function](http://docs.meteor.com/#meteor_publish) does not uses the ordered callbacks.)
 
 Oplog tailing is automatically enabled in development mode with `meteor run`, and can be enabled in production with the `MONGO_OPLOG_URL` environment variable.
 
