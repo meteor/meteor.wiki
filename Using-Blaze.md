@@ -308,7 +308,7 @@ This is not yet supported on Blaze (you'll get an error). The replacement is:
 <input type="checkbox" checked={{isChecked}} />
 ```
 
-When `isChecked` returns a falsey value, the attribute is removed.
+When `isChecked` returns `null`, `undefined`, or `false`, the attribute is removed.
 
 ### `UI.body` is now a template corresponding to the entire `BODY` element.
 
