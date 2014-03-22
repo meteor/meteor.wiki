@@ -4,7 +4,7 @@ Blaze is an overhaul of Meteor's rendering system -- including Spark and the Tem
 
 This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for some apps and packages, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the rendered callback).
 
-Use it now by running your app against the "blaze-rc1" release: run `meteor update --release blaze-rc1` in your app directory.
+Use it now by running your app against the "0.8.0-rc0" release: run `meteor update --release 0.8.0-rc0` in your app directory.
 
 **Most apps require very few changes** but some more advanced APIs have changed. The following sections, listed here, explain the major changes in the new template engine. See also: [a collection of community notes](http://meteorpedia.com/read/Blaze_Notes) on Meteorpedia. 
 
@@ -20,6 +20,7 @@ Use it now by running your app against the "blaze-rc1" release: run `meteor upda
 * [Conditional attributes with no value (eg `checked`, `selected`)](#wiki-conditional-attributes-with-no-value-eg-checked-selected)
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * [No more 'tap' event](#wiki-no-more-tap-event)
+* [`Handlebars` namespace deprecated](#wiki-handlebars-namespace-deprecated)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 * `UI.getElementData` instead of `Spark.getDataContext`
 
@@ -243,7 +244,7 @@ Here are examples of the two ways to define custom block helpers.
     {{> UI.contentBlock}}
   </template>
 
-  Handlebars.registerHelper('maybeDiv', function () {
+  UI.registerHelper('maybeDiv', function () {
     // extract boolean value from data context. the data context is
     // always an object -- in this case it's a wrapped boolean object.
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean
@@ -272,7 +273,7 @@ Here are examples of the two ways to define custom block helpers.
 
   Definition (assuming the templates `_maybeDiv_wrapInDiv` and `_maybeDiv_noop` as before):
   ```
-  Handlebars.registerHelper('maybeDiv', function () {
+  UI.registerHelper('maybeDiv', function () {
     var isBlock = this.inDiv;
 
     if (isBlock)
@@ -328,3 +329,9 @@ UI.body.events({
 ### No more 'tap' event
 
 Previous versions of Meteor ship with a synthesized 'tap' event, implementing a zero-delay click event on mobile browsers. Unfortunately this event never worked very well. We're eliminating it. Instead, use one of the excellent third party solutions.
+
+
+### `Handlebars` namespace deprecated
+
+* `Handlebars.SafeString` is now `Spacebars.SafeString`
+* `Handlebars.registerHelper` is now `UI.registerHelper`
