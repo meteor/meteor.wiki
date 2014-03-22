@@ -1,4 +1,4 @@
-March 13, 2014
+March 22, 2014
 
 Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Blaze is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, to be released with Meteor 0.8.0.
 
@@ -6,7 +6,7 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 
 Use it now by running your app against the "blaze-rc1" release: run `meteor update --release blaze-rc1` in your app directory.
 
-**Most apps require very few changes** but some more advanced APIs have changed. The following sections, listed here, explain the major changes in the new template engine:
+**Most apps require very few changes** but some more advanced APIs have changed. The following sections, listed here, explain the major changes in the new template engine. See also: [a collection of community notes](http://meteorpedia.com/read/Blaze_Notes) on Meteorpedia. 
 
 * [Fine-grained updates that play nicely with jQuery](#wiki-fine-grained-updates-that-play-nicely-with-jquery)
 * [No more `{{#constant}}`, `{{#isolate}}`, or `preserve`](#wiki-no-more-constant-isolate-or-preserve)
@@ -22,6 +22,8 @@ Use it now by running your app against the "blaze-rc1" release: run `meteor upda
 * [No more 'tap' event](#wiki-no-more-tap-event)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 * `UI.getElementData` instead of `Spark.getDataContext`
+
+In addition, there is a community wiki page with mo
 
 ### Fine-grained updates that play nicely with jQuery
 
