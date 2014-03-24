@@ -37,3 +37,4 @@ Here are drafts of docs that haven't made it into http://docs.meteor.com yet.  Y
 * [Using Blaze](https://github.com/meteor/meteor/wiki/Using-Blaze)
 * [Handlebars](https://github.com/meteor/meteor/wiki/Handlebars)
 * [Supported Platforms](https://github.com/meteor/meteor/wiki/Supported-Platforms)
+* [Oplog Observe Driver](https://github.com/meteor/meteor/wiki/Oplog-Observe-Driver)
