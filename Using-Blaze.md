@@ -182,6 +182,8 @@ UI.insert(UI.render(Template.bar), parentNode, beforeNode)
 
 In other words, `UI.render` instantiates a template and `UI.insert` adds it as a child of some element in the DOM. `UI.renderWithData` is like `UI.render` which also sets the data context.
 
+(`UI.render` is what triggers the `created` callback; `UI.insert` is what triggers the `rendered` callback. It's possible we will make the names match better in a future refactoring.)
+
 ### New pattern for defining custom block helpers
 
 If you've defined any custom block helpers (those besides the built-in
