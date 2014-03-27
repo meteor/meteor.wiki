@@ -26,7 +26,7 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 
 ### More
 
-* [New Template Parser](#wiki-new-template-parser)
+* [New Template Compiler](#wiki-new-template-compiler)
 * [Fine-grained updates that play nicely with jQuery](#wiki-fine-grained-updates-that-play-nicely-with-jquery)
 * [Events use jQuery](#wiki-events-use-jquery)
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
@@ -289,7 +289,7 @@ Here are examples of the two ways to define custom block helpers.
   ```
 
 
-#### New Template Parser
+#### New Template Compiler
 
 Meteor UI has a new template parser and compiler based on Handlebars, named "Spacebars."  This parser allows us to do several things that were previously impossible.
 
@@ -301,7 +301,7 @@ Meteor UI has a new template parser and compiler based on Handlebars, named "Spa
 
 **Syntax extensions.**  Handlebars syntax is extremely minimal, and we foresee adding some additional well-chosen extensions over time.  (We will also implement the top features of current Handlebars that are missing from Meteor, like `#each` that supports objects and lets you access the current index or key.)
 
-**Future pluggable template engines.**  Having our own template parser marks a shift from trying to support existing template languages with only minor code changes.  It's become clear over time how much value comes from a great reactive templating experience, and our top priority in that area is figuring out what that looks like even if it's not possible to do using existing string-based template engines.  The good news, if you're a fan of other styles of template language, is that the long-term story actually just got better.  The interface between the Spacebars and Meteor UI packages opens the door for first-class pluggable template systems by providing a compilation target for third-party template compilers.
+**Future pluggable template engines.**  Having our own template parser marks a shift from trying to support existing template languages with only minor code changes.  It's become clear over time how much value comes from a great reactive templating experience, and our top priority in that area is figuring out what that looks like even if it's not possible to do using existing string-based template engines.  The good news, if you're a fan of other styles of template language, is that the long-term story actually just got better.  The interface between the Spacebars and UI packages opens the door for first-class pluggable template systems by providing a compilation target for third-party template compilers. For example, there is a community-supported [Jade package](http://atmosphere.meteor.com/package/jade) on Atmosphere.
 
 **SVG support.**  Meteor templates may now contain embedded SVG elements in browsers that support them. See https://github.com/meteor/meteor/tree/shark/examples/clock
 
