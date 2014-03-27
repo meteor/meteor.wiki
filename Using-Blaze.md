@@ -291,7 +291,7 @@ Here are examples of the two ways to define custom block helpers.
 
 #### New Template Compiler
 
-Meteor UI has a new template parser and compiler based on Handlebars, named "Spacebars."  This parser allows us to do several things that were previously impossible.
+Meteor UI has a new template parser and compiler based on Handlebars, named "[Spacebars](https://github.com/meteor/meteor/blob/devel/packages/spacebars/README.md)."  This parser allows us to do several things that were previously impossible.
 
 **HTML-aware updates.**  The template parser now parses HTML tags in addition to stache tags, making finer-grained reactive updates possible, including attribute-level updates to DOM elements.
 
