@@ -24,12 +24,13 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 * [New pattern for defining custom block helpers](#wiki-new-pattern-for-defining-custom-block-helpers)
 * `UI.getElementData` instead of `Spark.getDataContext`
 
-### Additional changes
+### More
 
+* [New Template Parser](#wiki-new-template-parser)
+* [Fine-grained updates that play nicely with jQuery](#wiki-fine-grained-updates-that-play-nicely-with-jquery)
+* [Events use jQuery](#wiki-events-use-jquery)
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * [`Handlebars` namespace deprecated](#wiki-handlebars-namespace-deprecated)
-* [Fine-grained updates that play nicely with jQuery](#wiki-fine-grained-updates-that-play-nicely-with-jquery)
-* [New Template Parser](#wiki-new-template-parser)
 
 ***
 
