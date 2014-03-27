@@ -6,7 +6,7 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 
 [Additional notes](http://meteorpedia.com/read/Blaze_Notes) can be found on Meteorpedia, a community wiki.
 
-## Upgrading to 0.8.0
+## Upgrading to Blaze (Meteor 0.8.0)
 
 Most apps require few changes, and the upgrade process guides you through most of them. Here are the changes that affect most apps:
 
