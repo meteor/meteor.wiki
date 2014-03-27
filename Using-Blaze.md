@@ -53,7 +53,7 @@ In addition, our HTML parser doesn't currently fully implement
 the HTML spec -- specifically, it [doesn't automatically close certain tags](https://github.com/meteor/meteor/issues/1842).
 
 #### Conditional attributes with no value (eg `checked`, `selected`)
-On spark, the following code snippet works:
+In Spark, the following code snippet works:
 ```js
 <input type="checkbox" {{#if isChecked}}checked{{/if}} />
 ```
