@@ -161,6 +161,9 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   }
   ```
 
+  We acknowledge that this pattern is confusing and will likely change
+  in the future.
+
 4. Custom block helpers.  See section ['New pattern for defining custom block helpers'](#wiki-new-pattern-for-defining-custom-block-helpers).
 
 5. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
