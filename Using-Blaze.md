@@ -8,7 +8,7 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 
 ### Upgrading to Blaze
 
-*Most apps require few changes*, and the upgrade process guides you through most of them. Here are the changes that affect most apps:
+**Most apps require few changes**, and the upgrade process guides you through most of them. Here are the changes that affect most apps:
 
 * [No more `{{#constant}}`, `{{#isolate}}`, or `preserve`](#wiki-no-more-constant-isolate-or-preserve)
 * [Rendered callback only fires once](#wiki-rendered-callback-only-fires-once)
