@@ -1,28 +1,35 @@
-March 22, 2014
+March 27, 2014
 
 Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Blaze is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, released with Meteor 0.8.0.
 
 This preview includes a brand-new template parser and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for some apps and packages, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the rendered callback).
 
-Use it now by running your app against the "0.8.0-rc7" release: run `meteor update --release 0.8.0-rc7` in your app directory.
+[Additional notes](http://meteorpedia.com/read/Blaze_Notes) can be found on Meteorpedia, a community wiki.
 
-**Most apps require very few changes** but some more advanced APIs have changed. The following sections, listed here, explain the major changes in the new template engine. See also: [a collection of community notes](http://meteorpedia.com/read/Blaze_Notes) on Meteorpedia. 
+## Upgrading to 0.8.0
 
-* [Fine-grained updates that play nicely with jQuery](#wiki-fine-grained-updates-that-play-nicely-with-jquery)
+Most apps require few changes, and the upgrade process guides you through most of them. Here are the changes that affect most apps:
+
 * [No more `{{#constant}}`, `{{#isolate}}`, or `preserve`](#wiki-no-more-constant-isolate-or-preserve)
 * [Rendered callback only fires once](#wiki-rendered-callback-only-fires-once)
-* [New Template Parser](#wiki-new-template-parser)
 * [HTML must be well-formed](#wiki-html-must-be-well-formed)
+* [Conditional attributes with no value (eg `checked`, `selected`)](#wiki-conditional-attributes-with-no-value-eg-checked-selected)
+* [No more 'tap' event](#wiki-no-more-tap-event)
+* `{{> loginButtons}}` instead of `{{loginButtons}}`
+
+## Replacements for advanced Spark APIs
+
 * [`Template.foo` is not a function and does not return a string](#wiki-templatefoo-is-not-a-function-and-does-not-return-a-string)
 * [`Meteor.render` has been removed](#wiki-meteorrender-has-been-removed)
 * [New pattern for defining custom block helpers](#wiki-new-pattern-for-defining-custom-block-helpers)
-* [Events use jQuery](#wiki-events-use-jquery)
-* [Conditional attributes with no value (eg `checked`, `selected`)](#wiki-conditional-attributes-with-no-value-eg-checked-selected)
-* [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
-* [No more 'tap' event](#wiki-no-more-tap-event)
-* [`Handlebars` namespace deprecated](#wiki-handlebars-namespace-deprecated)
-* `{{> loginButtons}}` instead of `{{loginButtons}}`
 * `UI.getElementData` instead of `Spark.getDataContext`
+
+## Additional changes
+
+* [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
+* [`Handlebars` namespace deprecated](#wiki-handlebars-namespace-deprecated)
+* [Fine-grained updates that play nicely with jQuery](#wiki-fine-grained-updates-that-play-nicely-with-jquery)
+* [New Template Parser](#wiki-new-template-parser)
 
 ### Fine-grained updates that play nicely with jQuery
 
