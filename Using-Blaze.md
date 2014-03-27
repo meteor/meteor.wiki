@@ -53,6 +53,31 @@ If you depended on the old behavior, here's an example of how to [port a simple 
 
 Due to the new template parser, your HTML must be well-formed. In Spark,
 HTML parsing was done by the browser which is more lenient.
+
+The following template in Spark:
+
+```html
+<template name="hello">
+  {{#if bold}}<b>{{/if}}
+    Hello {{name}}!
+  {{#if bold}}</b>{{/if}}
+</template>
+```
+
+would look like this in Blaze:
+
+```html
+<template name="hello">
+  {{#if bold}}
+    <b>Hello {{name}}!</b>
+  {{else}}
+    Hello {{name}}!
+  {{/if}}
+</template>
+```
+
+If the contents of bold section was larger, it could be extracted into a separate package instead of duplication of code.
+
 In addition, our HTML parser doesn't currently fully implement
 the HTML spec -- specifically, it [doesn't automatically close certain tags](https://github.com/meteor/meteor/issues/1842).
 
