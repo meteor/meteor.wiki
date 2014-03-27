@@ -15,8 +15,9 @@ This preview includes a brand-new template compiler and replaces Spark with a ne
 * [HTML must be well-formed](#wiki-html-must-be-well-formed)
 * [Conditional attributes with no value (eg `checked`, `selected`)](#wiki-conditional-attributes-with-no-value-eg-checked-selected)
 * [No more 'tap' event](#wiki-no-more-tap-event)
-* In dotted helpers, use brackets around numeric indices: `{{currentUser.emails.[0].address}}` instead of `{{currentUser.emails.0.address}}`
+* [Dotted helpers with numeric indices](#wiki-dotted-helpers-with-numeric-indices)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
+
 
 ### Replacements for advanced Spark APIs
 
@@ -98,6 +99,10 @@ When `isChecked` returns `null`, `undefined`, or `false`, the attribute is remov
 #### No more 'tap' event
 
 Previous versions of Meteor ship with a synthesized 'tap' event, implementing a zero-delay click event on mobile browsers. Unfortunately this event never worked very well. We're eliminating it. Instead, use one of the excellent third party solutions.
+
+#### Dotted helpers with numeric indices
+
+In dotted helpers, use brackets around numeric indices, eg `{{currentUser.emails.[0].address}}` instead of `{{currentUser.emails.0.address}}`
 
 #### `Template.foo` is not a function and does not return a string
 
