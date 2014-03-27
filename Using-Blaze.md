@@ -17,7 +17,7 @@ Most apps require few changes, and the upgrade process guides you through most o
 * [No more 'tap' event](#wiki-no-more-tap-event)
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
-## Replacements for advanced Spark APIs
+### Replacements for advanced Spark APIs
 
 * [`Template.foo` is not a function and does not return a string](#wiki-templatefoo-is-not-a-function-and-does-not-return-a-string)
 * [`Meteor.render` has been removed](#wiki-meteorrender-has-been-removed)
