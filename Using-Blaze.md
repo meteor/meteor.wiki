@@ -6,7 +6,7 @@ This preview includes a brand-new template parser and replaces Spark with a new 
 
 [Additional notes](http://meteorpedia.com/read/Blaze_Notes) can be found on Meteorpedia, a community wiki.
 
-## Upgrading to Blaze (Meteor 0.8.0)
+### Upgrading to Blaze
 
 Most apps require few changes, and the upgrade process guides you through most of them. Here are the changes that affect most apps:
 
@@ -24,7 +24,7 @@ Most apps require few changes, and the upgrade process guides you through most o
 * [New pattern for defining custom block helpers](#wiki-new-pattern-for-defining-custom-block-helpers)
 * `UI.getElementData` instead of `Spark.getDataContext`
 
-## Additional changes
+### Additional changes
 
 * [`UI.body` is now a template corresponding to the entire `BODY` element](#wiki-uibody-is-now-a-template-corresponding-to-the-entire-body-element)
 * [`Handlebars` namespace deprecated](#wiki-handlebars-namespace-deprecated)
@@ -33,7 +33,7 @@ Most apps require few changes, and the upgrade process guides you through most o
 
 ***
 
-### Fine-grained updates that play nicely with jQuery
+#### Fine-grained updates that play nicely with jQuery
 
 The new rendering model doesn't replace a template when its data changes, it just replaces its parts, like text nodes and element attributes.  This approach is not only more efficient, it means that DOM elements generally remain in place as long their parent elements and templates are not removed by an `#if`, an `#each`, or other conditional logic.  Even if a template's data context changes, or its parent's data context, or an attribute on an enclosing element, the changes are reactively propagated to where they affect the DOM, rather than causing whole parts of the DOM to replaced as before.  Structural changes to the DOM or template hierarchy are only made when a clear reason exists, and you can expect critical elements such as text fields and videos to be automatically preserved.
 
@@ -41,20 +41,20 @@ Thanks to this new model, Meteor will no longer assume it has complete control o
 
 It's worth noting that Spark's match-and-patch algorithm is gone. Therefore, form fields (eg INPUT, SELECT, TEXTAREA, ...) generated via HTML strings returned from helpers will suffer from the "input preservation problem". When the helpers gets executed, input field that is currently active will no longer be selected. To work around this, use templates instead of HTML strings to generate your forms.
 
-### No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
+#### No more `{{#constant}}`, `{{#isolate}}`, or `preserve`
 
 Because `{{#constant}}`, `{{#isolate}}`, and `preserve` all existed to escape various consequences of the old rendering model, these directives have all been removed. In addition, the `preserve-inputs` package has no
 effect and is deprecated.
 
 
-### Rendered callback only fires once
+#### Rendered callback only fires once
 
 The `rendered` callback now only fires once per template instance, when the template is first rendered into the DOM.  Template instances are never re-rendered in the new rendering model.  We expect this to greatly simplify dealing with the `rendered` callback!
 
 If you depended on the old behavior, here's an example of how to [port a simple app](https://github.com/avital/meteor-ui-new-rendered-callback) using the old `rendered` semantics.
 
 
-### New Template Parser
+#### New Template Parser
 
 Meteor UI has a new template parser and compiler based on Handlebars, named "Spacebars."  This parser allows us to do several things that were previously impossible.
 
@@ -73,14 +73,14 @@ Meteor UI has a new template parser and compiler based on Handlebars, named "Spa
 For a full description of Spacebars and how it differs from Handlebars take a look at the [Spacebars docs](https://github.com/meteor/meteor/blob/shark/packages/spacebars/README.md).
 
 
-### HTML must be well-formed
+#### HTML must be well-formed
 
 Due to the new template parser, your HTML must be well-formed. In Spark,
 HTML parsing was done by the browser which is more lenient.
 In addition, currently our HTML parser doesn't fully implement
 the HTML spec -- specifically, it [doesn't automatically close certain tags](https://github.com/meteor/meteor/issues/1842).
 
-### `Template.foo` is not a function and does not return a string
+#### `Template.foo` is not a function and does not return a string
 
 The Spark templating model was engineered around the concept of a template as a function returning a string.  In the new world, templates don't construct strings, they construct reactive DOM through a rendering API (which can generate either HTML or DOM, for eventual server-side rendering).  You can write code manually against this rendering API, but in most cases it's easiest to use a template.
 
@@ -173,7 +173,7 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
 5. `Meteor.render` for rendering a template and inserting it into the DOM.  See next section. 
 
 
-### `Meteor.render` has been removed
+#### `Meteor.render` has been removed
 
 `Meteor.render` was a thin wrapper around `Spark.render` and used the old string-based paradigm.
 
@@ -191,7 +191,7 @@ In other words, `UI.render` instantiates a template and `UI.insert` adds it as a
 
 (`UI.render` is what triggers the `created` callback; `UI.insert` is what triggers the `rendered` callback. It's possible we will make the names match better in a future refactoring.)
 
-### New pattern for defining custom block helpers
+#### New pattern for defining custom block helpers
 
 If you've defined any custom block helpers (those besides the built-in
 `#if`, `#each`, `#with`, and `#unless`), you'll have to convert them.
@@ -299,7 +299,7 @@ Here are examples of the two ways to define custom block helpers.
   {{/maybeDiv}}
   ```
 
-### Events use jQuery
+#### Events use jQuery
 
 Event delegation uses jQuery's implementation rather than a custom-built global event capturing system.  Attaching event handlers closer to the templates that declare them has performance benefits, and jQuery's event implementation is the best out there at papering over IE quirks, and even differences in more recent browsers.  (Early Android browsers, for example, are now in the picture.)  Meteor developers who already use jQuery also benefit from an increasing level of interoperability.  For example, when Meteor removes elements from the DOM, it also cleans up jQuery event handlers that you bound external to Meteor.
 
@@ -309,7 +309,7 @@ If you don't use jQuery and are concerned about having a dependency on it, we ar
 
 There's also the future possibility of using browser feature detection to download different code on different browsers, so that only IE 8 would ever receive IE 8 compatibility hacks.
 
-### Conditional attributes with no value (eg `checked`, `selected`)
+#### Conditional attributes with no value (eg `checked`, `selected`)
 On spark, the following code snippet works:
 ```js
 <input type="checkbox" {{#if isChecked}}checked{{/if}} />
@@ -322,7 +322,7 @@ This is not yet supported on Blaze (you'll get an error). The replacement is:
 
 When `isChecked` returns `null`, `undefined`, or `false`, the attribute is removed.
 
-### `UI.body` is now a template corresponding to the entire `BODY` element.
+#### `UI.body` is now a template corresponding to the entire `BODY` element.
 
 You no longer need to create a top-level container template to define helpers and event handlers. Define them directly on `UI.body`. The API is the same as for any other template. For example,
 
@@ -335,12 +335,12 @@ UI.body.events({
 ```
 
 
-### No more 'tap' event
+#### No more 'tap' event
 
 Previous versions of Meteor ship with a synthesized 'tap' event, implementing a zero-delay click event on mobile browsers. Unfortunately this event never worked very well. We're eliminating it. Instead, use one of the excellent third party solutions.
 
 
-### `Handlebars` namespace deprecated
+#### `Handlebars` namespace deprecated
 
 * `Handlebars.SafeString` is now `Spacebars.SafeString`
 * `Handlebars.registerHelper` is now `UI.registerHelper`
