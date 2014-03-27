@@ -316,7 +316,7 @@ The new rendering model doesn't replace a template when its data changes, it jus
 
 Thanks to this new model, Meteor will no longer assume it has complete control over rendered templates. This allows jQuery plugins to mostly work out of the box, even in the presence of template re-renders. For example, an element created with `<div class="foo {{bar}}"` interoperates perfectly with jQuery's `$('.foo').addClass(...)`. Here's a [short video](https://www.youtube.com/watch?v=ISNEhPG0wnA) demonstating using jQuery UI to create a reorderable list.
 
-It's worth noting that Spark's match-and-patch algorithm is gone. Therefore, form fields (eg INPUT, SELECT, TEXTAREA, ...) generated via HTML strings returned from helpers will suffer from the "input preservation problem". When the helpers gets executed, input field that is currently active will no longer be selected. To work around this, use templates instead of HTML strings to generate your forms.
+It's worth noting that Spark's match-and-patch algorithm is gone. Therefore, form fields (eg INPUT, SELECT, TEXTAREA, ...) generated via HTML strings returned from helpers will suffer from the "input preservation problem". When the helpers gets executed, the input field that is currently active will no longer be selected. To work around this, use templates instead of HTML strings to generate your forms.
 
 
 
