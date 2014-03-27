@@ -15,6 +15,7 @@ This preview includes a brand-new template compiler and replaces Spark with a ne
 * [HTML must be well-formed](#wiki-html-must-be-well-formed)
 * [Conditional attributes with no value (eg `checked`, `selected`)](#wiki-conditional-attributes-with-no-value-eg-checked-selected)
 * [No more 'tap' event](#wiki-no-more-tap-event)
+* In dotted helpers, use brackets around numeric indices: `{{currentUser.emails.[0].address}}` instead of `{{currentUser.emails.0.address}}`
 * `{{> loginButtons}}` instead of `{{loginButtons}}`
 
 ### Replacements for advanced Spark APIs
