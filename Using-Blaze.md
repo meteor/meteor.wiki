@@ -362,9 +362,9 @@ Meteor UI has a new template parser and compiler based on Handlebars, named "[Sp
 
 **Future pluggable template engines.**  Having our own template parser marks a shift from trying to support existing template languages with only minor code changes.  It's become clear over time how much value comes from a great reactive templating experience, and our top priority in that area is figuring out what that looks like even if it's not possible to do using existing string-based template engines.  The good news, if you're a fan of other styles of template language, is that the long-term story actually just got better.  The interface between the Spacebars and UI packages opens the door for first-class pluggable template systems by providing a compilation target for third-party template compilers. For example, there is a community-supported [Jade package](http://atmosphere.meteor.com/package/jade) on Atmosphere.
 
-**SVG support.**  Meteor templates may now contain embedded SVG elements in browsers that support them. See https://github.com/meteor/meteor/tree/shark/examples/clock
+**SVG support.**  Meteor templates may now contain embedded SVG elements in browsers that support them. See https://github.com/meteor/meteor/tree/master/examples/clock
 
-For a full description of Spacebars and how it differs from Handlebars take a look at the [Spacebars docs](https://github.com/meteor/meteor/blob/shark/packages/spacebars/README.md).
+For a full description of Spacebars and how it differs from Handlebars take a look at the [Spacebars docs](https://github.com/meteor/meteor/blob/master/packages/spacebars/README.md).
 
 
 
