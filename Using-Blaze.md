@@ -78,7 +78,7 @@ would look like this in Blaze:
 </template>
 ```
 
-If the contents of bold section was larger, it could be extracted into a separate package instead of duplication of code.
+If the contents of bold section was larger, it could be extracted into a separate template instead of duplication of code.
 
 In addition, our HTML parser doesn't currently fully implement
 the HTML spec -- specifically, it [doesn't automatically close certain tags](https://github.com/meteor/meteor/issues/1842).
