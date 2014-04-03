@@ -2,7 +2,7 @@ March 27, 2014
 
 Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Blaze is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, released with Meteor 0.8.0.
 
-This preview includes a brand-new template compiler and replaces Spark with a new template engine.  Because these under-the-hood changes will have implications for some apps and packages, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the `rendered` callback).
+This preview implements Spacebars, a brand-new template compiler and replaces Spark with a new template engine (in the 'ui' package).  Because these under-the-hood changes will have implications for some apps and packages, we're rolling them out first, while keeping the template API mostly the same (except where noted below, in particular the `rendered` callback).
 
 [Additional notes](http://meteorpedia.com/read/Blaze_Notes) can be found on Meteorpedia, a community wiki.
 
