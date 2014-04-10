@@ -11,12 +11,6 @@ Currently, Meteor is officially supported on the following platforms:
 
 [Official Windows support is coming](https://trello.com/card/official-windows-support/508721606e02bb9d570016ae/11). 
 
-In the meantime, Windows users are encouraged to use the unofficial Windows installer for Meteor at http://win.meteor.com/.  Huge thanks to Tom Wijsman for his work on this.
+In the meantime the Meteor community has developed several options for Windows users. Check out http://win.meteor.com/ for details on different ways to use Meteor on Windows.  Huge thanks to Tom Wijsman, Stephen Darnell, Gabriel Pugliese, and Matthew Sullivan for their work on this.
 
-Please contribute to bringing official Windows support to Meteor:
-* Report Windows-related bugs at https://github.com/TomWij/meteor/issues.
-* Test the unofficial Windows installer on various versions of Windows, and report back on how it goes.
-* If you have experience with cross-platform development, we could particularly use your help:
-    * Review the code at https://github.com/TomWij/meteor
-    * Make incremental improvements and submit pull requests to TomWij's fork for review
-    * Read [this thread](https://github.com/meteor/meteor/pull/291) for some starter ideas about what you can help with
+Please do not file bugs related to Windows issues in the main Meteor GitHub repository.
