@@ -35,6 +35,5 @@ Here are drafts of docs that haven't made it into http://docs.meteor.com yet.  Y
 * [Advanced Template Demo](http://advanced-template-demo.meteor.com/) / [source for the demo](https://github.com/meteor/meteor/tree/devel/examples/other/template-demo)
 * [Spark](https://github.com/meteor/meteor/wiki/Spark)
 * [Using Blaze](https://github.com/meteor/meteor/wiki/Using-Blaze)
-* [Handlebars](https://github.com/meteor/meteor/wiki/Handlebars)
 * [Supported Platforms](https://github.com/meteor/meteor/wiki/Supported-Platforms)
 * [Oplog Observe Driver](https://github.com/meteor/meteor/wiki/Oplog-Observe-Driver)
