@@ -249,7 +249,9 @@ Good criteria for deciding whether you should use an object or file-scope variab
 
 ## Avoid setting variables to `undefined` -- instead, use `null`
 
-Reserve `undefined` to mean "argument not provided" or "no such key in object". Use `null` in other cases, especially the case where a variable's type is "Foo or nothing", eg, "`Array<String>` or `null`", "`String` or `null`" (analogous to `NULL` in C, `null` in SQL, `foo option` in ML...)
+Reserve `undefined` to mean "argument not provided" or "no such key in object", or for cases where `null` would signify some other valid value. Use `null` in other cases, especially the case where a variable's type is "Foo or nothing", eg, "`Array<String>` or `null`", "`String` or `null`" (analogous to `NULL` in C, `null` in SQL, `foo option` in ML...)
+
+Note that `undefined` is not a valid EJSON or JSON value, while `null` is.
 
 ## Never close over loop variables
 
