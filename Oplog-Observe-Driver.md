@@ -36,6 +36,8 @@ $ mongo -u YourExistingAdminUserName -p YourExistingAdminPassword mongo-server-1
 cluster:PRIMARY> db.addUser({user: "oplogger", pwd: "PasswordForOplogger", roles: [], otherDBRoles: {local: ["read"]}})
 ```
 
+(Note: this command does not work with the newly released MongoDB 2.6.  Meteor has not yet been tested with MongoDB 2.6.  If you want to try using it with 2.6 before we QA this combination, there are some suggestions at https://github.com/meteor/meteor/issues/2036 .)
+
 Then, when running your bundled Meteor app, set the `MONGO_OPLOG_URL` environment variable:
 
 ```
