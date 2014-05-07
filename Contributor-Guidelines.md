@@ -1,1 +1,1 @@
-Our [contributor guidelines](https://github.com/meteor/meteor/blob/devel/Contributing.md) now live in our project repository.
+The page has moved! See the new [contributor guidelines](https://github.com/meteor/meteor/wiki/Contributing-to-Meteor).
