@@ -22,7 +22,7 @@ reproduce a bug based on just a few lines of code.  So your report
 should include a reproduction recipe.  By making it as easy as possible
 for others to reproduce your bug, you make it easier for your bug to be
 fixed. **We may not be able to tackle an issue opened without a
-reproduction recipe. If we can't, we'll close them it a pointer to this
+reproduction recipe. If we can't, we'll close them with a pointer to this
 wiki section and a request for more information.**
 
 **A single code snippet is _not_ a reproduction recipe.**
