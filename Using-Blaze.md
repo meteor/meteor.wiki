@@ -148,13 +148,13 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   };
   ```
 
-  New:
+  New (in Meteor >= 0.8.2):
 
   ```
-  {{> post postData}}
+  {{> UI.dynamic template=post data=postData}}
 
   Template.foo.post = function () {
-    return Template[this.postName];
+    return this.postName;
   };
 
   Template.foo.postData = function () {
@@ -174,26 +174,10 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   };
   ```
 
-  New: (Notably, in Blaze, keyword arguments to inclusion or block helpers
-  are bundled into a single object which becomes the new data context)
+  New (in Meteor >= 0.8.2):
   ```
-  {{> dynamicTemplate name="templateName" data=dataContext}}
-
-  <template name="dynamicTemplate">
-    {{#with chooseTemplate name}}
-      {{#with ../data}}  {{! original 'data' argument to DynamicTemplate}}
-        {{> ..}}         {{! return value from chooseTemplate(name) }}
-      {{/with}}
-    {{/with}}
-  </template>
-
-  Template.dynamicTemplate.chooseTemplate = function (name) {
-    return Template[name];
-  }
+  {{> UI.dynamic name="templateName" data=dataContext}}
   ```
-
-  We acknowledge that this pattern is confusing and will likely change
-  in the future.
 
 4. Custom block helpers.  See section ['New pattern for defining custom block helpers'](#wiki-new-pattern-for-defining-custom-block-helpers).
 
