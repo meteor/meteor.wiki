@@ -290,12 +290,14 @@ Here are examples of the two ways to define custom block helpers.
 You no longer need to create a top-level container template to define helpers and event handlers. Define them directly on `UI.body`. The API is the same as for any other template. For example,
 
 ```js
-UI.body.events({
-  'click': function () {
-    alert("clicked somewhere on the page");
+UI.body.helpers({
+  foo: function () {
+    return Session.get("bar");
   }
 });
 ```
+
+Note: Events on `UI.body` are currently [buggy](https://github.com/meteor/meteor/issues/2024).
 
 
 
