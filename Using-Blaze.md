@@ -136,38 +136,12 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
 
   Template inclusions now search the namespace of helpers and data for template objects, so it's easy to programmatically choose which template to use.  This is a powerful feature, and will allow patterns like assigning one template as a helper of another so that it can be overridden.
 
-2. Helper calculates which template to display, passing a data context to the template.
+2. Dynamically render a template with a given data context
 
   Old:
 
   ```
-  {{{post}}}
-
-  Template.foo.post = function () {
-    return Template[this.postName]({foo: "bar"});
-  };
-  ```
-
-  New (in Meteor >= 0.8.2):
-
-  ```
-  {{> UI.dynamic template=post data=postData}}
-
-  Template.foo.post = function () {
-    return this.postName;
-  };
-
-  Template.foo.postData = function () {
-    return {foo: bar};
-  };
-  ```
-
-3. Dynamically render a template with a given data context
-
-  Old:
-
-  ```
-  {{dynamicTemplate name="templateName" data=dataContext}}
+  {{{dynamicTemplate name=templateName data=dataContext}}}
 
   Template.foo.dynamicTemplate = function (opts) {
     return Template[opts.name](opts.data);
@@ -176,7 +150,7 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
 
   New (in Meteor >= 0.8.2):
   ```
-  {{> UI.dynamic name="templateName" data=dataContext}}
+  {{> UI.dynamic name=templateName data=dataContext}}
   ```
 
 4. Custom block helpers.  See section ['New pattern for defining custom block helpers'](#wiki-new-pattern-for-defining-custom-block-helpers).
