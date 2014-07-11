@@ -44,7 +44,7 @@ Then, when running your bundled Meteor app, set the `MONGO_OPLOG_URL` environmen
 MONGO_OPLOG_URL=mongodb://oplogger:PasswordForOplogger@mongo-server-1.example.com,mongo-server-2.example.com,mongo-server-3.example.com/local?authSource=admin
 ```
 
-(You may be used to running `db.addUser` inside the actual database that you want the new user to be able to access, instead of running it in `admin` and using the `authSource` flag to specify that you want to authenticate against `admin`.  While you could do this here (running `db.addUser` in the `local` database and eliding the `authSource` flag), you would find that you need to run `db.addUser` separately against each database server, because the `local` database is not itself replicated across servers.)
+(You may be used to running `db.addUser` inside the actual database that you want the new user to be able to access, instead of running it in `admin` and using the `authSource` flag to specify that you want to authenticate against `admin`.  While you could do this here (running `db.addUser` in the `local` database and omitting the `authSource` flag), you would find that you need to run `db.addUser` separately against each database server, because the `local` database is not itself replicated across servers.)
 
 `OplogObserveDriver` is currently not supported for apps deployed with `meteor deploy`.  Galaxy (the in-progress replacement for the `meteor deploy` servers which currently hosts some of Meteor Development Group's sites) will support `OplogObserveDriver`.
 
