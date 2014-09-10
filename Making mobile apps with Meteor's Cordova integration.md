@@ -1,3 +1,5 @@
+You can now build Meteor apps for iOS and Android!
+
 ## Installation
 
 ### iOS
