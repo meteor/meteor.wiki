@@ -21,13 +21,10 @@ See Device Setup for information on how to debug and run Meteor apps on a physic
 
 Every Meteor project targets a set of "platforms". Platforms can be added to a Meteor project with `meteor add-platform`.
 
-`meteor add-platform ios` adds the iOS platform to a project.
-
-`meteor add-platform android` adds the Android platform to a project.
-
-`meteor remove-platform ios android` will remove the iOS and Android platforms from a project.
-
-`meteor list-platforms` lists the targeted platforms of an app.
+* `meteor add-platform ios` adds the iOS platform to a project.
+* `meteor add-platform android` adds the Android platform to a project.
+* `meteor remove-platform ios android` will remove the iOS and Android platforms from a project.
+* `meteor list-platforms` lists the targeted platforms of an app.
 
 ## Running a Meteor mobile app
 
@@ -35,8 +32,8 @@ Once your app has a set of platforms, you can run your app locally, using either
 
 ### Running in a simulator
 
-`meteor run ios` runs your Meteor app in an iOS simulator and starts the server.
-`meteor run android` runs your Meteor app in an Android simulator and starts the server.
+* `meteor run ios` runs your Meteor app in an iOS simulator and starts the server.
+* `meteor run android` runs your Meteor app in an Android simulator and starts the server.
 
 Both commands will start the Meteor server and an emulator, and connect the emulator to the locally running server. The logs from the emulator will appear in the console where the command was executed.
 
@@ -46,9 +43,8 @@ Both commands will start the Meteor server and an emulator, and connect the emul
 
 In order to test on a physical device, you must specify the host and port of the local server. Most likely, this will be the same as the local IP of your computer. Your device and the computer running the server should be connected to the same local network and the network configuration should allow such scenario.
 
-`meteor run android-device -p <local IP>:<local port>`runs your app on an Android device and spawns a server locally. The Android device will connect to the server at <local IP>. 
-
-`meteor run ios-device -p <local IP>:<local port>` will open the Meteor Cordova project in Xcode, allowing you to run on your iOS device from the Xcode interface. 
+* `meteor run android-device -p <local IP>:<local port>`runs your app on an Android device and spawns a server locally. The Android device will connect to the server at <local IP>. 
+* `meteor run ios-device -p <local IP>:<local port>` will open the Meteor Cordova project in Xcode, allowing you to run on your iOS device from the Xcode interface. 
 
 Your mobile device and computer must be connected to the same network for client-server communication to work.
 
