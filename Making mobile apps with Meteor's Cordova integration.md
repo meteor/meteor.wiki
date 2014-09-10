@@ -218,7 +218,7 @@ For example: if you want to have a customized `config.xml`, you can put it in `p
 
 ## Known Issues
 
-Deployed apps can enter an infinite reload loop.
+* Deployed apps can enter an infinite reload loop.
 
 > This happens because the current Meteor free hosting is not configured to handle mobile app's Hot Code Pushes. (in technical details: free hosting currently sets SERVER_ID to a random uuid on every deploy)
 
