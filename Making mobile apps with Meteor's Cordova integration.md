@@ -48,6 +48,12 @@ In order to test on a physical device, you must specify the host and port of the
 
 Your mobile device and computer must be connected to the same network for client-server communication to work.
 
+To test on an iOS device or distribute on the iOS store, you will need an [Apple iOS Developer Account](https://developer.apple.com/programs/ios/). 
+
+To test on an iOS device, you will also have to [provision your device through Xcode](https://developer.apple.com/library/ios/recipes/xcode_help-devices_organizer/articles/provision_device_for_development-generic.html).
+
+To test on an Android device, you may have to [enable 'developer tools'](http://developer.android.com/tools/device.html) on your phone.
+
 ## Advanced commands
 
 `meteor run` can optionally take a `--no-server` option which runs the app on the listed platforms but does not spawn a local server.
@@ -157,3 +163,63 @@ In addition, packages can include a different set of files for Cordova builds an
 * `api.addFiles('baz.js', 'client')`: includes `baz.js` in all client builds.
 
 The same syntax can be used for `api.use`, `api.imply`, and `api.export`.
+
+# Using Cordova plugins directly in your application
+
+You can use Cordova plugins directly in your application without wrapping the plugin into a Meteor package.
+Similar to Meteor packages, you can add them to your application with `meteor add` command prepending the plugin names with the `cordova` namespace:
+
+```sh
+# add plugin from plugin registry
+meteor add cordova:org.apache.cordova.camera@0.3.1
+
+# add plugin from the tarball url
+meteor add cordova:com.phonegap.plugins.facebookconnect@https://github.com/Wizcorp/phonegap-facebook-plugin/tarball/0e61babb65bc1716b957b6294c7fdef3ce6ace79
+
+# list of added plugins will also show up in meteor list
+meteor list
+
+# remove plugins
+meteor remove cordova:org.apache.cordova.cam
+meteor remove cordova:com.phonegap.plugins.facebookconnect
+```
+
+Note: right now we don't resolve any versions conflicts between plugins directly added to your app and plugins used by Meteor packages. One will most likely override another but in not a particularly intelligent way.
+
+Cordova plugins will expose methods to the global scope.
+
+# Hot Code Push
+
+By default, Meteor will push new versions of an application to connected clients. 
+
+Every time the mobile app client notices a new version, the whole source-code of the new version is downloaded to application's internal storage. After the download is finished, the app reloads.
+
+Later, when the app boots up, before loading the bundled application code shipped through App Store or Play Store, app tries to load from the internal storage copy. In case of files not being found on disk, app falls-back to the code shipped with the app container.
+
+> If you push a malformed version of your app to the clients, your clients can get stuck in a state where they cannot download a newer (fixed) version. In that case your best bet is to either push a new version through App Store or Play Store, or tell your users to clean the application data (that's where the malformed version of the app is stored).
+
+> If you change the set of used Cordova plugins providing native functionality, there is no way to push such updates to the clients if a Hot Code Push reload. Such updates should be made to the app container and pushed through App Store or Play Store.
+
+# Advanced Build Customization
+
+Sometimes you might need to override parts of the Cordova project that Meteor generates for you in the `project/.meteor/local/cordova-build` directory. For eample, you might need to:
+
+* Add a custom `config.xml` with additional arguments for the Cordova build
+* Add custom application icons or splash screens
+* Include CrossWalk sources that replace the default `CordovaLib` folder
+
+For these and other advanced purposes we have created a special top-level folder called `cordova-build-override`. The whole file tree of this directory will be `cp -R` (copied overwriting existing files) to the Cordova project right before the build and compilation step.
+
+For example: if you want to have a customized `config.xml`, you can put it in `project/cordova-build-override/config.xml`.
+
+# Known Issues
+
+Deployed apps can enter an infinite reload loop.
+
+> This happens because the current Meteor free hosting is not configured to handle mobile app's Hot Code Pushes. (in technical details: free hosting currently sets SERVER_ID to a random uuid on every deploy)
+
+> All the assets in `/public` folder will be shipped to the client mobile app on every update of your code. And, in addition to that, right now you cannot use the pushed updated asset to the app bundle.
+
+> Don't run your iOS apps from `/tmp` folder! The `Ld` linker will fail, there is nothing we can do about it. It happens because linker gets confused by symlinks in `/private/tmp`.
+
+Please report any additional issues on GitHub.
