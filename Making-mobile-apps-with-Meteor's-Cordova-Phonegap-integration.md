@@ -48,7 +48,7 @@ Both commands will start the Meteor server and an emulator, and connect the emul
 In order to test on a physical device, you must specify the host and port of the local server. Most likely, this will be the same as the local IP of your computer. Your device and the computer running the server should be connected to the same local network and the network configuration should allow such scenario.
 
 * `meteor run android-device -p <local IP>:<local port>`runs your app on an Android device and spawns a server locally. The Android device will connect to the server at <local IP>. 
-* `meteor run ios-device -p <local IP>:<local port>` will open the Meteor Cordova project in Xcode, allowing you to run on your iOS device from the Xcode interface. 
+* `meteor run ios-device -p <local IP>:<local port>` will open the Meteor Cordova/Phonegap project in Xcode, allowing you to run on your iOS device from the Xcode interface. 
 
 Your mobile device and computer must be connected to the same network for client-server communication to work.
 
@@ -64,7 +64,7 @@ For example, `meteor run ios android-device --production --no-server` will spawn
 
 `meteor run` can also take a `--settings` argument, see the settings section for details.
 
-`meteor run` can also take a `--verbose` argument which prints the full Cordova builds logs.
+`meteor run` can also take a `--verbose` argument which prints the full Cordova/Phonegap builds logs.
 
 ### Building
 
@@ -80,7 +80,7 @@ The <host> and <port> should be the <host> and <port> of the target server envir
 
 `meteor test-packages [--ios] [--android] [--ios-device] [--android-device]` runs Tinytests on the specified device(s).
 
-`meteor test-packages` can also take a `--verbose` argument which prints the full Cordova builds logs.
+`meteor test-packages` can also take a `--verbose` argument which prints the full Cordova/Phonegap builds logs.
 
 ### Configuring Android Virtual Devices
 
@@ -92,7 +92,7 @@ Meteor tries to set up a virtual device for you, but it's possible that it will 
 
 ## Settings
 
-Some Cordova plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova build, pass `--settings [settings-path]` to `run` and `build`.
+Some Cordova/Phonegap plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova/Phonegap build, pass `--settings [settings-path]` to `run` and `build`.
 
 The `settings.json` file should have the following format, where the `cordova` object contains a mapping from plugin name to variables:
 
@@ -108,9 +108,9 @@ The `settings.json` file should have the following format, where the `cordova` o
 }
 ```
 
-## Adding Cordova-specific Javascript code to your application
+## Adding Cordova/Phonegap-specific Javascript code to your application
 
-The same way you can use `Meteor.isServer` and `Meteor.isClient` booleans to separate your client-side code and server-side code, you can use `Meteor.isCordova` constant to separate your Cordova-specific code from the rest of code shipped to browsers and mobile devices.
+The same way you can use `Meteor.isServer` and `Meteor.isClient` booleans to separate your client-side code and server-side code, you can use `Meteor.isCordova` constant to separate your Cordova/Phonegap-specific code from the rest of code shipped to browsers and mobile devices.
 
 ```js
 if (Meteor.isServer) {
@@ -126,7 +126,7 @@ if (Meteor.isCordova) {
 }
 ```
 
-Any functionality which relies on a Cordova plugin should wrap code in a `Meteor.startup()` block. For example, when using the Cordova geolocation plugin:
+Any functionality which relies on a Cordova/Phonegap plugin should wrap code in a `Meteor.startup()` block. For example, when using the Cordova/Phonegap geolocation plugin:
 
 ```js
 Meteor.startup(function () {
@@ -138,9 +138,9 @@ Meteor.startup(function () {
 navigator.geolocation.getCurrentPosition(success));
 ```
 
-## Meteor packages with Cordova dependencies
+## Meteor packages with Cordova/Phonegap dependencies
 
-A Meteor package can register a dependency on a Cordova plugin with the `Cordova.depends()` syntax. For example, a Meteor package that depends on the Cordova "camera" plugin would add the following JavaScript to its `package.js`:
+A Meteor package can register a dependency on a Cordova/Phonegap plugin with the `Cordova.depends()` syntax. For example, a Meteor package that depends on the Cordova/Phonegap "camera" plugin would add the following JavaScript to its `package.js`:
 
 ```js
 Cordova.depends({
@@ -150,7 +150,7 @@ Cordova.depends({
 
 Any project that includes this package will now have the `navigator.camera` object in its global scope. Note that this will pollute the global scope, so be careful to include all the necessary plugins when developing a package.
 
-If the desired plugin version is not published on Cordova Registry yet, you can specify the tarball url for obtaining the plugin:
+If the desired plugin version is not published on Cordova/Phonegap Registry yet, you can specify the tarball url for obtaining the plugin:
 
 ```js
 Cordova.depends({
@@ -158,11 +158,11 @@ Cordova.depends({
 });
 ```
 
-> Be sure to only use Cordova plugins after they are fully loaded. The easiest way to do this is to call them from inside `Meteor.startup()`.
+> Be sure to only use Cordova/Phonegap plugins after they are fully loaded. The easiest way to do this is to call them from inside `Meteor.startup()`.
 
-In addition, packages can include a different set of files for Cordova builds and browser builds with `addFiles`:
+In addition, packages can include a different set of files for Cordova/Phonegap builds and browser builds with `addFiles`:
 
-* `api.addFiles('foo.js', 'client.cordova')`: includes `foo.js` in only Cordova builds.
+* `api.addFiles('foo.js', 'client.cordova')`: includes `foo.js` in only Cordova/Phonegap builds.
 * `api.addFiles('bar.js', 'client.browser')`: includes `bar.js` in only browser builds.
 * `api.addFiles('baz.js', 'client')`: includes `baz.js` in all client builds.
 
@@ -202,17 +202,17 @@ Later, when the app boots up, before loading the bundled application code shippe
 
 > If you push a malformed version of your app to the clients, your clients can get stuck in a state where they cannot download a newer (fixed) version. In that case your best bet is to either push a new version through App Store or Play Store, or tell your users to clean the application data (that's where the malformed version of the app is stored).
 
-> If you change the set of used Cordova plugins providing native functionality, there is no way to push such updates to the clients if a Hot Code Push reload. Such updates should be made to the app container and pushed through App Store or Play Store.
+> If you change the set of used Cordova/Phonegap plugins providing native functionality, there is no way to push such updates to the clients if a Hot Code Push reload. Such updates should be made to the app container and pushed through App Store or Play Store.
 
 ## Advanced Build Customization
 
 Sometimes you might need to override parts of the Cordova project that Meteor generates for you in the `project/.meteor/local/cordova-build` directory. For eample, you might need to:
 
-* Add a custom `config.xml` with additional arguments for the Cordova build
+* Add a custom `config.xml` with additional arguments for the Cordova/Phonegap build
 * Add custom application icons or splash screens
 * Include CrossWalk sources that replace the default `CordovaLib` folder
 
-For these and other advanced purposes we have created a special top-level folder called `cordova-build-override`. The whole file tree of this directory will be `cp -R` (copied overwriting existing files) to the Cordova project right before the build and compilation step.
+For these and other advanced purposes we have created a special top-level folder called `cordova-build-override`. The whole file tree of this directory will be `cp -R` (copied overwriting existing files) to the Cordova/Phonegap project right before the build and compilation step.
 
 For example: if you want to have a customized `config.xml`, you can put it in `project/cordova-build-override/config.xml`.
 
