@@ -1,11 +1,11 @@
-# Installation
+## Installation
 
-## iOS
+### iOS
 
 To run your app in an iOS simulator or on your iOS device, you'll need [Xcode](https://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12)
 Open Xcode to finish accept license terms and finish the installation.
 
-## Android
+### Android
 
 No special installation necessary. The first time a build for Android occurs, Meteor will download and install the necessary toolchain in a bundle (around 300Mb-350Mb depending on your host platform). You need to have a Java Runtime Environment installed, if you don't you will be prompted to install one.
 
@@ -15,9 +15,9 @@ If you already have the Android Development Kit installed on your system and you
 
 See Device Setup for information on how to debug and run Meteor apps on a physical iOS or Android device.
 
-# Command Line Interface
+## Command Line Interface
 
-## Adding/removing platforms
+### Adding/removing platforms
 
 Every Meteor project targets a set of "platforms". Platforms can be added to a Meteor project with `meteor add-platform`.
 
@@ -26,11 +26,11 @@ Every Meteor project targets a set of "platforms". Platforms can be added to a M
 * `meteor remove-platform ios android` will remove the iOS and Android platforms from a project.
 * `meteor list-platforms` lists the targeted platforms of an app.
 
-## Running a Meteor mobile app
+### Running a Meteor mobile app
 
 Once your app has a set of platforms, you can run your app locally, using either a simulator or a physical device.
 
-### Running in a simulator
+#### Running in a simulator
 
 * `meteor run ios` runs your Meteor app in an iOS simulator and starts the server.
 * `meteor run android` runs your Meteor app in an Android simulator and starts the server.
@@ -39,7 +39,7 @@ Both commands will start the Meteor server and an emulator, and connect the emul
 
 > When running on iOS, a black screen may initially appear upon starting the simulator. If this happens, restart the app by pressing the "home" button at the bottom of the simulator and then clicking on your app. This only happens in the simulator, not on a real device.
 
-### Running on a physical device
+#### Running on a physical device
 
 In order to test on a physical device, you must specify the host and port of the local server. Most likely, this will be the same as the local IP of your computer. Your device and the computer running the server should be connected to the same local network and the network configuration should allow such scenario.
 
@@ -54,7 +54,7 @@ To test on an iOS device, you will also have to [provision your device through X
 
 To test on an Android device, you may have to [enable 'developer tools'](http://developer.android.com/tools/device.html) on your phone.
 
-## Advanced commands
+### Advanced commands
 
 `meteor run` can optionally take a `--no-server` option which runs the app on the listed platforms but does not spawn a local server.
 
@@ -64,7 +64,7 @@ For example, `meteor run ios android-device --production --no-server` will spawn
 
 `meteor run` can also take a `--verbose` argument which prints the full Cordova builds logs.
 
-## Building
+### Building
 
 `meteor build <bundle path> -p <host>:<port>` builds your app.
 
@@ -74,13 +74,13 @@ The <host> and <port> should be the <host> and <port> of the target server envir
 
 `meteor build` can also take a `--settings` argument, see settings section for details.
 
-## Testing
+### Testing
 
 `meteor test-packages [--ios] [--android] [--ios-device] [--android-device]` runs Tinytests on the specified device(s).
 
 `meteor test-packages` can also take a `--verbose` argument which prints the full Cordova builds logs.
 
-## Configuring Android Virtual Devices
+### Configuring Android Virtual Devices
 
 Meteor tries to set up a virtual device for you, but it's possible that it will be incorrect or misconfigured for your machine. You can open the Android configuration tool from Meteor's environment by calling the following command:
 
@@ -88,7 +88,7 @@ Meteor tries to set up a virtual device for you, but it's possible that it will 
 
 > In particular, you may want to use this to install a faster emulator on Intel-based machines by adding an Intel device image and installing the Intel HAX accelerator.
 
-# Settings
+## Settings
 
 Some Cordova plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova build, pass `--settings [settings-path]` to `run` and `build`.
 
@@ -106,7 +106,7 @@ The `settings.json` file should have the following format, where the `cordova` o
 }
 ```
 
-# Adding Cordova-specific Javascript code to your application
+## Adding Cordova-specific Javascript code to your application
 
 The same way you can use `Meteor.isServer` and `Meteor.isClient` booleans to separate your client-side code and server-side code, you can use `Meteor.isCordova` constant to separate your Cordova-specific code from the rest of code shipped to browsers and mobile devices.
 
@@ -134,7 +134,7 @@ Meteor.startup(function () {
 navigator.geolocation.getCurrentPosition(success));
 ```
 
-# Meteor packages with Cordova dependencies
+## Meteor packages with Cordova dependencies
 
 A Meteor package can register a dependency on a Cordova plugin with the `Cordova.depends()` syntax. For example, a Meteor package that depends on the Cordova "camera" plugin would add the following JavaScript to its `package.js`:
 
@@ -164,7 +164,7 @@ In addition, packages can include a different set of files for Cordova builds an
 
 The same syntax can be used for `api.use`, `api.imply`, and `api.export`.
 
-# Using Cordova plugins directly in your application
+## Using Cordova plugins directly in your application
 
 You can use Cordova plugins directly in your application without wrapping the plugin into a Meteor package.
 Similar to Meteor packages, you can add them to your application with `meteor add` command prepending the plugin names with the `cordova` namespace:
@@ -188,7 +188,7 @@ Note: right now we don't resolve any versions conflicts between plugins directly
 
 Cordova plugins will expose methods to the global scope.
 
-# Hot Code Push
+## Hot Code Push
 
 By default, Meteor will push new versions of an application to connected clients. 
 
@@ -200,7 +200,7 @@ Later, when the app boots up, before loading the bundled application code shippe
 
 > If you change the set of used Cordova plugins providing native functionality, there is no way to push such updates to the clients if a Hot Code Push reload. Such updates should be made to the app container and pushed through App Store or Play Store.
 
-# Advanced Build Customization
+## Advanced Build Customization
 
 Sometimes you might need to override parts of the Cordova project that Meteor generates for you in the `project/.meteor/local/cordova-build` directory. For eample, you might need to:
 
@@ -212,7 +212,7 @@ For these and other advanced purposes we have created a special top-level folder
 
 For example: if you want to have a customized `config.xml`, you can put it in `project/cordova-build-override/config.xml`.
 
-# Known Issues
+## Known Issues
 
 Deployed apps can enter an infinite reload loop.
 
