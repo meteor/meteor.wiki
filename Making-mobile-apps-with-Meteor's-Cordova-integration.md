@@ -4,12 +4,14 @@ You can now build Meteor apps for iOS and Android!
 
 ### iOS
 
-To run your app in an iOS simulator or on your iOS device, you'll need [Xcode](https://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12)
+To run your app in an iOS simulator or on your iOS device, you'll need [Xcode](https://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12).
 Open Xcode to finish accept license terms and finish the installation.
 
 ### Android
 
-No special installation necessary. The first time a build for Android occurs, Meteor will download and install the necessary toolchain in a bundle (around 300Mb-350Mb depending on your host platform). You need to have a Java Runtime Environment installed, if you don't you will be prompted to install one.
+No special installation necessary. The first time a build for Android occurs, Meteor will download and install the necessary toolchain in a bundle (around 300MB-350MB depending on your host platform).
+
+You also need to have a Java Runtime Environment installed, if you don't you will be prompted to install one.
 
 If you already have the Android Development Kit installed on your system and you don't want Meteor to install another one, be sure to set the `USE_GLOBAL_ADK` environment variable with every command. Example:
 
@@ -50,11 +52,9 @@ In order to test on a physical device, you must specify the host and port of the
 
 Your mobile device and computer must be connected to the same network for client-server communication to work.
 
-To test on an iOS device or distribute on the iOS store, you will need an [Apple iOS Developer Account](https://developer.apple.com/programs/ios/). 
-
-To test on an iOS device, you will also have to [provision your device through Xcode](https://developer.apple.com/library/ios/recipes/xcode_help-devices_organizer/articles/provision_device_for_development-generic.html).
-
-To test on an Android device, you may have to [enable 'developer tools'](http://developer.android.com/tools/device.html) on your phone.
+* To test on an iOS device or distribute on the iOS store, you will need an [Apple iOS Developer Account](https://developer.apple.com/programs/ios/). 
+* To test on an iOS device, you will also have to [provision your device through Xcode](https://developer.apple.com/library/ios/recipes/xcode_help-devices_organizer/articles/provision_device_for_development-generic.html).
+* To test on an Android device, you may have to [enable 'developer tools'](http://developer.android.com/tools/device.html) on your phone.
 
 ### Advanced commands
 
@@ -116,9 +116,11 @@ The same way you can use `Meteor.isServer` and `Meteor.isClient` booleans to sep
 if (Meteor.isServer) {
   console.log("Printed on the server");
 }
+
 if (Meteor.isClient) {
   console.log("Printed in browsers and mobile apps");
 }
+
 if (Meteor.isCordova) {
   console.log("Printed only in mobile cordova apps");
 }
@@ -220,8 +222,8 @@ Deployed apps can enter an infinite reload loop.
 
 > This happens because the current Meteor free hosting is not configured to handle mobile app's Hot Code Pushes. (in technical details: free hosting currently sets SERVER_ID to a random uuid on every deploy)
 
-> All the assets in `/public` folder will be shipped to the client mobile app on every update of your code. And, in addition to that, right now you cannot use the pushed updated asset to the app bundle.
+* All the assets in `/public` folder will be shipped to the client mobile app on every update of your code. And, in addition to that, right now you cannot use the pushed updated asset to the app bundle.
 
-> Don't run your iOS apps from `/tmp` folder! The `Ld` linker will fail, there is nothing we can do about it. It happens because linker gets confused by symlinks in `/private/tmp`.
+* Don't run your iOS apps from `/tmp` folder! The `Ld` linker will fail, there is nothing we can do about it. It happens because linker gets confused by symlinks in `/private/tmp`.
 
 Please report any additional issues on GitHub.
