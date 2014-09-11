@@ -76,9 +76,9 @@ For example, `meteor run ios android-device --production --no-server` will spawn
 
 `meteor build <bundle path> -p <host>:<port>` builds your app.
 
-This will generate a directory at <target bundle path> which includes a server deployment tarball, and the project source for each targeted mobile platform in the `/ios/` and `/android/` directories.
+This will generate a directory at `<target bundle path>` which includes a server deployment tarball, and the project source for each targeted mobile platform in the `/ios/` and `/android/` directories.
 
-The <host> and <port> should be the <host> and <port> of the target server environment.
+The `<host>` and `<port>` should be the `<host>` and `<port>` of the target server environment.
 
 `meteor build` can also take a `--settings` argument, see settings section for details.
 
