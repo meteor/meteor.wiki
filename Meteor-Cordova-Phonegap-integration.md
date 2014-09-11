@@ -11,7 +11,7 @@ Open Xcode to finish accept license terms and finish the installation.
 
 No special installation of Android Development Kit necessary. The first time a build for Android occurs, Meteor will download and install the necessary toolchain in a bundle (around 300MB-350MB depending on your host platform).
 
-You also need to have a Java Runtime Environment installed, if you don't you will be prompted to install one.
+You also need to have a Java Development Kit installed, if you don't you will be prompted to install one.
 
 And if you are on a 64-bit version of a Linux distribution, you might need to install extra 32-bit libs. For Ubuntu 14.04 it would be:
 
