@@ -64,10 +64,6 @@ Your mobile device and computer must be connected to the same network for client
 
 ### Advanced commands
 
-`meteor run` can optionally take a `--no-server` option which runs the app on the listed platforms but does not spawn a local server.
-
-For example, `meteor run ios android-device --production --no-server` will spawn a production version of your app on the ios emulator and a USB-connected Android device, and will not start a local server. 
-
 `meteor run` can also take a `--settings` argument, see the settings section for details.
 
 `meteor run` can also take a `--verbose` argument which prints the full Cordova/Phonegap builds logs.
