@@ -64,6 +64,8 @@ Your mobile device and computer must be connected to the same network for client
 
 ### Advanced commands
 
+`meteor run android-device --mobile-port <host>:<port>` will point mobile builds to `<host>:<port>` as a meteor server while not affecting the web-server running locally.
+
 `meteor run` can also take a `--settings` argument, see the settings section for details.
 
 `meteor run` can also take a `--verbose` argument which prints the full Cordova/Phonegap builds logs.
