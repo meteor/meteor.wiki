@@ -102,7 +102,7 @@ The `settings.json` file should have the following format, where the `cordova` o
 
 ```js
 {
-    cordova: {
+    "cordova": {
         "com.phonegap.plugins.facebookconnect": {
            "APP_ID": "123",
            "APP_NAME": "Foo"
