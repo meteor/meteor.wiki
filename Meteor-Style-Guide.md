@@ -128,11 +128,13 @@ _.extend(Whirlygig.prototype, {
 });
 ```
 
-## Place periods correctly in comments
+## Comments should be grammatically correct English text
 
-In English text, the period goes outside the parenthetical when the parenthetical is a sentence fragment (as in this example). (But the period goes inside the parenthetical when the parenthetical is a complete sentence that stands by itself, as in this case.) Please follow this rule consistently.
+For example, avoid spelling mistakes and run-on sentences. Many people judge the quality of software in part by the quality of the comments, so it's important that your writing reflect well on the project. At least when it comes to grammar, take the same care in writing comments as you would in writing a post on the Meteor blog.
 
-As [Stack Overflow](http://english.stackexchange.com/questions/6632/where-does-the-period-go-when-using-parentheses) puts it, "the sentence should still be valid if you remove the parentheses and everything inside them."
+Use the Oxford comma unless there is a good reason not to. That is, in a list of three or more items, include a comma after the next-to-last item. Right: "I dedicate this book to my parents, Ayn Rand, and God." Wrong: "I dedicate this book to my parents, Ayn Rand and God." ([Theresa Nielson Hayden](http://en.wikipedia.org/wiki/Serial_comma))
+
+The period goes outside the parenthetical when the parenthetical is a sentence fragment (as in this example). (But the period goes inside the parenthetical when the parenthetical is a complete sentence that stands by itself, as in this case.) As [Stack Overflow](http://english.stackexchange.com/questions/6632/where-does-the-period-go-when-using-parentheses) puts it, "the sentence should still be valid if you remove the parentheses and everything inside them."
 
 ## Use camelCase for identifiers
 
