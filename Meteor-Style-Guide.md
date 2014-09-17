@@ -128,6 +128,12 @@ _.extend(Whirlygig.prototype, {
 });
 ```
 
+## Place periods correctly in comments
+
+In English text, the period goes inside the parenthetical when the parenthetical is a sentence fragment (as in this example). (But the period goes inside the parenthetical when the parenthetical is a complete sentence that stands by itself, as in this case.) Please follow this rule consistently.
+
+As [Stack Overflow](http://english.stackexchange.com/questions/6632/where-does-the-period-go-when-using-parentheses) puts it, "the sentence should still be valid if you remove the parentheses and everything inside them."
+
 ## Use camelCase for identifiers
 
 Functions should be named like `doAThing`, not `do_a_thing`.
@@ -270,7 +276,7 @@ If foo is `{ x:1, y:2, z:3 }`, it will print 'z' three times, because all three 
     }
     _.each(stuff, function (f) { f(); });
 
-because Javascript has only one scope per function (it is as if it floats the definition of 'x' up to the beginning of the nearest enclosing function.) You will need to do something more aggressive:
+because Javascript has only one scope per function (it is as if it floats the definition of 'x' up to the beginning of the nearest enclosing function). You will need to do something more aggressive:
 
     // Use bind
     var func = function (x) { console.log(x); };
@@ -390,7 +396,7 @@ If a function takes a lot of arguments, especially if many of those arguments ar
       ...
     });
 
-Keep the most important arguments in the signature (eg, `owner` above.) Ideally, the arguments in the signature are the "cake" (the main substance and structure of the operation), and the options are the "icing" (frills and modifiers.)
+Keep the most important arguments in the signature (eg, `owner` above). Ideally, the arguments in the signature are the "cake" (the main substance and structure of the operation), and the options are the "icing" (frills and modifiers).
 
 However, this is just a guideline. You should do whatever will make life easiest for the person calling the function. Consider the situation from their point of view. What are they trying to accomplish by calling your function? What will make the callsite look clearest to someone reading the code a year later who doesn't understand it?
 
