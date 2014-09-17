@@ -261,6 +261,21 @@ Reserve `undefined` to mean "argument not provided" or "no such key in object", 
 
 Note that `undefined` is not a valid EJSON or JSON value, while `null` is.
 
+## An uncaught exception is a bug
+
+If a user of our software sees a stack trace, that's a bug in our software. (Unless of course the exception came from code they wrote, rather than code we wrote!)
+
+That means that it's perfectly OK to throw exceptions to handle conditions that indicate a bug in our code.
+    // `count` must be positive or zero
+    var printSpam = function (count) {
+      if (count < 0)
+        throw new Error("negative count?");
+      for (var i = 0; i < count; i++)
+        console.log("spam!");
+    };
+
+However, in all other cases where you call a function that could throw an exception, you must have a clear and specific plan for handling that exception, and that plan should be immediately evident to the reader of your code. For example, if we are trying to open a file and that file doesn't exist, that's not a bug (unless we have some reason to know for certain that the file exists) and must not result in an uncaught exception. It's an _error condition_ and should (ultimately) result in a helpful error message being printed for the user.
+
 ## Never close over loop variables
 
 This code is broken:
@@ -536,3 +551,27 @@ Don't use the following style. Besides requiring an extra indent level, it force
     // WRONG -- DON'T DO THIS
 
 To be clear, `_.extend` is great for putting methods onto prototypes. Just don't use it to put exported functions onto `exports` for the reasons noted above.
+
+## Generate error messages on the client, not on the server
+
+Say you have a server method that can fail in one of three ways: "No such user", "Site doesn't exist", or "Access denied".
+
+Right: In the event of failure, the server returns a symbolic error code, 'no-such-user', 'site-not-found', or 'access-denied'. The client then looks up that error code in a table to get an appropriate message and displays it to the user.
+
+Wrong: The server returns an error string, such as "No such user", "Site doesn't exist", or "Access denied", which the client prints. This creates multiple problems. First, what if in the future the client wants to make a decision based on the error returned? (For example, a client might want to create the site if it doesn't exist, or try to log in as an administrator if access was denied.) Second, it complicates internationalization (the user's language code would have to be sent to the server so that it could return error messages in the appropriate language, requiring a protocol change, whereas constructing the error on the client does not block internationalization on a protocol change). 
+
+Wrong: The server returns a HTTP-style status code and message, such as "403 Access Denied" or "404 No Such User". HTTP just doesn't define enough status codes for them to be a viable alternative to string codes like "site-not-found". For example, if 404 is used to represent the 'no-such-user' condition, what's left to represent 'site-not-found'?
+
+## Only user interface code should engage with the user
+
+Code should be strictly divided into _user interface code_, which can print messages, read input, make sounds, or otherwise engage with the user; and _library code_, which is not allowed to do any of these things.
+
+The amount of user interface code should be kept as small as possible. It should focus on getting instructions from the user, calling library code to carry out those instructions, and explaining to the user what happened – wherever possible, the logic to present this user interface should be separated from the library code that does the actual work, for clarity, reusability, and modularity.
+
+_User interface code can call library code, but library code must not call user interface code._ Library code is not aware that the user exists, because indeed it might in the future be used in a context where there is no human user or terminal.
+
+User interface code needs to have a clear UX contract that explains how it fits into the interaction flow with the user, such as implementing a command-line command or running a login interaction.
+
+As an example of this principle, when a random function in the codebase needs to report an error or print a status message, it is not allowed to write to stdout or stderr. If any function is allowed to write to the terminal, it becomes impossible to gain any confidence in the quality of our UX, because it is impossible to reason about what messages will be printed when without looking at every single write statement in the codebase and reasoning about the call graph. Instead, the function needs to expose some kind of interface to its caller (such as a particular return value, or a callback) that indicates the condition that has occurred. The caller needs to plumb that back to its own caller, and so forth, until we reach user interface code that can figure out the right way to present the condition to the user (if it thinks the user cares about it).
+
+Likewise, random functions must not have the side effect of printing a prompt and collecting input. If your function calls out to a service that requires authentication, it shouldn't start out by prompting the user for a password if not logged in, unless it is explicitly user interface code and that prompt is in its contract. Instead, refactor to provide a function "ensureLoggedIn" that the user interface code calls to explicitly run a login flow, before starting a complex operation that requires that the user be authenticated.
