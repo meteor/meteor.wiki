@@ -130,7 +130,7 @@ _.extend(Whirlygig.prototype, {
 
 ## Place periods correctly in comments
 
-In English text, the period goes inside the parenthetical when the parenthetical is a sentence fragment (as in this example). (But the period goes inside the parenthetical when the parenthetical is a complete sentence that stands by itself, as in this case.) Please follow this rule consistently.
+In English text, the period goes outside the parenthetical when the parenthetical is a sentence fragment (as in this example). (But the period goes inside the parenthetical when the parenthetical is a complete sentence that stands by itself, as in this case.) Please follow this rule consistently.
 
 As [Stack Overflow](http://english.stackexchange.com/questions/6632/where-does-the-period-go-when-using-parentheses) puts it, "the sentence should still be valid if you remove the parentheses and everything inside them."
 
