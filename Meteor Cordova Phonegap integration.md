@@ -166,9 +166,9 @@ Cordova.depends({
 
 In addition, packages can include a different set of files for Cordova/Phonegap builds and browser builds with `addFiles`:
 
-* `api.addFiles('foo.js', 'client.cordova')`: includes `foo.js` in only Cordova/Phonegap builds.
-* `api.addFiles('bar.js', 'client.browser')`: includes `bar.js` in only browser builds.
-* `api.addFiles('baz.js', 'client')`: includes `baz.js` in all client builds.
+* `api.addFiles('foo.js', 'web.cordova')`: includes `foo.js` in only Cordova/Phonegap builds.
+* `api.addFiles('bar.js', 'web.browser')`: includes `bar.js` in only browser builds.
+* `api.addFiles('baz.js', 'web')`: includes `baz.js` in all client builds.
 
 The same syntax can be used for `api.use`, `api.imply`, and `api.export`.
 
