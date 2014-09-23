@@ -81,7 +81,7 @@ Use these to get information about the file currently being built.
 
 **pathForSourceMap**: String. If you are generating a sourcemap for the compiled file, use this path for the original file in the sourcemap.
 
-**packageName**: String. The nae of the package to which the file currently being built belongs. Null if the file isn't in a package.
+**packageName**: String. The name of the package to which the file currently being built belongs. Null if the file isn't in a package.
 
 **rootOutputPath**: String. On web targets, this will be the URL prepended to the paths you pick for your output files. For example, it could be `"/packages/my-package"`.
 
