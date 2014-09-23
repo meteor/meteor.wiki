@@ -17,7 +17,7 @@ Read from the input file. If `n` is specified, return the next `n` bytes of the 
 
 Add HTML markup to the `head` or `body` sections of the document. Works in web targets only.
 
-#### Options
+##### Options
 
 - **section**: String. Which section of the document to append to. Can be "head" or "body".
 - **data**: String. The content to append.
@@ -27,7 +27,7 @@ Add HTML markup to the `head` or `body` sections of the document. Works in web t
 
 Add a stylesheet to the document. Works in web targets only.
 
-#### Options
+##### Options
 
 - **path**: String. The requested path for the added CSS. Might not be satisfied if there are path conflicts.
 - **data**: String. The content of the stylesheet to add.
@@ -37,7 +37,7 @@ Add a stylesheet to the document. Works in web targets only.
 
 Add JavaScript code. The code added will only see the namespaces imported by this package as runtime dependencies using `api.use`.
 
-#### Options
+##### Options
 
 - **path**: String. The path at which the JavaScript file should be inserted, may not be honored in the case of path conflicts.
 - **data**: String. The code to be added.
@@ -51,7 +51,7 @@ Add JavaScript code. The code added will only see the namespaces imported by thi
 
 Add a file to serve as-is to the browser, or to include on the server, depending on the target. On the web, it will be served at the exact path requested. On the server, it can be retrieved using `Assets.getText` or `Assets.getBinary`.
 
-#### Options
+##### Options
 
 - **path**: String. The path at which to serve the asset.
 - **data**: String or Buffer. The data that should be placed in the file.
@@ -61,7 +61,7 @@ Add a file to serve as-is to the browser, or to include on the server, depending
 
 Display a build error.
 
-#### Options
+##### Options
 
 - **message**: String. The error message to display.
 - **sourcePath**: Optional String. The path to display in the error message.
