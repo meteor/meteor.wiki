@@ -6,6 +6,8 @@ For example, to make a source handler that compiles Markdown files into Blaze te
 ```js
 // In your plugin file, specified using Package.registerBuildPlugin
 // in package.js
+
+// Define a function that knows how to compile a certain file type
 var compile = function (compileStep) {
   var fileContents = compileStep.read().toString('utf8');
 
