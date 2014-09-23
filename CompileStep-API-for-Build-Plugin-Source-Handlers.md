@@ -8,6 +8,7 @@ For example, to make a source handler that compiles Markdown files into Blaze te
 // in package.js
 
 // Define a function that knows how to compile a certain file type
+// and takes a CompileStep as an argument (documented below)
 var compile = function (compileStep) {
   var fileContents = compileStep.read().toString('utf8');
 
