@@ -2,7 +2,7 @@
 
 Compile steps are passed into source handlers registered with `Plugin.registerSourceHandler`. The source handler is called once for each file that matches the extension specified. Compile step objects provide information about the file currently being compiled, and methods to save the compiled result files.
 
-For example, to make a source handler that compiles Markdown files into Blaze templates:
+For example, to register a source handler that compiles Markdown files into Blaze templates:
 ```js
 // In your plugin file, specified using Package.registerBuildPlugin
 // in package.js
@@ -25,7 +25,7 @@ var markdownHandler = function (compileStep) {
   });
 }
 
-// Register compile function to handle Markdown files
+// Register our function to handle Markdown files
 Plugin.registerSourceHandler("md",
   {isTemplate: true, archMatching: 'web'}, markdownHandler);
 ```
