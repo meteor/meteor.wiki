@@ -1,6 +1,27 @@
 > This file and the build plugin API is currently a work in progress. Please do not use it as a reference.
 
-Compile steps are passed into source handlers registered with `Plugin.registerSourceHandler`. The source handler is called once for each file that matches the extension specified. Compile step objects provide information about the file currently being compiled, and methods to save the compiled result files. For examples, look at the code for the templating (compiles HTML to JS), coffeescript (compiles CoffeeScript to JS), or less (compiles LESS to CSS) packages.
+Compile steps are passed into source handlers registered with `Plugin.registerSourceHandler`. The source handler is called once for each file that matches the extension specified. Compile step objects provide information about the file currently being compiled, and methods to save the compiled result files.
+
+For example, to make a source handler that compiles Markdown files into Blaze templates:
+```js
+// In your plugin file, specified using Package.registerBuildPlugin in package.js
+var compile = function (compileStep) {
+  var fileContents = compileStep.read().toString('utf8');
+
+  /* do the compilation using a markdown library and generate JS code with Blaze */
+
+  // add JavaScript code to app or project
+  compileStep.addJavaScript({
+    path: desiredPathName,
+    sourcePath: compileStep.inputPath,
+    data: compiledTemplates
+  });
+}
+
+Plugin.registerSourceHandler("md", {isTemplate: true, archMatching: 'web'}, compile);
+```
+
+For additional examples, look at the code for the templating (compiles HTML to JS), coffeescript (compiles CoffeeScript to JS), or less (compiles LESS to CSS) packages.
 
 ## Methods
 
@@ -83,6 +104,5 @@ Use these to get information about the file currently being built.
 **fileOptions**: Object. Any options passed into `api.addFiles`.
 
 **declaredExports**: Object. A list of the exports declared in this package's `package.js` file. Can be used to treat exported symbols differently during compilation.
-
 
 
