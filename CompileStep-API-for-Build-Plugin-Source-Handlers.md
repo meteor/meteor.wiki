@@ -30,7 +30,7 @@ Plugin.registerSourceHandler("md",
   {isTemplate: true, archMatching: 'web'}, markdownHandler);
 ```
 
-For additional examples, look at the code for the templating (compiles HTML to JS), coffeescript (compiles CoffeeScript to JS), or less (compiles LESS to CSS) packages.
+For additional examples, look at the code for the `templating`, `coffeescript`, or `less` packages.
 
 ## Methods
 
