@@ -1,4 +1,4 @@
-# CompileStep Documentation
+> This file and the build plugin API is currently a work in progress. Please do not use it as a reference.
 
 Compile steps are passed into source handlers registered with `Plugin.registerSourceHandler`. The source handler is called once for each file with a matching extension. Compile step objects provide information about the file currently being compiled, and methods to save the compiled result files.
 
