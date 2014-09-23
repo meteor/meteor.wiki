@@ -8,10 +8,7 @@ The methods can be used to get the file contents and save the compiled HTML, CSS
 
 ### _compileStep_.read([n])
 
-Read from the input file. If `n` is specified, return the next `n` bytes of the file as a Buffer.
-
-> XXX what does this return if you don't pass `n`?
-
+Read from the input file. If `n` is specified, return the next `n` bytes of the file, otherwise return the whole file. Returns the contents as a node [Buffer](http://nodejs.org/api/buffer.html#buffer_class_buffer) object.
 
 ### _compileStep_.addHtml(options)
 
