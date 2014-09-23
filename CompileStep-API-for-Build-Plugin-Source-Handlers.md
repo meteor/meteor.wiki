@@ -78,9 +78,7 @@ Use these to get information about the file currently being built.
 
 **rootOutputPath**: String. On web targets, this will be the URL prepended to the paths you pick for your output files. For example, it could be `"/packages/my-package"`.
 
-**arch**: String. The architecture for which we are building.
-
-> XXX List possible values
+**arch**: String. The architecture for which we are building. Is one of "os", "web.browser", or "web.cordova".
 
 **fileOptions**: Object. Any options passed into `api.addFiles`.
 
