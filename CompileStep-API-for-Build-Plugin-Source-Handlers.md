@@ -4,11 +4,14 @@ Compile steps are passed into source handlers registered with `Plugin.registerSo
 
 For example, to make a source handler that compiles Markdown files into Blaze templates:
 ```js
-// In your plugin file, specified using Package.registerBuildPlugin in package.js
+// In your plugin file, specified using Package.registerBuildPlugin
+// in package.js
 var compile = function (compileStep) {
   var fileContents = compileStep.read().toString('utf8');
 
-  /* do the compilation using a markdown library and generate JS code with Blaze */
+  // do the compilation using a markdown library
+  // generate JS code with Blaze
+  // generate a path for the new JS file from the inputPath
 
   // add JavaScript code to app or project
   compileStep.addJavaScript({
@@ -18,7 +21,8 @@ var compile = function (compileStep) {
   });
 }
 
-Plugin.registerSourceHandler("md", {isTemplate: true, archMatching: 'web'}, compile);
+Plugin.registerSourceHandler("md",
+  {isTemplate: true, archMatching: 'web'}, compile);
 ```
 
 For additional examples, look at the code for the templating (compiles HTML to JS), coffeescript (compiles CoffeeScript to JS), or less (compiles LESS to CSS) packages.
