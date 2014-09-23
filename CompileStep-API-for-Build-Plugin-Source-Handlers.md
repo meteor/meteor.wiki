@@ -9,7 +9,7 @@ For example, to make a source handler that compiles Markdown files into Blaze te
 
 // Define a function that knows how to compile a certain file type
 // and takes a CompileStep as an argument (documented below)
-var compile = function (compileStep) {
+var markdownHandler = function (compileStep) {
   // get file contents
   var fileContents = compileStep.read().toString('utf8');
 
@@ -27,7 +27,7 @@ var compile = function (compileStep) {
 
 // Register compile function to handle Markdown files
 Plugin.registerSourceHandler("md",
-  {isTemplate: true, archMatching: 'web'}, compile);
+  {isTemplate: true, archMatching: 'web'}, markdownHandler);
 ```
 
 For additional examples, look at the code for the templating (compiles HTML to JS), coffeescript (compiles CoffeeScript to JS), or less (compiles LESS to CSS) packages.
