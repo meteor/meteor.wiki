@@ -32,9 +32,9 @@ Plugin.registerSourceHandler("md",
 
 For additional examples, look at the code for the `templating`, `coffeescript`, or `less` packages.
 
-## Methods
+## CompileStep Methods
 
-The methods can be used to get the file contents and save the compiled HTML, CSS, and JS.
+These methods can be used to get the file contents and save the compiled HTML, CSS, and JS.
 
 ### _compileStep_.read([n])
 
@@ -92,7 +92,7 @@ Display a build error.
 - **func**: Optional String. The function name to display in the error message.
 
 
-## Properties
+## CompileStep Properties
 
 Use these to get information about the file currently being built.
 
