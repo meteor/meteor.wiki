@@ -1,6 +1,6 @@
 # CompileStep Documentation
 
-A compile step is passed into the source handler registered with `Plugin.registerSourceHandler`. It provides an API to get information about the file being compiled via properties, and get file data and save compilation results via methods.
+Compile steps are passed into source handlers registered with `Plugin.registerSourceHandler`. The source handler is called once for each file with a matching extension. Compile step objects provide information about the file currently being compiled, and methods to save the compiled result files.
 
 ## Methods
 
