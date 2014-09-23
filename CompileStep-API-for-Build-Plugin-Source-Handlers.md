@@ -15,7 +15,7 @@ var compile = function (compileStep) {
 
   // ... do the compilation using a markdown library
   // ... generate JS code with Blaze
-  // ... generate a path for the new JS file from the inputPath
+  // ... generate a path for the new JS file from compileStep.inputPath
 
   // add JavaScript code to app or project
   compileStep.addJavaScript({
