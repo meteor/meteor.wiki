@@ -17,7 +17,7 @@ var compile = function (compileStep) {
   // ... generate JS code with Blaze
   // ... generate a path for the new JS file from compileStep.inputPath
 
-  // add newly compiled JavaScript code to current app or package
+  // add newly compiled JavaScript code to the app or package
   compileStep.addJavaScript({
     path: desiredPathName,
     sourcePath: compileStep.inputPath,
