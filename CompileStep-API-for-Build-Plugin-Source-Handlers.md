@@ -82,9 +82,7 @@ Use these to get information about the file currently being built.
 
 **fileOptions**: Object. Any options passed into `api.addFiles`.
 
-**declaredExports**: Object.
-
-> XXX document this
+**declaredExports**: Object. A list of the exports declared in this package's `package.js` file. Can be used to treat exported symbols differently during compilation.
 
 
 
