@@ -9,9 +9,9 @@ For example, to make a source handler that compiles Markdown files into Blaze te
 var compile = function (compileStep) {
   var fileContents = compileStep.read().toString('utf8');
 
-  // do the compilation using a markdown library
-  // generate JS code with Blaze
-  // generate a path for the new JS file from the inputPath
+  // ... do the compilation using a markdown library
+  // ... generate JS code with Blaze
+  // ... generate a path for the new JS file from the inputPath
 
   // add JavaScript code to app or project
   compileStep.addJavaScript({
@@ -21,6 +21,7 @@ var compile = function (compileStep) {
   });
 }
 
+// Register compile function to handle Markdown files
 Plugin.registerSourceHandler("md",
   {isTemplate: true, archMatching: 'web'}, compile);
 ```
