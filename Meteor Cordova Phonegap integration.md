@@ -154,13 +154,15 @@ Cordova.depends({
 
 Any project that includes this package will now have the `navigator.camera` object in its global scope. Note that this will pollute the global scope, so be careful to include all the necessary plugins when developing a package.
 
-If the desired plugin version is not published on Cordova/Phonegap Registry yet, you can specify the tarball url for obtaining the plugin:
+If the desired plugin version is not published on Cordova/Phonegap Registry yet, you can specify the GitHub tarball url for obtaining the plugin:
 
 ```js
 Cordova.depends({
     'com.phonegap.plugins.facebookconnect': 'https://github.com/Wizcorp/phonegap-facebook-plugin/tarball/0e61babb65bc1716b957b6294c7fdef3ce6ace79'
 });
 ```
+
+Usually the url looks like this: `https://github.com/Author/Repo/tarball/COMMIT-SHA`. Meteor uses tarball urls with shas, so it is easy to prove the repeatability of builds (shas always point at the same commit, tags and branches can point on multiple commits over time).
 
 > Be sure to only use Cordova/Phonegap plugins after they are fully loaded. The easiest way to do this is to call them from inside `Meteor.startup()`.
 
