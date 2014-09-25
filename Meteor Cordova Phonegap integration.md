@@ -224,11 +224,7 @@ For example: if you want to have a customized `config.xml`, you can put it in `p
 
 ## Known Issues
 
-* Deployed apps can enter an infinite reload loop.
-
-> This happens because the current Meteor free hosting is not configured to handle mobile app's Hot Code Pushes. (in technical details: free hosting currently sets SERVER_ID to a random uuid on every deploy)
-
-* All the assets in `/public` folder will be shipped to the client mobile app on every update of your code. And, in addition to that, right now you cannot use the pushed updated asset to the app bundle.
+* All the assets in `/public` folder will be shipped to the client mobile app on every update of your code. And, in addition to that, a change of an asset is not noticed. The asset will be pushed with the next source code change.
 
 * Don't run your iOS apps from `/tmp` folder! The `Ld` linker will fail, there is nothing we can do about it. It happens because linker gets confused by symlinks in `/private/tmp`.
 
