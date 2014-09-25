@@ -59,7 +59,7 @@ In order to test on a physical device, you must specify the host and port of the
 Your mobile device and computer must be connected to the same network for client-server communication to work.
 
 * To test on an iOS device or distribute on the iOS store, you will need an [Apple iOS Developer Account](https://developer.apple.com/programs/ios/). 
-* To test on an iOS device, you will also have to [provision your device through Xcode](https://developer.apple.com/library/ios/recipes/xcode_help-devices_organizer/articles/provision_device_for_development-generic.html).
+* To test on an iOS device, you will also have to [provision your device through Xcode](https://developer.apple.com/library/mac/recipes/xcode_help-devices_organizer/articles/provision_device_for_development-generic.html#//apple_ref/doc/uid/TP40010392-CH1-SW1).
 * To test on an Android device, you may have to [enable 'developer tools'](http://developer.android.com/tools/device.html) on your phone.
 
 ### Advanced commands
