@@ -212,7 +212,7 @@ Later, when the app boots up, before loading the bundled application code shippe
 
 ## Advanced Build Customization
 
-Sometimes you might need to override parts of the Cordova project that Meteor generates for you in the `project/.meteor/local/cordova-build` directory. For eample, you might need to:
+Sometimes you might need to override parts of the Cordova project that Meteor generates for you in the `project/.meteor/local/cordova-build` directory. For example, you might need to:
 
 * Add a custom `config.xml` with additional arguments for the Cordova/Phonegap build
 * Add custom application icons or splash screens
