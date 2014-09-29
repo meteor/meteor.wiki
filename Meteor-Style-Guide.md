@@ -165,35 +165,27 @@ Use this brace style:
       handleOtherA();
     }
 
-### Braces are optional around single-statement blocks
+### Use braces around blocks of code
 
-You may leave out the curly braces when the block's condition and its body are each short enough to fit on one line:
+Never leave out the braces around the bodies of `if`, `while`, `else`, etc blocks:
 
-    if (! alreadyDone)
+    if (! alreadyDone) {
       doSomething();
+    }
 
-    while (node.parentNode)
+    while (node.parentNode) {
       node = node.parentNode;
+    }
 
-    // BUT NOT:
-    if (somethingVeryVeryVeryVeryLong &&
-        somethingElseLong)
+    // NOT:
+    if (somethingVeryVeryVeryVeryLong)
       shortBody();
-    // AND NOT:
+
+    // DEFINITELY NOT:
     if (something)
       someLongFunctionCall(
           withThisArg,
           andThatArg);
-
-If you feel that the code would be much easier to read with braces, though, you can add them at your discretion.
-
-It's OK to have braces in one branch of an if..else construct, and not another:
-
-    if (widgetMarketOpen) {
-      buyWidgets();
-      sellWidgets();
-    } else
-      throw new Error("No widget trading for you!");
 
 ## Always use semicolons; beware semicolon insertion when breaking lines
 
