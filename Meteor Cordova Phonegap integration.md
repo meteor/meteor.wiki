@@ -66,8 +66,6 @@ Your mobile device and computer must be connected to the same network for client
 
 `meteor run android-device --mobile-port <host>:<port>` will point mobile builds to `<host>:<port>` as a meteor server while not affecting the web-server running locally.
 
-`meteor run` can also take a `--settings` argument, see the settings section for details.
-
 `meteor run` can also take a `--verbose` argument which prints the full Cordova/Phonegap builds logs.
 
 ### Building
@@ -78,7 +76,6 @@ This will generate a directory at `<target bundle path>` which includes a server
 
 The `<host>` and `<port>` should be the `<host>` and `<port>` of the target server environment.
 
-`meteor build` can also take a `--settings` argument, see settings section for details.
 
 ### Testing
 
@@ -94,23 +91,9 @@ Meteor tries to set up a virtual device for you, but it's possible that it will 
 
 > In particular, you may want to use this to install a faster emulator on Intel-based machines by adding an Intel device image and installing the Intel HAX accelerator.
 
-## Settings
+## Cordova plugins configuration
 
-Some Cordova/Phonegap plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova/Phonegap build, pass `--settings [settings-path]` to `run` and `build`.
-
-The `settings.json` file should have the following format, where the `cordova` object contains a mapping from plugin name to variables:
-
-```js
-{
-    "cordova": {
-        "com.phonegap.plugins.facebookconnect": {
-           "APP_ID": 123,
-           "APP_NAME": "Foo"
-        }
-    },
-    ...
-}
-```
+Some Cordova/Phonegap plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova/Phonegap build, set them up in your [Mobile Configuration file](http://docs.meteor.com/#mobileconfigjs) (starting from 0.9.4).
 
 ## Adding Cordova/Phonegap-specific Javascript code to your application
 
@@ -212,11 +195,12 @@ Later, when the app boots up, before loading the bundled application code shippe
 
 ## Advanced Build Customization
 
+Most of the build configuration can be done in [Mobile Configuration file](http://docs.meteor.com/#mobileconfigjs) starting from Meteor 0.9.4.
+
 Sometimes you might need to override parts of the Cordova project that Meteor generates for you in the `project/.meteor/local/cordova-build` directory. For example, you might need to:
 
-* Add a custom `config.xml` with additional arguments for the Cordova/Phonegap build
-* Add custom application icons or splash screens
 * Include CrossWalk sources that replace the default `CordovaLib` folder
+* Add some files to the build process in an ad-hoc way
 
 For these and other advanced purposes we have created a special top-level folder called `cordova-build-override`. The whole file tree of this directory will be `cp -R` (copied overwriting existing files) to the Cordova/Phonegap project right before the build and compilation step.
 
