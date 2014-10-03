@@ -13,7 +13,7 @@ No special installation of Android Development Kit necessary. The first time a b
 
 You also need to have a Java Development Kit installed, if you don't you will be prompted to install one.
 
-And if you are on a 64-bit version of a Linux distribution, you might need to install extra 32-bit libs. For Ubuntu 14.04 it would be:
+If you are on a 64-bit version of a Linux distribution, you might need to install extra 32-bit libs. For Ubuntu 14.04 it would be:
 
 ```
 sudo apt-get install lib32z1 lib32stdc++6
