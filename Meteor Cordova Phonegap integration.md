@@ -5,7 +5,7 @@ You can now build Meteor apps for iOS and Android!
 ### iOS
 
 To run your app in an iOS simulator or on your iOS device, you'll need [Xcode](https://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12).
-Open Xcode to finish accept license terms and finish the installation.
+Open Xcode and accept the license terms to finish the installation.
 
 ### Android
 
