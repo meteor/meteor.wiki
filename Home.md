@@ -37,4 +37,4 @@ Here are drafts of docs that haven't made it into http://docs.meteor.com yet.  Y
 * [Using Blaze](https://github.com/meteor/meteor/wiki/Using-Blaze)
 * [Supported Platforms](https://github.com/meteor/meteor/wiki/Supported-Platforms)
 * [Oplog Observe Driver](https://github.com/meteor/meteor/wiki/Oplog-Observe-Driver)
-* [Meteor Cordova/PhoneGap Integration](https://github.com/meteor/meteor/wiki/Making-mobile-apps-with-Meteor's-Cordova-integration)
+* [Meteor Cordova/PhoneGap Integration](https://github.com/meteor/meteor/wiki/Meteor-Cordova-Phonegap-integration)
