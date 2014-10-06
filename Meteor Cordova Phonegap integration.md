@@ -93,7 +93,7 @@ Meteor tries to set up a virtual device for you, but it's possible that it will 
 
 ## Cordova plugins configuration
 
-Some Cordova/Phonegap plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova/Phonegap build, set them up in your [Mobile Configuration file](http://docs.meteor.com/#mobileconfigjs) (starting from 0.9.4).
+Some Cordova/Phonegap plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova/Phonegap build, set them up in your [Mobile Configuration file](http://0.9.4-pre.11-docs.meteor.com/#mobileconfigjs) (starting from 0.9.4).
 
 ## Adding Cordova/Phonegap-specific Javascript code to your application
 
