@@ -1,2 +1,21 @@
-In order to target iOS from a Mac, you will need XCode.
+In order to target iOS from a Mac, you will need Xcode.
 
+## Key steps:
+
+* Install Xcode
+* Launch Xcode, diligently read and agree to the license agreement
+
+
+<a name="xcode"></a>
+## Install Xcode
+
+Install Xcode from the [App Store](macappstores://itunes.apple.com/us/app/xcode/id497799835)
+
+<a name="xcode-license"></a>
+## Agree Xcode license
+
+Open the Xcode application (launching it from spotlight is probably easiest), agree the license and then quit.
+
+# Run install-sdk to confirm
+
+```meteor install-sdk ios``` should now confirm that everything is correctly installed.
