@@ -9,7 +9,7 @@ In order to target iOS from a Mac, you will need Xcode.
 <a name="xcode"></a>
 ## Install Xcode
 
-Install Xcode from the [App Store](macappstores://itunes.apple.com/us/app/xcode/id497799835)
+Install Xcode from the [App Store](https://itunes.apple.com/us/app/xcode/id497799835)
 
 <a name="xcode-license"></a>
 ## Agree Xcode license
