@@ -13,16 +13,20 @@
 sudo apt-get install --yes openjdk-7-jdk
 ```
 
-If you're on a 64 bit machine, you should also run:
-```sudo apt-get install --yes lib32z1 lib32stdc++6```
+If you're on a 64 bit machine, the emulator also needs some 32 bit libraries:
+```
+sudo apt-get install --yes lib32z1 lib32stdc++6
+```
 
 
 ### On RedHat/CentOS
 
 ```sudo yum install -y java-1.7.0-openjdk-devel```
 
-If you're on a 64 bit machine, you should also run:
-```sudo yum install -y glibc.i686 zlib.i686 libstdc++.i686 ncurses-libs.i686```
+If you're on a 64 bit machine, the emulator also needs some 32 bit libraries:
+```
+sudo yum install -y glibc.i686 zlib.i686 libstdc++.i686 ncurses-libs.i686
+```
 
 <a name="haxm"></a>
 ## Installing KVM
