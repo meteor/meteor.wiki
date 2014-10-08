@@ -10,7 +10,7 @@
 ### On Debian/Ubuntu:
 
 ```
-sudo apt-get install --yes openjdk-7-jdk");
+sudo apt-get install --yes openjdk-7-jdk
 ```
 
 If you're on a 64 bit machine, you should also run:
