@@ -71,7 +71,7 @@
 
 
 
-## Run `meteor install-sdk android`
+## Install Android SDKs
 
 To finish the installation you must run
 
