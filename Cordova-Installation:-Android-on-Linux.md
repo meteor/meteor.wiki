@@ -1,8 +1,8 @@
 ## Key steps:
 
-* Install JDK
+* Install the Java Development Kit (JDK)
 * Make sure KVM is enabled
-
+* Run `meteor install-sdk android`
 
 <a name="jdk"></a>
 ## Installing the JDK
@@ -28,6 +28,10 @@ If you're on a 64 bit machine, the emulator also needs some 32 bit libraries:
 sudo yum install -y glibc.i686 zlib.i686 libstdc++.i686 ncurses-libs.i686
 ```
 
+### Other distributions
+
+See your Linux distribution's documentation for how to install a JDK, or visit [Oracle's Java download page](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
+
 <a name="haxm"></a>
 ## Installing KVM
 
@@ -41,6 +45,10 @@ You should also check that "VT-X" or "Virtualization" is enabled in your BIOS se
 
 Note that KVM will not be enabled if you're running under virtualization (e.g. on EC2, on in VMWare/VirtualBox/Xen).
 
-# Run install-sdk to confirm
+## Run `meteor install-sdk android`
 
-```meteor install-sdk android``` should now confirm that everything is correctly installed.
+To finish the installation you must run
+
+    meteor install-sdk android
+
+in a terminal. It will download the remainder of the necessary files and set up the Android development environment.
