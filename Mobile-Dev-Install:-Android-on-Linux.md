@@ -2,7 +2,7 @@
 
 * Install the Java Development Kit (JDK)
 * Make sure KVM is enabled
-* Run `meteor install-sdk android`
+* Install Android SDKs
 
 <a name="jdk"></a>
 ## Installing the JDK
