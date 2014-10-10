@@ -36,7 +36,7 @@ Proceed to the next step once Xcode is installed. You will see the status in the
 
   ![Read and Agree](images/screenflows/agree-xcode/2-agree.png)
 
-3. Authorize Xcode to install more components by typing you password and pressing enter.
+3. Authorize Xcode to install more components by typing your password and pressing enter.
 
   ![Enter your password](images/screenflows/agree-xcode/3-password.png)
 
