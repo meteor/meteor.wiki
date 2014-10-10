@@ -1,0 +1,1 @@
+This page has been moved. Please see [Mobile Dev Install: iOS on Mac](Mobile Dev Install: iOS on Mac)
