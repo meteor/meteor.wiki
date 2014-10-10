@@ -40,7 +40,7 @@ Proceed to the next step once Xcode is installed. You will see the status in the
 
   ![Enter your password](images/screenflows/agree-xcode/3-password.png)
 
-4. Once Xcode has completed it's installation and you see a "Welcome to Xcode" screen, you may quit Xcode.
+4. Once Xcode has completed its installation and you see a "Welcome to Xcode" screen, you may quit Xcode.
 
   ![Quit Xcode](images/screenflows/agree-xcode/4-quit-xcode.png)
 
