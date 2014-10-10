@@ -42,7 +42,33 @@
 <a name="haxm"></a>
 ## Installing HAXM
 
-Download the [Intel HAXM installation package](https://android-bundle.s3.amazonaws.com/haxm/IntelHAXM_1.0.8.mpkg) and install it.
+1. [Click here](https://android-bundle.s3.amazonaws.com/haxm/IntelHAXM_1.0.8.mpkg) to download the Intel HAXM installation package.
+
+2. Open the downloaded package.
+
+  ![Open the package](images/screenflows/mac-install-haxm/1-open-pkg.png)
+
+3. Click through the installation flow.
+
+  ![Click through](images/screenflows/mac-install-haxm/2-clickthrough.png)
+  ![Click through](images/screenflows/mac-install-haxm/3-clickthrough.png)
+  ![Click through](images/screenflows/mac-install-haxm/4-clickthrough.png)
+  ![Click through](images/screenflows/mac-install-haxm/5-clickthrough.png)
+  ![Click through](images/screenflows/mac-install-haxm/6-clickthrough.png)
+
+4. Type your password and press enter.
+
+  ![Enter your password](images/screenflows/mac-install-haxm/7-password.png)
+
+
+5. Press OK to allow MacOS to load the HAXM kernel module
+
+  ![Allow Kernel Extension](images/screenflows/mac-install-haxm/8-ok-kernel.png)
+
+6. All done. Click Close to finish the installation.
+
+  ![Click close](images/screenflows/mac-install-haxm/9-close.png)
+
 
 
 ## Run `meteor install-sdk android`
