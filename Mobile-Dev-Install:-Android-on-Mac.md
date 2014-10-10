@@ -48,10 +48,13 @@
 
   ![Open the package](images/screenflows/mac-install-haxm/1-open-pkg.png)
 
-3. Click through the installation flow.
+3. Click through the installation flow.  When prompted for a memory size, we recommend at least 1024MB.
 
   ![Click through](images/screenflows/mac-install-haxm/2-clickthrough.png)
   ![Click through](images/screenflows/mac-install-haxm/3-clickthrough.png)
+
+We recommend choosing at least 1024MB here.
+
   ![Click through](images/screenflows/mac-install-haxm/4-clickthrough.png)
   ![Click through](images/screenflows/mac-install-haxm/5-clickthrough.png)
   ![Click through](images/screenflows/mac-install-haxm/6-clickthrough.png)
