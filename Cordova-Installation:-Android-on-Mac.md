@@ -8,7 +8,7 @@
 <a name="jdk"></a>
 ## Installing the JDK
 
-1. Open the [Oracle Java website](http://www.oracle.com/technetwork/java/javase/downloads/index.html), and select 
+1. Open the [Oracle Java website](http://www.oracle.com/technetwork/java/javase/downloads/index.html), and select the Java Platform (JDK)
 
   ![Select JDK](images/screenflows/mac-install-jdk/1-pick-jdk.png)
 
