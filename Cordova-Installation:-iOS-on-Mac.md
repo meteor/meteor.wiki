@@ -1,1 +1,1 @@
-This page has been moved. Please see [Mobile Dev Install: iOS on Mac](Mobile Dev Install: iOS on Mac)
+This page has been moved. Please see [Mobile Dev Install: iOS on Mac](https://github.com/meteor/meteor/wiki/Mobile-Dev-Install:-iOS-on-Mac)
