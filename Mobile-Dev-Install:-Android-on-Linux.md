@@ -39,7 +39,8 @@ See your Linux distribution's documentation for how to install a JDK, or visit [
 
 KVM is a kernel module and on most modern Linuxes, if your hardware supports it, it will be enabled automatically.
 
-To check if your CPU supports the required virtualization extensions: ```egrep -c '(vmx|svm)' /proc/cpuinfo```
+To check if your CPU supports the required virtualization extensions:
+```egrep -c '(vmx|svm)' /proc/cpuinfo```
 
 You should also check that "VT-X" or "Virtualization" is enabled in your BIOS settings.
 
