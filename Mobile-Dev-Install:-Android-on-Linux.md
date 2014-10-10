@@ -47,7 +47,7 @@ You should also check that "VT-X" or "Virtualization" is enabled in your BIOS se
 
 Note that KVM will not be enabled if you're running under virtualization (e.g. on EC2, on in VMWare/VirtualBox/Xen).
 
-## Run `meteor install-sdk android`
+## Install Android SDKs
 
 To finish the installation you must run
 
