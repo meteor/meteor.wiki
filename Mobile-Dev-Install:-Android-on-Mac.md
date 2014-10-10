@@ -2,7 +2,7 @@
 
 * Install Java Development Kit (JDK)
 * Install HAXM
-* Run `meteor install-sdk android`
+* Install Android SDKs
 
 
 <a name="jdk"></a>
