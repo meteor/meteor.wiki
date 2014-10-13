@@ -53,8 +53,8 @@ Both commands will start the Meteor server and an emulator, and connect the emul
 
 In order to test on a physical device, you must specify the host and port of the local server. Most likely, this will be the same as the local IP of your computer. Your device and the computer running the server should be connected to the same local network and the network configuration should allow such scenario.
 
-* `meteor run android-device -p <local IP>:<local port>`runs your app on an Android device and spawns a server locally. The Android device will connect to the server at <local IP>. 
-* `meteor run ios-device -p <local IP>:<local port>` will open the Meteor Cordova/Phonegap project in Xcode, allowing you to run on your iOS device from the Xcode interface. 
+* `meteor run android-device -p <local port>`runs your app on an Android device and spawns a server locally. The Android device will connect to the server at <local IP>:<local port>. You can use the `--mobile-server` option to specify a different server for the Android device to connect to (e.g. `meteor run android-device --mobile-server https://example.com`).
+* `meteor run ios-device -p <local port>` will open the Meteor Cordova/Phonegap project in Xcode, allowing you to run on your iOS device from the Xcode interface. As with `meteor run android-device`, you can use the `--mobile-server` option to specify a server for the mobile client to connect to.
 
 Your mobile device and computer must be connected to the same network for client-server communication to work.
 
@@ -64,13 +64,13 @@ Your mobile device and computer must be connected to the same network for client
 
 ### Advanced commands
 
-`meteor run android-device --mobile-port <host>:<port>` will point mobile builds to `<host>:<port>` as a meteor server while not affecting the web-server running locally.
+`meteor run android-device --mobile-server <host>:<port>` will point mobile builds to `<host>:<port>` as a meteor server while not affecting the web-server running locally.
 
 `meteor run` can also take a `--verbose` argument which prints the full Cordova/Phonegap builds logs.
 
 ### Building
 
-`meteor build <bundle path> -p <host>:<port>` builds your app.
+`meteor build <bundle path> --server <host>:<port>` builds your app.
 
 This will generate a directory at `<target bundle path>` which includes a server deployment tarball, and the project source for each targeted mobile platform in the `/ios/` and `/android/` directories.
 
