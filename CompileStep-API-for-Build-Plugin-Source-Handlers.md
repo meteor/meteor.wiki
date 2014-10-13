@@ -1,6 +1,4 @@
-> This wiki page describes functionality that will only be available starting with Meteor 0.9.4.
-
-You can use Package.registerBuildPlugin to include a build plugin in your Meteor package. Inside your build plugin code, you can use Plugin.registerSourceHandler to register a function to compile files with a certain file extension. When your source handler function is called, it gets one argument: a CompileStep object that includes information about the file currently being compiled, and provides methods to save the compiled result files.
+You can use [Package.registerBuildPlugin](http://docs.meteor.com/#Package-registerBuildPlugin) to include a build plugin in your Meteor package. Inside your build plugin code, you can use [Plugin.registerSourceHandler](http://docs.meteor.com/#Plugin-registerSourceHandler) to register a function to compile files with a certain file extension. When your source handler function is called, it gets one argument: a CompileStep object that includes information about the file currently being compiled, and provides methods to save the compiled result files.
 
 For example, to register a source handler that compiles Markdown files into Blaze templates:
 ```js
