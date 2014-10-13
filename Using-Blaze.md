@@ -98,7 +98,9 @@ When `isChecked` returns `null`, `undefined`, or `false`, the attribute is remov
 
 #### No more 'tap' event
 
-Previous versions of Meteor ship with a synthesized 'tap' event, implementing a zero-delay click event on mobile browsers. Unfortunately this event never worked very well. We're eliminating it. Instead, use one of the excellent third party solutions.
+Previous versions of Meteor ship with a synthesized 'tap' event, implementing a zero-delay click event on mobile browsers. Unfortunately this event never worked very well. We're eliminating it.
+
+As of 0.9.2 Meteor includes `fastclick` by default for PhoneGap applications which makes click events fast on mobile. You can also add the `fastclick` package to your application to include it in your browser.
 
 #### Dotted helpers with numeric indices
 
