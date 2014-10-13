@@ -6,12 +6,13 @@ and have a file called `mobile-config.js` in the root directory of your app, wit
 ```js
 App.info({
   name: 'MyApp',
-  description: 'An iOS app built with Meteor'
+  description: 'An iOS app built with Meteor',
+  version: '0.0.1'
 });
 
 App.icons({
   'iphone': 'resources/icons/icon-60.png',
-  'iphone-2x': 'resources/icons/icon-60@2x.png'
+  'iphone_2x': 'resources/icons/icon-60@2x.png'
 });
 
 App.launchScreens({
@@ -28,7 +29,7 @@ meteor build build-output-directory --server=http://your-desired-app-hostname.me
 ```
 
 Now you can open the generated Xcode project in Xcode:
-```sj
+```sh
 cd build-output-directory/ios/project
 open MyApp.xcodeproj
 ```
