@@ -35,7 +35,7 @@ keytool -genkey -alias your-app-name -keyalg RSA \
 Now, you can sign your app:
 ```sh
 cd build-output-directory/android/
-jarsigner -digestalg SHA1 unaligned.apk myapp
+jarsigner -digestalg SHA1 unaligned.apk your-app-name
 
 ~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign \
     -v 4 unaligned.apk production.apk
