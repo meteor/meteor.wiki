@@ -24,12 +24,13 @@ meteor build build-output-directory \
   --server=http://your-desired-app-hostname.meteor.com
 ```
 
-To sign the app for production, you'll a private key. This key lets you publish and update your app. To make a new key, run:
-```sh
+> ## Get a certificate
+> To sign the app for production, you'll a private key. This key lets you publish and update your app. To make a new key, run:
+> ```sh
 keytool -genkey -v -keystore ~/your-key-store -alias myapp \
   -keyalg RSA -keysize 2048 -validity 10000
 ```
-**Back up `~/your-key-store` -- you'll need it to update your app!**
+> **Warning**: Ensure that you have secure backups of your keystore (~/your-key-store). If you publish an app to Google Play and then lose the key with which you signed your app, you will not be able to publish any updates to your app, since you must always sign all versions of your app with the same key.
 
 
 Now you can
