@@ -36,8 +36,10 @@ keytool -genkey -v -keystore ~/your-key-store -alias myapp \
 Now you can
 ```sh
 cd build-output-directory/android/
-jarsigner -digestalg SHA1 keystore ~/your-key-store unaligned.apk myapp
-~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign -v 4 unaligned.apk production.apk
+jarsigner -digestalg SHA1 keystore ~/your-key-store \
+  unaligned.apk myapp
+~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign \
+  -v 4 unaligned.apk production.apk
 ```
 
 From this point on, the process for submitting the app to the Play Store is the same as it would be for any other Android app. `build-output-directory/android/production.apk` is the APK to upload to production.
