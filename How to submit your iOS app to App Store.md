@@ -26,7 +26,7 @@ Your app also needs to be deployed to a public server such as meteor.com, and bu
 ```sh
 meteor deploy your-desired-app-hostname.meteor.com
 meteor build build-output-directory \
-    --server=http://your-desired-app-hostname.meteor.com
+    --server=your-desired-app-hostname.meteor.com
 ```
 
 Now you can open the generated Xcode project in Xcode:
