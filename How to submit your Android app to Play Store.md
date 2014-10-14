@@ -20,7 +20,8 @@ App.icons({
 Your app also needs to be deployed to a public server such as meteor.com, and built by invoking `meteor build` with the `--server` option pointing to that server:
 ```sh
 meteor deploy your-desired-app-hostname.meteor.com
-meteor build build-output-directory --server=http://your-desired-app-hostname.meteor.com:3000
+meteor build build-output-directory \
+  --server=http://your-desired-app-hostname.meteor.com:3000
 ```
 
 To sign the app for production, you'll a private key. This file lets you publish and update your apps. Back it up -- you'll need it to update your app! To make one, run:
