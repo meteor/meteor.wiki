@@ -1,9 +1,38 @@
-1. Make sure your app has the android platform added (by running `meteor add-platform android`)
-2. Run `meteor build --directory <BUNDLE DIRECTORY> --server <REMOTE SERVER>`
-3. cd `<BUNDLE DIRECTORY>/android`
-4. Have you already created a key store for this app? If not:
-4.1. This file is very important! Without it you will never be able to update your Android app! Make sure to keep it in a backed-up, secure place.
-4.2. Run `keytool -genkey -v -keystore <PATH TO KEY STORE> -alias myapp -keyalg RSA -keysize 2048 -validity 10000`
-5. Run `jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore <PATH TO KEY STORE> unaligned.apk myapp`
-6. Run `~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign -v 4 unaligned.apk production.apk` 
-7. Congratulations! You can now submit `production.apk` to Play Store by visiting https://play.google.com/apps/publish
+In order to build your app for Android, you will need to have run
+```sh
+meteor install-sdk android
+```
+and have a file called `mobile-config.js` in the root directory of your app, with at least the following contents:
+```js
+App.info({
+  name: 'MyApp',
+  description: 'An Android app built with Meteor'
+});
+
+App.icons({
+  'android_ldpi': 'resources/icons/icon-ldpi.png',
+  'android_mdpi': 'resources/icons/icon-mdpi.png',
+  'android_hdpi': 'resources/icons/icon-hdpi.png',
+  'android_xhdpi': 'resources/icons/icon-xhdpi.png'
+});
+```
+
+Your app also needs to be deployed to a public server such as meteor.com, and built by invoking `meteor build` with the `--server` option pointing to that server:
+```sh
+meteor deploy your-desired-app-hostname.meteor.com
+meteor build build-output-directory --server=http://your-desired-app-hostname.meteor.com:3000
+```
+
+To sign the app for production, you'll a private key. This file lets you publish and update your apps. Back it up -- you'll need it to update your app! To make one, run:
+```sh
+keytool -genkey -v -keystore ~/your-key-store -alias myapp -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Now you can
+```sh
+cd build-output-directory/android/
+jarsigner -digestalg SHA1 keystore ~/your-key-store unaligned.apk myapp
+~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign -v 4 unaligned.apk production.apk
+```
+
+From this point on, the process for submitting the app to the Play Store is the same as it would be for any other Android app. `build-output-directory/android/production.apk` is the APK to upload to production.
