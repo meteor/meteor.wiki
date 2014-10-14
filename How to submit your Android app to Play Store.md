@@ -21,14 +21,14 @@ Your app also needs to be deployed to a public server such as meteor.com, and bu
 ```sh
 meteor deploy your-desired-app-hostname.meteor.com
 meteor build build-output-directory \
-  --server=http://your-desired-app-hostname.meteor.com
+    --server=http://your-desired-app-hostname.meteor.com
 ```
 
 > #### Get a certificate
 > To sign app for production, you'll a private key. This key lets you publish and update your app. To make a new key, run:
 > ```sh
 keytool -genkey -v -keystore ~/your-key-store -alias myapp \
-  -keyalg RSA -keysize 2048 -validity 10000
+    -keyalg RSA -keysize 2048 -validity 10000
 ```
 > **Note**: Ensure that you have secure backups of your keystore (~/your-key-store). If you publish an app to Google Play and then lose the key with which you signed your app, you will not be able to publish any updates to your app, since you must always sign all versions of your app with the same key.
 
@@ -37,9 +37,10 @@ Now you can
 ```sh
 cd build-output-directory/android/
 jarsigner -digestalg SHA1 keystore ~/your-key-store \
-  unaligned.apk myapp
+    unaligned.apk myapp
+
 ~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign \
-  -v 4 unaligned.apk production.apk
+    -v 4 unaligned.apk production.apk
 ```
 
 From this point on, the process for submitting the app to the Play Store is the same as it would be for any other Android app. `build-output-directory/android/production.apk` is the APK to upload to production.
