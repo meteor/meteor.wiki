@@ -6,7 +6,8 @@ and have a file called `mobile-config.js` in the root directory of your app, wit
 ```js
 App.info({
   name: 'MyApp',
-  description: 'An Android app built with Meteor'
+  description: 'An Android app built with Meteor',
+  version: '0.0.1'
 });
 
 App.icons({
