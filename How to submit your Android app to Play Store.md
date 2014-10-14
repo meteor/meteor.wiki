@@ -26,17 +26,16 @@ meteor build build-output-directory \
 
 > To sign your app for production, you'll a private key. This key lets you publish and update your app. To make a new key, run:
 > ```sh
-keytool -genkey -v -keystore ~/your-key-store -alias myapp \
-    -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkey -alias your-app-name -keyalg RSA \
+    -keysize 2048 -validity 10000
 ```
-> **Note**: Ensure that you have secure backups of your keystore (~/your-key-store). If you publish an app to Google Play and then lose the key with which you signed your app, you will not be able to publish any updates to your app, since you must always sign all versions of your app with the same key.
+> **Note**: Ensure that you have secure backups of your keystore (~/.keystore). If you publish an app to Google Play and then lose the key with which you signed your app, you will not be able to publish any updates to your app, since you must always sign all versions of your app with the same key.
 
 
 Now, you can sign your app:
 ```sh
 cd build-output-directory/android/
-jarsigner -digestalg SHA1 keystore ~/your-key-store \
-    unaligned.apk myapp
+jarsigner -digestalg SHA1 unaligned.apk myapp
 
 ~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign \
     -v 4 unaligned.apk production.apk
