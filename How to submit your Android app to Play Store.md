@@ -33,7 +33,7 @@ keytool -genkey -v -keystore ~/your-key-store -alias myapp \
 > **Note**: Ensure that you have secure backups of your keystore (~/your-key-store). If you publish an app to Google Play and then lose the key with which you signed your app, you will not be able to publish any updates to your app, since you must always sign all versions of your app with the same key.
 
 
-Now you can
+Now, you can sign your app:
 ```sh
 cd build-output-directory/android/
 jarsigner -digestalg SHA1 keystore ~/your-key-store \
