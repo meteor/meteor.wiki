@@ -30,7 +30,7 @@ meteor build build-output-directory \
 keytool -genkey -v -keystore ~/your-key-store -alias myapp \
   -keyalg RSA -keysize 2048 -validity 10000
 ```
-> **Warning**: Ensure that you have secure backups of your keystore (~/your-key-store). If you publish an app to Google Play and then lose the key with which you signed your app, you will not be able to publish any updates to your app, since you must always sign all versions of your app with the same key.
+> **Note**: Ensure that you have secure backups of your keystore (~/your-key-store). If you publish an app to Google Play and then lose the key with which you signed your app, you will not be able to publish any updates to your app, since you must always sign all versions of your app with the same key.
 
 
 Now you can
