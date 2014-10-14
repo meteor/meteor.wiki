@@ -26,7 +26,8 @@ meteor build build-output-directory \
 
 To sign the app for production, you'll a private key. This key lets you publish and update your app. To make a new key, run:
 ```sh
-keytool -genkey -v -keystore ~/your-key-store -alias myapp -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkey -v -keystore ~/your-key-store -alias myapp \
+  -keyalg RSA -keysize 2048 -validity 10000
 ```
 **Back up `~/your-key-store` -- you'll need it to update your app!**
 
