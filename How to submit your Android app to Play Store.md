@@ -20,7 +20,7 @@ App.icons({
 Your app also needs to be deployed to a public server such as meteor.com, and built by invoking `meteor build` with the `--server` option pointing to that server:
 ```sh
 meteor deploy your-desired-app-hostname.meteor.com
-meteor build build-output-directory \
+meteor build ~/build-output-directory \
     --server=your-desired-app-hostname.meteor.com
 ```
 
@@ -34,11 +34,11 @@ keytool -genkey -alias your-app-name -keyalg RSA \
 
 Now, you can sign your app:
 ```sh
-cd build-output-directory/android/
+cd ~/build-output-directory/android/
 jarsigner -digestalg SHA1 unaligned.apk your-app-name
 
 ~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign 4 \
     unaligned.apk production.apk
 ```
 
-From this point on, the process for submitting the app to the Play Store is the same as it would be for any other Android app. `build-output-directory/android/production.apk` is the APK to upload to production.
+From this point on, the process for submitting the app to the Play Store is the same as it would be for any other Android app. `~/build-output-directory/android/production.apk` is the APK to upload to production.
