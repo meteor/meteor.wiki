@@ -121,9 +121,9 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   ```
   {{{post}}}
 
-  Template.foo.post = function () {
+  Template.foo.helpers({post: function () {
     return Template[this.postName]();
-  }
+  });
   ```
 
   New:
@@ -131,9 +131,9 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   ```
   {{> post}}
 
-  Template.foo.post = function () {
+  Template.foo.helpers({post: function () {
     return Template[this.postName];
-  }
+  });
   ```
 
   Template inclusions now search the namespace of helpers and data for template objects, so it's easy to programmatically choose which template to use.  This is a powerful feature, and will allow patterns like assigning one template as a helper of another so that it can be overridden.
@@ -145,9 +145,9 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   ```
   {{{dynamicTemplate name=templateName data=dataContext}}}
 
-  Template.foo.dynamicTemplate = function (opts) {
+  Template.foo.helpers({dynamicTemplate: function (opts) {
     return Template[opts.name](opts.data);
-  };
+  });
   ```
 
   New (in Meteor >= 0.8.2):
@@ -199,9 +199,9 @@ Here are examples of the two ways to define custom block helpers.
     {{/if}}
   </template>
 
-  Template.ifEven.isEven = function (value) {
+  Template.ifEven.helpers({isEven: function (value) {
     return (value % 2) === 0;
-  }
+  });
   ```
 
   Usage:
