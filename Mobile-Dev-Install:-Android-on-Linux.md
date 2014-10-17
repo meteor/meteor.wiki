@@ -10,12 +10,12 @@
 ### On Debian/Ubuntu:
 
 ```
-sudo apt-get install --yes openjdk-7-jdk
+sudo apt-get update; sudo apt-get install --yes openjdk-7-jdk
 ```
 
 If you're on a 64 bit machine, the emulator also needs some 32 bit libraries:
 ```
-sudo apt-get install --yes lib32z1 lib32stdc++6
+sudo apt-get update; sudo apt-get install --yes lib32z1 lib32stdc++6
 ```
 
 
