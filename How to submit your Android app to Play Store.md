@@ -42,4 +42,4 @@ jarsigner -digestalg SHA1 unaligned.apk your-app-name
     unaligned.apk production.apk
 ```
 
-From this point on, the process for submitting the app to the Play Store is the same as it would be for any other Android app. `~/build-output-directory/android/production.apk` is the APK to upload to production.
+From this point on, the process for submitting the app to the Play Store is the same as it would be for any other Android app. `~/build-output-directory/android/production.apk` is the APK to upload to production. Start by visiting https://play.google.com/apps/publish.
