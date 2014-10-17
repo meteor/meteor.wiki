@@ -212,4 +212,6 @@ For example: if you want to have a customized `config.xml`, you can put it in `p
 
 * Don't run your iOS apps from `/tmp` folder! The `Ld` linker will fail, there is nothing we can do about it. It happens because linker gets confused by symlinks in `/private/tmp`.
 
+* 9-patch launch screen images don't quite work for Android. This is a limitation of Cordova/Phonegap that has not been worked around yet.
+
 Please report any additional issues on GitHub.
