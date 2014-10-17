@@ -150,9 +150,9 @@ Here are the common cases for calling `Template.foo(...)` to get a string, and s
   });
   ```
 
-  New (in Meteor >= 0.8.2):
+  New (in Meteor >= 0.9.3):
   ```
-  {{> UI.dynamic template=templateName data=dataContext}}
+  {{> Template.dynamic template=templateName data=dataContext}}
   ```
 
 4. Custom block helpers.  See section ['New pattern for defining custom block helpers'](#wiki-new-pattern-for-defining-custom-block-helpers).
