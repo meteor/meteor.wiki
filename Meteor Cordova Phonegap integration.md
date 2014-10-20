@@ -91,10 +91,6 @@ Meteor tries to set up a virtual device for you, but it's possible that it will 
 
 > In particular, you may want to use this to install a faster emulator on Intel-based machines by adding an Intel device image and installing the Intel HAX accelerator.
 
-## Cordova plugins configuration
-
-Some Cordova/Phonegap plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova/Phonegap build, set them up in your [Mobile Configuration file](http://0.9.4-pre.11-docs.meteor.com/#mobileconfigjs) (starting from 0.9.4).
-
 ## Adding Cordova/Phonegap-specific Javascript code to your application
 
 The same way you can use `Meteor.isServer` and `Meteor.isClient` booleans to separate your client-side code and server-side code, you can use `Meteor.isCordova` constant to separate your Cordova/Phonegap-specific code from the rest of code shipped to browsers and mobile devices.
@@ -186,7 +182,11 @@ Note: right now we don't resolve any versions conflicts between plugins directly
 
 Cordova plugins will expose methods to the global scope.
 
-## Hot Code Push
+## Cordova plugins configuration
+
+Some Cordova/Phonegap plugins, such as the "Facebook Connect" plugin, require build-time variables such as an APP_ID or APP_NAME. To include these variables in your Cordova/Phonegap build, set them up in your [Mobile Configuration file](http://0.9.4-pre.11-docs.meteor.com/#mobileconfigjs) (starting from 0.9.4).
+
+# Hot Code Push
 
 By default, Meteor will push new versions of an application to connected clients. 
 
@@ -198,7 +198,7 @@ Later, when the app boots up, before loading the bundled application code shippe
 
 > If you change the set of used Cordova/Phonegap plugins providing native functionality, there is no way to push such updates to the clients if a Hot Code Push reload. Such updates should be made to the app container and pushed through App Store or Play Store.
 
-## Advanced Build Customization
+# Advanced Build Customization
 
 Most of the build configuration can be done in [Mobile Configuration file](http://docs.meteor.com/#mobileconfigjs) starting from Meteor 0.9.4.
 
@@ -211,7 +211,7 @@ For these and other advanced purposes we have created a special top-level folder
 
 For example: if you want to have a customized `config.xml`, you can put it in `project/cordova-build-override/config.xml`.
 
-## Known Issues
+# Known Issues
 
 * All the assets in `/public` folder will be shipped to the client mobile app on every update of your code. And, in addition to that, a change of an asset is not noticed. The asset will be pushed with the next source code change.
 
