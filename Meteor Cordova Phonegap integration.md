@@ -157,6 +157,10 @@ In addition, packages can include a different set of files for Cordova/Phonegap 
 
 The same syntax can be used for `api.use`, `api.imply`, and `api.export`.
 
+## Using Meteor packages with mobile functionality
+
+Ideally a good Meteor package would work well on both mobile platforms and on the web. Some isomorphic packages providing functionality like geolocation and camera support are built by MDG and are available on Atmosphere and GitHub: https://github.com/meteor/mobile-packages
+
 ## Using Cordova plugins directly in your application
 
 You can use Cordova plugins directly in your application without wrapping the plugin into a Meteor package.
