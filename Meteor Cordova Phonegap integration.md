@@ -125,6 +125,11 @@ Meteor.startup(function () {
 navigator.geolocation.getCurrentPosition(success));
 ```
 
+## Using Meteor packages with mobile functionality
+
+Ideally a good Meteor package would work well on both mobile platforms and on the web. Some isomorphic packages providing functionality like geolocation and camera support are built by MDG and are available on Atmosphere and GitHub: https://github.com/meteor/mobile-packages
+
+
 ## Meteor packages with Cordova/Phonegap dependencies
 
 A Meteor package can register a dependency on a Cordova/Phonegap plugin with the `Cordova.depends()` syntax. For example, a Meteor package that depends on the Cordova/Phonegap "camera" plugin would add the following JavaScript to its `package.js`:
@@ -156,10 +161,6 @@ In addition, packages can include a different set of files for Cordova/Phonegap 
 * `api.addFiles('baz.js', 'web')`: includes `baz.js` in all client builds.
 
 The same syntax can be used for `api.use`, `api.imply`, and `api.export`.
-
-## Using Meteor packages with mobile functionality
-
-Ideally a good Meteor package would work well on both mobile platforms and on the web. Some isomorphic packages providing functionality like geolocation and camera support are built by MDG and are available on Atmosphere and GitHub: https://github.com/meteor/mobile-packages
 
 ## Using Cordova plugins directly in your application
 
