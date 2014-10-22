@@ -40,7 +40,7 @@
 
 
 <a name="haxm"></a>
-## Installing HAXM
+## Installing HAXM (emulator acceleration)
 
 1. [Click here](https://android-bundle.s3.amazonaws.com/haxm/IntelHAXM_1.0.8.mpkg) to download the Intel HAXM installation package.
 
