@@ -1,7 +1,7 @@
 ## Key steps:
 
 * Install Java Development Kit (JDK)
-* Install HAXM
+* Install HAXM (emulator acceleration)
 * Install Android SDKs
 
 
