@@ -12,7 +12,7 @@
 
   ![Select JDK](images/screenflows/mac-install-jdk/1-pick-jdk.png)
 
-2. Agree to the license terms and select the Mac OS X image file (`jdk-8u20-macos-x64.dmg`)
+2. Agree to the license terms and select the Mac OS X image file (`jdk-8u25-macos-x64.dmg`)
 
   ![Download JDK](images/screenflows/mac-install-jdk/2-download-jdk.png)
 
