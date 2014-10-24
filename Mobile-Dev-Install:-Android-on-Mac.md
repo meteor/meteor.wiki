@@ -10,7 +10,7 @@
 
 1. Open the [Oracle Java website](http://www.oracle.com/technetwork/java/javase/downloads/index.html), and select the Java Platform (JDK)
 
-  <img src="images/screenflows/mac-install-jdk/1-pick-jdk.png" height=500 alt="Select JDK" />
+  <img src="images/screenflows/mac-install-jdk/1-pick-jdk.png" alt="Select JDK" />
 
 2. Agree to the license terms and select the Mac OS X image file (`jdk-8u25-macos-x64.dmg`)
 
