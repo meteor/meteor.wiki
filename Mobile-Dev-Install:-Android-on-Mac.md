@@ -27,6 +27,8 @@
 5. Click "Continue" then "Install".
 
   <img alt="Click Continue" src="images/screenflows/mac-install-jdk/5-continue.png" height=414 />
+
+
   <img alt="Click Install" src="images/screenflows/mac-install-jdk/6-install.png" height=414 />
 
 6. Type your password and press enter.
