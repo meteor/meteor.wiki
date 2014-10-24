@@ -51,6 +51,7 @@
 3. Click through the installation flow.  When prompted for a memory size, we recommend at least 1024MB.
 
   <img alt="Click through" src="images/screenflows/mac-install-haxm/2-clickthrough.png" height=414 />
+
   <img alt="Click through" src="images/screenflows/mac-install-haxm/3-clickthrough.png" height=368 />
 
 We recommend choosing at least 1024MB here.
