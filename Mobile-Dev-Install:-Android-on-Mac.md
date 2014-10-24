@@ -10,32 +10,32 @@
 
 1. Open the [Oracle Java website](http://www.oracle.com/technetwork/java/javase/downloads/index.html), and select the Java Platform (JDK)
 
-  <img src="images/screenflows/mac-install-jdk/1-pick-jdk.png" alt="Select JDK" />
+  <img alt="Select JDK" src="images/screenflows/mac-install-jdk/1-pick-jdk.png" height=377 />
 
 2. Agree to the license terms and select the Mac OS X image file (`jdk-8u25-macos-x64.dmg`)
 
-  ![Download JDK](images/screenflows/mac-install-jdk/2-download-jdk.png)
+  <img alt="Download JDK" src="images/screenflows/mac-install-jdk/2-download-jdk.png" height=377 />
 
 3. Open the downloaded disk image.
 
-  ![Open disk image](images/screenflows/mac-install-jdk/3-open-dmg.png)
+  <img alt="Open disk image" src="images/screenflows/mac-install-jdk/3-open-dmg.png" height=364 />
 
 4. Launch the Java package installer.
 
-  ![Launch installer](images/screenflows/mac-install-jdk/4-open-pkg.png)
+  <img alt="Launch installer" src="images/screenflows/mac-install-jdk/4-open-pkg.png" height=379 />
 
 5. Click "Continue" then "Install".
 
-  ![Click Continue](images/screenflows/mac-install-jdk/5-continue.png)
-  ![Click Install](images/screenflows/mac-install-jdk/6-install.png)
+  <img alt="Click Continue" src="images/screenflows/mac-install-jdk/5-continue.png" height=414 />
+  <img alt="Click Install" src="images/screenflows/mac-install-jdk/6-install.png" height=414 />
 
 6. Type your password and press enter.
 
-  ![Enter your password](images/screenflows/mac-install-jdk/7-password.png)
+  <img alt="Enter your password" src="images/screenflows/mac-install-jdk/7-password.png" height=347 />
 
 7. Finish the installation by clicking Close.
 
-  ![Enter your password](images/screenflows/mac-install-jdk/8-close.png)
+  <img alt="Enter your password" src="images/screenflows/mac-install-jdk/8-close.png" height=414 />
 
 
 
@@ -46,31 +46,31 @@
 
 2. Open the downloaded package.
 
-  ![Open the package](images/screenflows/mac-install-haxm/1-open-pkg.png)
+  <img alt="Open the package" src="images/screenflows/mac-install-haxm/1-open-pkg.png" height=349 />
 
 3. Click through the installation flow.  When prompted for a memory size, we recommend at least 1024MB.
 
-  ![Click through](images/screenflows/mac-install-haxm/2-clickthrough.png)
-  ![Click through](images/screenflows/mac-install-haxm/3-clickthrough.png)
+  <img alt="Click through" src="images/screenflows/mac-install-haxm/2-clickthrough.png" height=414 />
+  <img alt="Click through" src="images/screenflows/mac-install-haxm/3-clickthrough.png" height=368 />
 
 We recommend choosing at least 1024MB here.
 
-  ![Click through](images/screenflows/mac-install-haxm/4-clickthrough.png)
-  ![Click through](images/screenflows/mac-install-haxm/5-clickthrough.png)
-  ![Click through](images/screenflows/mac-install-haxm/6-clickthrough.png)
+  <img alt="Click through" src="images/screenflows/mac-install-haxm/4-clickthrough.png" height=389 />
+  <img alt="Click through" src="images/screenflows/mac-install-haxm/5-clickthrough.png" height=389 />
+  <img alt="Click through" src="images/screenflows/mac-install-haxm/6-clickthrough.png" height=389 />
 
 4. Type your password and press enter.
 
-  ![Enter your password](images/screenflows/mac-install-haxm/7-password.png)
+  <img alt="Enter your password" src="images/screenflows/mac-install-haxm/7-password.png" height=347 />
 
 
 5. Press OK to allow MacOS to load the HAXM kernel module
 
-  ![Allow Kernel Extension](images/screenflows/mac-install-haxm/8-ok-kernel.png)
+  <img alt="Allow Kernel Extension" src="images/screenflows/mac-install-haxm/8-ok-kernel.png" height=334 />
 
 6. All done. Click Close to finish the installation.
 
-  ![Click close](images/screenflows/mac-install-haxm/9-close.png)
+  <img alt="Click close" src="images/screenflows/mac-install-haxm/9-close.png" height=360 />
 
 
 
@@ -82,4 +82,4 @@ To finish the installation you must run
 
 in a terminal. It will download the remainder of the necessary files and set up the Android development environment.
 
-![Run meteor install-sdk android](images/screenflows/mac-terminal-run-install-sdk-android.png)
+<img alt="Run meteor install-sdk android" src="images/screenflows/mac-terminal-run-install-sdk-android.png" height=407 />
