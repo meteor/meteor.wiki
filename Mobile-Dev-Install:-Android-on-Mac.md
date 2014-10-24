@@ -27,8 +27,7 @@
 5. Click "Continue" then "Install".
 
   <img alt="Click Continue" src="images/screenflows/mac-install-jdk/5-continue.png" height=414 />
-
-
+  <!-- separator here to ensure image heights are correct on pageload -->
   <img alt="Click Install" src="images/screenflows/mac-install-jdk/6-install.png" height=414 />
 
 6. Type your password and press enter.
@@ -53,13 +52,15 @@
 3. Click through the installation flow.  When prompted for a memory size, we recommend at least 1024MB.
 
   <img alt="Click through" src="images/screenflows/mac-install-haxm/2-clickthrough.png" height=414 />
-
+  <!-- separator here to ensure image heights are correct on pageload -->
   <img alt="Click through" src="images/screenflows/mac-install-haxm/3-clickthrough.png" height=368 />
 
 We recommend choosing at least 1024MB here.
 
   <img alt="Click through" src="images/screenflows/mac-install-haxm/4-clickthrough.png" height=389 />
+  <!-- separator here to ensure image heights are correct on pageload -->
   <img alt="Click through" src="images/screenflows/mac-install-haxm/5-clickthrough.png" height=389 />
+  <!-- separator here to ensure image heights are correct on pageload -->
   <img alt="Click through" src="images/screenflows/mac-install-haxm/6-clickthrough.png" height=389 />
 
 4. Type your password and press enter.
