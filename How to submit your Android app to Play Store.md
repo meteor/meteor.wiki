@@ -25,7 +25,7 @@ meteor build ~/build-output-directory \
     --server=your-desired-app-hostname.meteor.com
 ```
 
-To sign your app for production, you'll a private key. This key lets you publish and update your app. If you haven't made a key for this app, run:
+To sign your app for production, you'll need a private key. This key lets you publish and update your app. If you haven't made a key for this app, run:
 ```sh
 keytool -genkey -alias your-app-name -keyalg RSA \
     -keysize 2048 -validity 10000
