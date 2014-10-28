@@ -2,7 +2,7 @@
 
 1. Register your application on Twitter:
   1. Sign in and create your app on [https://dev.twitter.com/apps/new](Twitter's App Dashboard)
-  2. Set Callback URL to anything, but don't make it blank.
+  2. Set Callback URL to anything, but don't keep it blank. (Meteor apps use OAuth 1.0a, which doesn't require setting this field)
   3. In the "Settings" tab, enable "Allow this application to be used to Sign in with Twitter"
   4. In the "Permissions" tab, give the app "Read and Write" access.
 
