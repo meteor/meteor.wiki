@@ -13,7 +13,7 @@ meteor run [android|android-device|ios|ios-device] --mobile-server https://<your
 
 ### Popup versus redirect flow
 
-When configuring login with a provider (such as Facebook or Google), Meteor lets you choose between popup- or redirect-based flow. In a popup-based flow, when a user logs in, they will be prompted to login at the provider in a popup window. In a redirect-based flow, the user's whole browser window will be redirected to the login provider, and the window will redirect back to your app when the login is completed.
+When configuring OAuth login with a provider (such as Facebook or Google), Meteor lets you choose a popup- or redirect-based flow. In a popup-based flow, when a user logs in, they will be prompted to login at the provider in a popup window. In a redirect-based flow, the user's whole browser window will be redirected to the login provider, and the window will redirect back to your app when the login is completed.
 
 You can also pick which type of login to do by passing an option `Meteor.loginWith<ExternalService>`: http://docs.meteor.com/#meteor_loginwithexternalservice.
 
