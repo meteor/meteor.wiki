@@ -1,36 +1,36 @@
 ## Key steps:
 
 * Install the Java Development Kit (JDK)
+* Install 32 bit libraries (if you're on 64 bit)
 * Make sure KVM is enabled
 * Install Android SDKs
 
 <a name="jdk"></a>
 ## Installing the JDK
 
-### On Debian/Ubuntu:
+#### On Debian/Ubuntu:
 
-```
-sudo apt-get update; sudo apt-get install --yes openjdk-7-jdk
-```
+```sudo apt-get update; sudo apt-get install --yes openjdk-7-jdk```
 
-If you're on a 64 bit machine, the emulator also needs some 32 bit libraries:
-```
-sudo apt-get update; sudo apt-get install --yes lib32z1 lib32stdc++6
-```
-
-
-### On RedHat/CentOS
+#### On RedHat/CentOS
 
 ```sudo yum install -y java-1.7.0-openjdk-devel```
 
-If you're on a 64 bit machine, the emulator also needs some 32 bit libraries:
-```
-sudo yum install -y glibc.i686 zlib.i686 libstdc++.i686 ncurses-libs.i686
-```
 
-### Other distributions
+#### Other distributions
 
 See your Linux distribution's documentation for how to install a JDK, or visit [Oracle's Java download page](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
+
+<a name="libs32"></a>
+## 32 bit libraries
+
+If you're running on a 64 bit machine, the Android SDK & emulator also needs some 32 bit libraries:
+
+#### On Debian/Ubuntu:
+```sudo apt-get update; sudo apt-get install --yes lib32z1 lib32stdc++6```
+
+#### On RedHat/CentOS
+```sudo yum install -y glibc.i686 zlib.i686 libstdc++.i686 ncurses-libs.i686```
 
 <a name="haxm"></a>
 ## Installing KVM
