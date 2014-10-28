@@ -8,13 +8,12 @@
 
 2. Configure your Twitter credentials in your Meteor app:
   1. Go to the "Keys and Access Tokens" tab.
-  2. Create a `settings.json` file that *won't be in source control* with the following contents:
-```
-{
-    "twitter": {
+  2. Create a `settings.json` file that **won't be in source control** with the following contents: `
+    {
+      "twitter": {
         "consumerKey": "<Copy value from Consumer Key (API Key)>",
         "secret": "<Consumer Secret (API Secret)>"
-    }
-}
-```
+      }
+    }`
+
 3. Now you can run or deploy your app with the `--setting path/to/settings.json` option.
