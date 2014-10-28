@@ -16,4 +16,4 @@
       }
     }`
 
-3. Now you can run or deploy your app with the `--setting path/to/settings.json` option.
+3. Now you can run or deploy your copy of Local Maker with the `--setting path/to/settings.json` option.
