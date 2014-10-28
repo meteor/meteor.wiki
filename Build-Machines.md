@@ -1,5 +1,3 @@
-_Thank you for trying out this release candidate! We really appreciate it!_
-
 Unlike other package systems, Meteor distributes fully pre-build packages called 'Isopacks'. This means that, for example, casual Meteor users do not need to install X-Code in order to run their apps. It also helps ensure similar behavior across platforms. The downside, however, is that the package must be build for all platforms that are supported by Meteor (os.osx.x86_64, os.linux.x86_64 and os.linux.x86_32). In the future, this will be done automatically by Meteor -- but for now, we ask that you publish the builds manually.
 
 In order to help with that, Meteor provides access to pre-configured build machines. To access a build machine, log in with your meteor developer account and run:
