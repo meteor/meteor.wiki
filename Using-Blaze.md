@@ -1,3 +1,7 @@
+**NOTE:** This page is largely out-of-date and mainly reflects the transition path from Spark (Meteor's old templating system) to Blaze.
+
+---
+
 March 27, 2014
 
 Blaze is an overhaul of Meteor's rendering system -- including Spark and the Template API -- to support fine-grained DOM updates, jQuery integration and simpler APIs.  Because Blaze is a big undertaking that makes significant changes to existing APIs, while introducing new ones as well, it will land on master in multiple stages.  This page gives an overview of the changes in the first stage, released with Meteor 0.8.0.
