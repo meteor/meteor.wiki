@@ -268,6 +268,7 @@ Note that `undefined` is not a valid EJSON or JSON value, while `null` is.
 If a user of our software sees a stack trace, that's a bug in our software. (Unless of course the exception came from code they wrote, rather than code we wrote!)
 
 That means that it's perfectly OK to throw exceptions to handle conditions that indicate a bug in our code.
+
     // `count` must be positive or zero
     var printSpam = function (count) {
       if (count < 0)
