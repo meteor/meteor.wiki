@@ -138,7 +138,7 @@ Cordova.depends({
 
 Any project that includes this package will now have the `navigator.camera` object in its global scope. Note that this will pollute the global scope, so be careful to include all the necessary plugins when developing a package.
 
-If the desired plugin version is not published on Cordova/Phonegap Registry yet, you can specify the GitHub tarball url for obtaining the plugin:
+If the desired plugin version is not published on [Cordova/Phonegap Registry](http://plugins.cordova.io/) yet, you can specify the GitHub tarball url for obtaining the plugin:
 
 ```js
 Cordova.depends({
@@ -164,7 +164,7 @@ You can use Cordova plugins directly in your application without wrapping the pl
 Similar to Meteor packages, you can add them to your application with `meteor add` command prepending the plugin names with the `cordova` namespace:
 
 ```sh
-# add plugin from plugin registry
+# add plugin from plugin registry (https://plugins.cordova.io/)
 meteor add cordova:org.apache.cordova.camera@0.3.1
 
 # add plugin from the tarball url
