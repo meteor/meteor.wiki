@@ -402,7 +402,7 @@ Take a moment to convince yourself that `a && b || c` works as advertised, then 
 If a function takes a lot of arguments, especially if many of those arguments are optional, or several of the arguments are functions, don't try to put all of the arguments in the function's signature. Instead, add a final argument, `options`.
 
     var makeCube = function (owner, options) {
-      // Provide default values for the options
+      // Provide default values for the options.
       options = _.extend({
         color: 'grey',
         weight: 1.0,
@@ -419,6 +419,25 @@ If a function takes a lot of arguments, especially if many of those arguments ar
 Keep the most important arguments in the signature (eg, `owner` above). Ideally, the arguments in the signature are the "cake" (the main substance and structure of the operation), and the options are the "icing" (frills and modifiers).
 
 However, this is just a guideline. You should do whatever will make life easiest for the person calling the function. Consider the situation from their point of view. What are they trying to accomplish by calling your function? What will make the callsite look clearest to someone reading the code a year later who doesn't understand it?
+
+Avoid passing an entire `options` argument received by one function to another function just because they have a vaguely similar interface.  It makes it very hard to tell what options a given function takes. Generally, every option used by a function should be explicitly mentioned somewhere in the function's body itself.
+
+```js
+var foo = function (x, options) {
+  // BAD:
+  foo("y", options);
+  // BAD:
+  foo("y", _.extend({ z: 1 }, options);
+  // GOOD:
+  foo("y", {
+    z: 1,
+    a: options.a,
+    b: options.b
+  });
+  // GOOD:
+  foo("y", _.pick(options, 'a', 'b'));
+};
+```
 
 ## Error objects
 
