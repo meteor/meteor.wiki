@@ -72,11 +72,6 @@ example, the popular
 an evolution of two earlier routing solutions that were both already
 available in Atmosphere.
 
-> We will be folding direct support for Atmosphere packages into Meteor
-> before 1.0.  After that, you won't need the separate `mrt` tool to use
-> or publish them, and updating your application's Meteor release will
-> automatically update each package to its correct version.
-
 For historical reasons, some packages that really ought to be in
 Atmosphere are currently in core, like `less`, `coffeescript`, and `d3`.
 We welcome PRs against these packages but they may not get the highest
