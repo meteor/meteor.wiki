@@ -10,7 +10,7 @@ If this is your first time using Meteor, try the [Meteor tutorial](https://www.m
 
 ### Reporting issues
 
-Help us test the previews by running your apps and letting us know what works and what doesn't! Report issues at [meteor/windows-preview](https://github.com/meteor/windows-preview), a repository we have created to use as an issue tracker for this project.
+Help us test the previews by running your apps and letting us know what works and what doesn't! Report issues at [meteor/windows-preview](https://github.com/meteor/windows-preview/issues), a repository we have created to use as an issue tracker for this project.
 
 ### Known limitations
 
