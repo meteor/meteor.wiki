@@ -14,7 +14,7 @@ Help us test the previews by running your apps and letting us know what works an
 
 ### Known limitations
 
-* At the moment, the version installed is pinned to a specific Meteor release (WINDOWS-PREVIEW@0.1.0). `meteor update`  can't be used. This means that apps that have been intentionally pinned to older Meteor releases will potentially not work.
+* At the moment, the version installed is pinned to a specific Meteor release. `meteor update`  can't be used. This means that apps that have been intentionally pinned to older Meteor releases will potentially not work.
 * `meteor deploy` doesn't work yet, but you should be able to deploy an app created on Windows from a Linux or OSX machine.
 * Some commands in `meteor admin` don't work.
 
