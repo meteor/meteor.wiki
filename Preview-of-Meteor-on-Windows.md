@@ -2,7 +2,7 @@ Since Meteor 1.0 came out in October, we have been hard at work on supporting Wi
 
 ### Downloading the preview
 
-<link to preview>
+[Click the link to download the installer for 0.0.8.](http://warehouse.meteor.com/windows/install-meteor-0.0.8.exe)
 
 Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or any other shell.
 
@@ -10,11 +10,11 @@ If this is your first time using Meteor, try the [Meteor tutorial](https://www.m
 
 ### Reporting issues
 
-Help us test the previews by running your apps and letting us know what works and what doesn't! Report issues at https://github.com/meteor/windows-preview, a repository we have created to use as an issue tracker for this project.
+Help us test the previews by running your apps and letting us know what works and what doesn't! Report issues at [meteor/windows-preview](https://github.com/meteor/windows-preview), a repository we have created to use as an issue tracker for this project.
 
 ### Known limitations
 
-* At the moment, the version installed is pinned to a specific Meteor release. `meteor update`  can't be used. This means that apps that have been intentionally pinned to older Meteor releases will potentially not work.
+* At the moment, the version installed is pinned to a specific Meteor release (`WINDOWS-PREVIEW@0.0.8`). `meteor update`  can't be used. This means that apps that have been intentionally pinned to older Meteor releases will potentially not work.
 * `meteor deploy` doesn't work yet, but you should be able to deploy an app created on Windows from a Linux or OSX machine.
 * Some commands in `meteor admin` don't work.
 
