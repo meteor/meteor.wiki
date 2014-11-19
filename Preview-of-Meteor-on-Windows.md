@@ -2,7 +2,7 @@ Since Meteor 1.0 came out in October, we have been hard at work on supporting Wi
 
 ### Downloading the preview
 
-[Click the link to download the installer for 0.0.8.](http://warehouse.meteor.com/windows/install-meteor-0.0.8.exe)
+[Click here to download the installer for Windows preview 0.0.8.](http://warehouse.meteor.com/windows/install-meteor-0.0.8.exe)
 
 Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or any other shell.
 
