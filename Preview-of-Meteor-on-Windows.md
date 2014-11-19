@@ -1,4 +1,4 @@
-Since Meteor 1.0 came out in October, we have been hard at work on supporting Windows as a first-class platform for Meteor development. We will be releasing new previews of Windows support frequently until there is feature parity with the OSX and Linux versions. XXX Sign up for the windows mailing list or come to this page to get updates.
+Since Meteor 1.0 came out in October, we have been hard at work on supporting Windows as a first-class platform for Meteor development. We will be releasing new previews of Windows support frequently until there is feature parity with the OSX and Linux versions. [Sign up for the windows mailing list](https://www.meteor.com/install#windows) or come to this page to get updates.
 
 ### Downloading the preview
 
