@@ -20,7 +20,7 @@ Help us test the previews by running your apps and letting us know what works an
 
 ### Uninstalling
 
-Meteor installs files in your Local AppData directory (`HOME\AppData\Local`). To uninstall Meteor, simply delete the `.meteor` directory there. Meteor also adds itself to your `PATH` environment variable so that it can be called directly from the command line. You can use the *Environment Variable Editor *to remove this setting. See http://www.7tutorials.com/simple-questions-what-are-environment-variables
+Meteor installs files in your Local AppData directory (`HOME\AppData\Local`). To uninstall Meteor, simply delete the `.meteor` directory there. Meteor also adds itself to your `PATH` environment variable so that it can be called directly from the command line. You can use the *Environment Variable Editor* to remove this setting. See http://www.7tutorials.com/simple-questions-what-are-environment-variables
 
 ### Special thanks
 
