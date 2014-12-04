@@ -104,7 +104,7 @@ architecture.  Each core package is designed to stand separately.  At
 the same time, all the parts of core fit together to make the
 distinctive Meteor development experience.  Core APIs should be consistent between
 the client and the server (not always workable; we don't have fibers on
-the client or a DOM on the server).  We prefer synchronous APIs wherever possible: you can use `Meteor._wrapAsync` on the server to wrap async APIs that take a callback.  
+the client or a DOM on the server).  We prefer synchronous APIs wherever possible: you can use `Meteor.wrapAsync` on the server to wrap async APIs that take a callback.  
 
 Above all, we are concerned with two design requirements when evaluating
 any change to a core package:
