@@ -1,6 +1,6 @@
 # Overview: How Meteor watches your files for changes
 
-When you run your Meteor app in local development mode, the `meteor` command-line tool watches your source code for changes.
+When you run your Meteor app in local development mode, the `meteor` command-line tool watches your source code for changes.  (This page describes the behavior as of Meteor 1.0.2.1.)
 
 There are two different strategies that `meteor` uses for change watching: efficient system-specific APIs like `inotify` (on Linux) and `kqueue` (on OSX), and a slower but more reliable "stat polling" method.  `inotify`/`kqueue` is less reliable because it does not work on every system, and sometimes `meteor` can't even tell if it doesn't work. Stat polling is slower in two ways: it only looks for changes once every "polling interval", and the actual check that it does consumes more CPU.
 
