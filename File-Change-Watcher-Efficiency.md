@@ -47,4 +47,4 @@ The most common filesystems with this issue are network or shared filesystems li
 
 To improve this situation, on the machine where you are running `meteor` (eg, inside your VM), set the `METEOR_WATCH_FORCE_POLLING` environment variable to any non-empty value.  For example, put the line `METEOR_WATCH_FORCE_POLLING=t` into the `.bashrc` file in your home directory.
 
-If you would like finer control over the polling XXX
+If you would like finer control over the polling interval (to put it somewhere between the options of 5 seconds and 500 ms), set the `METEOR_WATCH_POLLING_INTERVAL_MS` environment variable to a number.
