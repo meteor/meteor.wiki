@@ -13,4 +13,32 @@ The rest of this wiki page describes two ways in which you can improve the perfo
   * There are some circumstances where `inotify` doesn't work (causing `meteor` to fall back to the CPU-hungry 0.5 second poll), but a simple configuration change will make `inotify` work.
  * There are some circumstances where `inotify`/`kqueue` doesn't work but `meteor` is unable to detect this, so only the high-latency 5 second poll happens. While you can't make `inotify`/`kqueue` work in this case, you can at least tell `meteor` to use a faster poll to detect changes sooner.
 
-# TBA
+# Making `inotify` work on Linux systems where it doesn't work
+
+(Note: this section is Linux-specific: it will not work on OS X, and the warning message below should not be displayed there. If you do see this warning on OS X, please [file a bug](https://github.com/meteor/meteor/wiki/Contributing-to-Meteor#reporting-a-bug-in-meteor)!)
+
+Linux users may see a message saying:
+
+```
+=> It looks like a simple tweak to your system's configuration will make many
+   tools (including this Meteor command) more efficient. To learn more, see
+   https://github.com/meteor/meteor/wiki/File-Change-Watcher-Efficiency
+```
+
+This message means that `meteor` tried to use the Linux `inotify` API to watch for file changes, but you've already reached the system-wide limit for the number of files that you can watch (probably in a different program entirely!).
+
+Fortunately, this is easy to fix.  Just run this command at your shell, entering your password when prompted:
+
+```
+echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
+```
+
+(Alternatively, use another mechanism to edit `/etc/sysctl.conf` as root and add the line `fs.inotify.max_user_watches=524288` to the bottom, then run `sudo sysctl -p`.)
+
+After running these commands, you should no longer see the "simple tweak" message when running `meteor`.  (If you still do, [file a bug](https://github.com/meteor/meteor/wiki/Contributing-to-Meteor#reporting-a-bug-in-meteor)!)  Meteor is now using the efficient `inotify` API 
+
+If you do not have superuser access on your computer, you won't be able to run these commands.  In that case, you may set the `METEOR_WATCH_FORCE_POLLING` environment variable as described in the next section, which will hide the warning and not try to use `inotify` at all.
+
+# Running `meteor` on a network/shared filesystem
+
+XXX
