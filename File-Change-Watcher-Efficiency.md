@@ -41,4 +41,10 @@ If you do not have superuser access on your computer, you won't be able to run t
 
 # Running `meteor` on a network/shared filesystem
 
-XXX
+Some filesystems don't support `inotify`/`kqueue` at all, but also don't allow `meteor` to detect this error case.  In this situation, `meteor` will still detect file changes with the stat poller at the 5 second polling interval, but you may want to poll more often in order to detect changes faster.
+
+The most common filesystems with this issue are network or shared filesystems like NFS or VirtualBox shared folders (vboxsf).  For example, if you are using Vagrant or a similar tool to run `meteor` inside a virtual machine, and you are sharing your app source directory between your host machine and the VM, `inotify` may be unable to detect changes made on your host machine.  The symptom will be that `meteor` doesn't even start trying to rebuild your app until up to 5 seconds after you make the change.
+
+To improve this situation, on the machine where you are running `meteor` (eg, inside your VM), set the `METEOR_WATCH_FORCE_POLLING` environment variable to any non-empty value.  For example, put the line `METEOR_WATCH_FORCE_POLLING=t` into the `.bashrc` file in your home directory.
+
+If you would like finer control over the polling XXX
