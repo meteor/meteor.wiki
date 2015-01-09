@@ -15,6 +15,7 @@ Help us test the previews by running your apps and letting us know what works an
 ### Known limitations
 
 * Some commands in `meteor admin` don't work.
+* Meteor mobile features are not supported.
 
 ### Uninstalling
 
