@@ -27,5 +27,6 @@ Thanks to Stephen Darnell and all of the contributors to the community windows p
 
 ### Previous versions
 
+- [Installer for Windows preview 0.0.27.](http://warehouse.meteor.com/windows/install-meteor-0.0.27.exe)
 - [Installer for Windows preview 0.0.8.](http://warehouse.meteor.com/windows/install-meteor-0.0.8.exe)
 - [Installer for Windows preview 0.0.10.](http://warehouse.meteor.com/windows/install-meteor-0.0.10.exe)
