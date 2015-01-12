@@ -13,11 +13,6 @@ isn't a security risk, please file a report in
 > concern, email <code>security[]()@[]()meteor.com</code> instead, which
 > will page the security team.
 
-Please don't use GitHub issues for feature requests or proposals
-(other than for [Blaze](https://github.com/meteor/meteor/wiki/Blaze-Community-Guidelines), Meteor's live templating system).  Most
-additions deserve a fair bit of discussion, which doesn't work super
-well inside a GitHub issue.  Read on for how to get changes into Meteor.
-
 A Meteor app has many moving parts, and it's often difficult to
 reproduce a bug based on just a few lines of code.  So your report
 should include a reproduction recipe.  By making it as easy as possible
