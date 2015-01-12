@@ -54,6 +54,50 @@ better.  We love getting bugfix pull requests.  Just make sure they're
 written to the MDG style guide and *come with tests*.  Read further down
 for more details on proposing changes to core code.
 
+## Feature requests
+
+As of January 2015, we do use GitHub to track feature requests from our
+community. Feature request issues get the `feature` label, as well as a label
+corresponding to the Meteor subproject that they are a part of.
+
+Meteor is a big project with [many](https://www.meteor.com/projects)
+[subprojects](https://github.com/meteor/meteor/labels). Right now, the project
+doesn't have as many
+[core developers (we're hiring!)](https://www.meteor.com/jobs/core-developer)
+as subprojects, so we're not able to work on every single subproject every
+month.  We use our [roadmap](https://roadmap.meteor.com/) to communicate what
+we're actually working on now, and what things we might be working on soon.
+
+Every additional feature adds a maintenance cost in addition to its value. This
+cost starts with the work of writing the feature or reviewing a community pull
+request. In addition to the core code change, attention needs to be paid to
+documentation, tests, maintability, how the feature interacts with existing and
+speculative Meteor features, cross-browser/platform support, user experience/API
+considerations, etc.  Once the feature is shipped, it then becomes the core
+team's responsibility to fix future bugs related to the feature.
+
+We're happy to see pull requests for Meteor feature requests on GitHub. Even if
+they don't get merged quickly, they can be helpful to other users who can use
+them as temporary workarounds, and community members can help each other iterate
+on making better pull requests.
+
+But as described above, actually evaluating and merging them is real work that
+always has to be weighed against [other work](https://roadmap.meteor.com/) that
+Meteor users need.  So don't be surprised if feature requests and their
+corresponding pull requests don't get acted on for a while or ever, especially
+if they contain API changes or don't contain tests.
+
+That said, feature requests on GitHub are still a good place for the community
+to express their desires around features. We now organize issues using subproject
+labels, so it's easier for a core developer to find all the feature requests for
+a subproject and think of ways to holistically address multiple feature
+requests.
+
+In general, if a feature can be implemented as an external Atmosphere package by
+our community, that's better than building it in to core, since future changes
+can be made directly by the community users who directly depend on the feature.
+
+
 ## Adding new packages to Meteor
 
 If you have an idea for something new in Meteor, usually the best option
