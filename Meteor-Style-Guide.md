@@ -21,8 +21,6 @@ Emacs users should check out [js2-mode](https://github.com/mooz/js2-mode) for a 
 
 **Source code**. Try to stick to 80 characters per line. Comments should be line-wrapped to under 80 characters. It's OK to occasionally go over 80 characters if it substantially improves later indentation, or if there is no good way to break the line.
 
-**Terminal output**. Lines should be kept short enough that they won't wrap on an 80-column-wide window under normal circumstances (it's fine if, if the user gives something a really super unusually long name, that wrapping happens). Or, even better, detect the actual width of the terminal and format according to the actual window width. 
-
 ## Spaces between tokens
 
 Separate tokens with a single space as in these examples:
@@ -63,7 +61,7 @@ Single-line arrays don't get that space though:
 
 Code should be well commented. Make sure to document the most important pieces of information for both users of the code and future maintainers of the code.
 
-Most functions should begin with a comment explaining what they do, what arguments they take, and what they return. A good function comment allows developers to use a function without having to read it's source.
+Most functions should begin with a comment explaining what they do, what arguments they take, and what they return. A good function comment allows developers to use a function without having to read its source.
 
 Most files should start with a comment explaining what functionality is in the file. A good file comment allows developers to understand how the different pieces in the system fit together without having to read a lot of code.
 
@@ -136,7 +134,7 @@ For example, avoid spelling mistakes and run-on sentences. Many people judge the
 
 Use the Oxford comma unless there is a good reason not to. That is, in a list of three or more items, include a comma after the next-to-last item. Right: "I dedicate this book to my parents, Ayn Rand, and God." Wrong: "I dedicate this book to my parents, Ayn Rand and God." ([Theresa Nielson Hayden](http://en.wikipedia.org/wiki/Serial_comma)) But sometimes there is in fact a good reason to omit the Oxford comma. ("To my mother, Ayn Rand, and God.")
 
-The period goes outside the parenthetical when the parenthetical is a sentence fragment (as in this example). (But the period goes inside the parenthetical when the parenthetical is a complete sentence that stands by itself, as in this case.) As [Stack Overflow](http://english.stackexchange.com/questions/6632/where-does-the-period-go-when-using-parentheses) puts it, "the sentence should still be valid if you remove the parentheses and everything inside them."
+The period goes outside the parenthetical when the parenthetical is a sentence fragment (as in this example). (But the period goes inside the parenthetical when the parenthetical is a complete sentence that stands by itself, as in this case.) As [Stack Overflow](http://english.stackexchange.com/questions/6632/where-does-the-period-go-when-using-parentheses) puts it, "the sentence should still be valid if you remove the parentheses and everything inside them".
 
 ## Use camelCase for identifiers
 
@@ -144,7 +142,7 @@ Functions should be named like `doAThing`, not `do_a_thing`.
 
 Other variable names get the same treatment: `isConnected`, not `is_connected`.
 
-Originally Meteor used a different convention, in which underscores were sometimes encouraged. But now we've moved everything over to camelCase to match common JavaScript convention. If you see old `inchworm_style` identifiers you're encouraged to convert them. There are a few places in public APIs where `inchworm_style` aliases are provided for backward compatibility. These will likely be removed for 1.0.
+Originally Meteor used a different convention, in which underscores were sometimes encouraged. But now we've moved everything over to camelCase to match common JavaScript convention. If you see old `inchworm_style` identifiers you're encouraged to convert them. There are a few places in public APIs where `inchworm_style` aliases are provided for backward compatibility.
 
 ## Private identifiers start with underscores
 
