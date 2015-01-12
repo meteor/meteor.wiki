@@ -25,7 +25,7 @@ Meteor installs files in your Local AppData directory (`HOME\AppData\Local`). To
 
 Thanks to Stephen Darnell and all of the contributors to the community windows port at [win.meteor.com](http://win.meteor.com/) - the work they have done already has been invaluable as a starting point for this project.
 
-### Previous versions
+### All versions
 
 - [Installer for Windows preview 0.0.27.](http://warehouse.meteor.com/windows/install-meteor-0.0.27.exe)
 - [Installer for Windows preview 0.0.10.](http://warehouse.meteor.com/windows/install-meteor-0.0.10.exe)
