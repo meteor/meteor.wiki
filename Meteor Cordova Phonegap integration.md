@@ -23,7 +23,7 @@ If you already have the Android Development Kit installed on your system and you
 
     env USE_GLOBAL_ADK=t meteor run android    # will run android and adb from global PATH
 
-See Device Setup for information on how to debug and run Meteor apps on a physical iOS or Android device.
+We have pages explaining how to debug and run Meteor apps on a physical [[iOS|How-to-run-your-app-on-an-iOS-device]] or [[Android|How-to-run-your-app-on-an-Android-device]] device.
 
 ## Command Line Interface
 
