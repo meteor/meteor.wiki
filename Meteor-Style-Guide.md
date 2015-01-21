@@ -21,9 +21,9 @@ Emacs users should check out [js2-mode](https://github.com/mooz/js2-mode) for a 
 
 **Source code**. Try to stick to 80 characters per line. Comments should be line-wrapped to under 80 characters. It's OK to occasionally go over 80 characters if it substantially improves later indentation, or if there is no good way to break the line.
 
-**Terminal output**. When printing from the Meteor tool, use the [Console](https://github.com/meteor/meteor/blob/devel/tools/console.js) class. Unless otherwise specified, it will wrap the text to the width of the user's terminal. Console also ensures that tool output works well with progress bars. 
+**Terminal output**. When printing from the Meteor tool, use the [Console](https://github.com/meteor/meteor/blob/devel/tools/console.js) class. Unless otherwise specified, Console wraps text to the width of the user's terminal. It also ensures that tool output works well with progress bars. 
 
-Text intended for machines, such as EJSON-formatted output, should not be automatically word-wrapped. Lines of text that are not auto-wrapped and intended to be read by humans, should be kept short enough that they won't wrap on an 80-column-wide window under normal circumstances (it's fine if, if the user gives something a really super unusually long name, that wrapping happens).
+Output intended for machines should not be automatically word-wrapped. That includes EJSON output and stack traces. Lines of text that are not auto-wrapped and intended to be read by humans, should be kept short enough that they won't wrap on an 80-column-wide window under normal circumstances.
 
 ## Spaces between tokens
 
