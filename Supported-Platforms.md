@@ -3,7 +3,7 @@ If you don't see your platform on the list, consider contributing or filing issu
 ## Mac and Linux Officially Supported
 
 Currently, Meteor is officially supported on the following platforms:
-* Mac: OS X 10.6 and above
+* Mac: OS X 10.7 and above
 * Linux: x86 and x86_64 systems (as of 0.6.0, we no longer limit our Linux support to Debian- and RedHat-based systems)
 
 
