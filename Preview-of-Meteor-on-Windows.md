@@ -14,7 +14,7 @@ Some of the recently implemented features could use some testing! Try them out a
 
 1. `meteor deploy`
 2. `meteor shell` and `meteor debug`
-3. `meteor update` - Releases since 0.1.0 have been published on all supported platforms, so you should be able to collaborate on a project with someone who is using Mac or Linux. To do this, pin your app to the `WINDOWS-PREVIEW` track by running `meteor update --release WINDOWS-PREVIEW@0.1.0` on any platform.
+3. `meteor update` - Releases since 0.1.1 have been published on all supported platforms, so you should be able to collaborate on a project with someone who is using Mac or Linux. To do this, pin your app to the `WINDOWS-PREVIEW` track by running `meteor update --release WINDOWS-PREVIEW@0.1.1` on any platform.
 4. `meteor search` and `meteor show`
 
 ### Reporting issues
