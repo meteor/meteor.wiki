@@ -44,6 +44,8 @@ A reproduction recipe works like this:
    a released version that was pinned with a `.meteor/release` file,
    specify what commit in the Meteor repository was checked out.
 
+ * Mention what operating system you're using and what browser (if any).
+
 If you want to submit a pull request that fixes your bug, that's even
 better.  We love getting bugfix pull requests.  Just make sure they're
 written to the MDG style guide and *come with tests*.  Read further down
