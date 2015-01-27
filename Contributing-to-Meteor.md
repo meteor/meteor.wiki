@@ -100,8 +100,8 @@ can be made directly by the community users who directly depend on the feature.
 ## Adding new packages to Meteor
 
 If you have an idea for something new in Meteor, usually the best option
-is to publish it as an [Atmosphere](https://atmosphere.meteor.com/)
-package.  We want to keep the 1.0 core as small as possible, with just
+is to publish it as an [Atmosphere](https://atmospherejs.com/)
+package.  We want to keep the core as small as possible, with just
 the parts that most apps will need.  If there's a way to do something as
 an Atmosphere package, we'll steer you in that direction.
 
@@ -111,24 +111,24 @@ It gives you and others in the community freedom to explore different
 variations of your idea.  And it lets developers "vote with their feet"
 to find the best way to solve a problem or add a capability.  For
 example, the popular
-[`iron-router`](https://github.com/EventedMind/iron-router) package is
+[`iron:router`](https://atmospherejs.com/iron/router) package is
 an evolution of two earlier routing solutions that were both already
 available in Atmosphere.
 
 For historical reasons, some packages that really ought to be in
-Atmosphere are currently in core, like `less`, `coffeescript`, and `d3`.
+Atmosphere are currently in core, like `less` and `coffeescript`.
 We welcome PRs against these packages but they may not get the highest
-priority.  We'll probably bump the versions of some of these packages
-before 1.0, but 90% of the work with these packages is QAing the new
-release, verifying the software licenses, and so on; not the code diff.
+priority. If a community-supported package providing access to the same
+tool becomes popular, we'll likely start recommending that users use
+that instead and deprecate these core packages, as we already have
+with a few.
 
-Looking ahead to the day when we can include popular community packages
-in the default application stack, it's probably a good idea to write
+It's probably a good idea to write
 your packages to the MDG style guide.  You can read more about that in
 the next section.  In particular, two things you can get a head start on
 are:
 
- * Your package should have tests. See the `iron-router`
+ * Your package should have tests. See the `iron:router`
    [test suite](https://github.com/EventedMind/iron-router/tree/master/test)
    as an example.
 
