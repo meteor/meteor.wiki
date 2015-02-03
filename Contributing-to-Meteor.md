@@ -230,3 +230,7 @@ these guidelines:
    
  * Be sure your author field in git is properly filled out with your full name
  and email address so we can credit you.
+
+## How we respond to issues
+
+You might be interesting in reading this [guide for core developers about responding to issues](https://meteor.hackpad.com/Responding-to-GitHub-Issues-SKE2u3tkSiH).
