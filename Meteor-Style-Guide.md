@@ -2,6 +2,8 @@ This is a set of guidelines for writing clear, organized, high-quality code that
 
 All code in pull requests should follow these rules.  Anyone writing a Meteor app or package is encouraged to follow this guide as well!
 
+In addition to this Wiki page which mostly covers syntax style, there is a document about working with the Meteor tool code to keep it compatible with all platforms including Mac, Linux, and Windows. Please read [this Hackpad](https://meteor.hackpad.com/Style-guide-for-cross-platform-server-side-development-YaSdh7tFxAt) if your code touches the command line tool.
+
 ## Commit messages
 
 The first line of a commit should be 50 characters or less.  This is a soft limit, so that git's command line output is more readable.  Use this line as a clear summary of the change.  Try using imperative language in this line.  A good commit message is "Add reactive variable for CPU clock speed".  Worse examples include "cpu clock speed" or "Added Meteor.CPU_speed so that we can avoid a setTimeout in the main example."
