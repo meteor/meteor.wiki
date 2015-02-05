@@ -2,7 +2,7 @@ Since Meteor 1.0 came out in October, we have been hard at work on supporting Wi
 
 ### Downloading the preview
 
-[Install Windows preview 0.1.5 (Feb 2, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.5/InstallMeteor.exe)
+[Install Windows preview 0.1.6 (Feb 4, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.6/InstallMeteor.exe)
 
 Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or any other shell.
 
@@ -14,7 +14,7 @@ Some of the recently implemented features could use some testing! Try them out a
 
 1. `meteor deploy`
 2. `meteor shell` and `meteor debug`
-3. `meteor update` - Releases since 0.1.1 have been published on all supported platforms, so you should be able to collaborate on a project with someone who is using Mac or Linux. To do this, pin your app to the `WINDOWS-PREVIEW` track by running `meteor update --release WINDOWS-PREVIEW@0.1.1` on any platform.
+3. `meteor update` - Releases since 0.1.6 have been published on all supported platforms, so you should be able to collaborate on a project with someone who is using Mac or Linux. To do this, pin your app to the `WINDOWS-PREVIEW` track by running `meteor update --release WINDOWS-PREVIEW@0.1.6` on any platform.
 4. `meteor search` and `meteor show`
 
 ### Reporting issues
@@ -36,6 +36,7 @@ Thanks to Stephen Darnell and all of the contributors to the community windows p
 
 ### All versions
 
+- [Installer for Windows preview 0.1.6](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.6/InstallMeteor.exe) - Huge speed improvements on rebuilds.
 - [Installer for Windows preview 0.1.5](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.5/InstallMeteor.exe)
 - [Installer for Windows preview 0.1.1.](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.1/InstallMeteor.exe)
 - [Installer for Windows preview 0.0.27.](http://warehouse.meteor.com/windows/install-meteor-0.0.27.exe)
