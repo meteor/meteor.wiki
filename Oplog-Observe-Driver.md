@@ -40,7 +40,7 @@ Now run the following command to make an `oplogger` user with the ability to rea
 If you are using Mongo 2.6 (though see the "Note for Mongo 2.6 users" below):
 
 ```
-cluster:PRIMARY> db.createUser({user: "oplogger", pwd: PasswordForOplogger", roles: [{role: "read", db: "local"}]})
+cluster:PRIMARY> db.createUser({user: "oplogger", pwd: "PasswordForOplogger", roles: [{role: "read", db: "local"}]})
 ```
 
 If you are using Mongo 2.4:
@@ -55,7 +55,7 @@ Then, when running your bundled Meteor app, set the `MONGO_OPLOG_URL` environmen
 MONGO_OPLOG_URL=mongodb://oplogger:PasswordForOplogger@mongo-server-1.example.com,mongo-server-2.example.com,mongo-server-3.example.com/local?authSource=admin
 ```
 
-(You may be used to running `db.createUser` (or `db.addUser`) inside the actual database that you want the new user to be able to access, instead of running it in `admin` and using the `authSource` flag to specify that you want to authenticate against `admin`.  While you could do this here (running `db.createUser` in the `local` database and omitting the `authSource` flag), you would find that you need to run `db.addUser` separately against each database server, because the `local` database is not itself replicated across servers.)
+(You may be used to running `db.createUser` (or `db.addUser`) inside the actual database that you want the new user to be able to access (in this case, `local`), instead of running it in `admin` and using the `authSource` flag to specify that you want to authenticate against `admin`.  However, this doesn't work with the special case of the `local` database. Mongo 2.6 specifically prevents you from creating users in the `local` database, and while Mongo 2.4 would let you do it, you would find that you need to run `db.addUser` separately against each database replica (and risking ending up with different passwords on each), because the `local` database is not itself replicated across servers.)
 
 (Note for Mongo 2.6 users: currently released versions of Meteor (up through 1.0.3.1) were not tested with Mongo 2.6, and you will need to set up a custom user-defined role that can access the `system.replset` collection in order to use these versions of Meteor with Mongo 2.6. See [this comment by @rwillmer](https://github.com/meteor/meteor/issues/2036#issuecomment-40196242) for instructions. The next version of Meteor (presumably 1.0.4) will not require special permissions on `system.replset` and the simpler `createUser` call above will work.)
 
