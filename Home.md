@@ -3,14 +3,12 @@
 First, look through these resources to see if your question has been answered already:
 * [Official Meteor Docs](http://docs.meteor.com)
 * [Questions tagged 'meteor' on StackOverflow](http://stackoverflow.com/questions/tagged/meteor)
+* [Meteor discussion forums](https://forums.meteor.com/)
 * [Unofficial Meteor FAQ](http://github.com/oortcloud/unofficial-meteor-faq)
-* [meteor-talk mailing list](https://groups.google.com/forum/?fromgroups#!forum/meteor-talk) - public discussion list
-* [meteor-core mailing list](https://groups.google.com/forum/?fromgroups#!forum/meteor-core) - for discussing Meteor internals and proposed changes to Meteor itself
 
 Make a good first effort to find an answer before asking your question. If you can't find an existing answer to your question, try one of the following, in this order:
 * Ask it on StackOverflow
-* Ask it in IRC #meteor channel on irc.freenode.net
-* Ask it on meteor-talk
+* Post it in the [help category](https://forums.meteor.com/c/help) of the Meteor forums
 
 ### Other resources
 
