@@ -4,7 +4,7 @@ Since Meteor 1.0 came out in October, we have been hard at work on supporting Wi
 
 [Install Windows preview 0.1.7 (Feb 9, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.7/InstallMeteor.exe)
 
-Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or any other shell.
+Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or any other shell (you might need to restart your shell for the new `PATH` value to come into effect).
 
 If this is your first time using Meteor, try the [Meteor tutorial](https://www.meteor.com/try). You can also create the Todos example app with `meteor create --example todos`.
 
