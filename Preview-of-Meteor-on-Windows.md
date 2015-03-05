@@ -36,8 +36,8 @@ Thanks to Stephen Darnell and all of the contributors to the community windows p
 
 ### All versions
 
-- [Installer for Windows preview 0.2.0](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.9/InstallMeteor.exe) - Fix for `meteor deploy`, brand new installer.
-- [Installer for Windows preview 0.1.7](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.7/InstallMeteor.exe)
+- [Installer for Windows preview 0.2.0](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.2.0/InstallMeteor.exe) - Fix for `meteor deploy`, brand new installer.
+- [Installer for Windows preview 0.1.7](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.7/InstallMeteor.exe) - Had broken `meteor update`, you need to use the installer to update to 0.2.0.
 - [Installer for Windows preview 0.1.6](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.6/InstallMeteor.exe) - Huge speed improvements on rebuilds.
 - [Installer for Windows preview 0.1.5](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.5/InstallMeteor.exe)
 - [Installer for Windows preview 0.1.1.](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.1/InstallMeteor.exe)
