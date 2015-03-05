@@ -15,6 +15,7 @@ Some of the recently improved features could use some testing! Try them out and 
 1. The new installer, introduced in version 0.2.0
 2. `meteor mongo` - some people have been having problems with it, and we think they are fixed now
 3. `meteor deploy` - this should be working 100%
+4. Collaborating with users on Mac and Linux. If you both use the `WINDOWS-PREVIEW` release, everything should work like a charm - this release should be compatible with all platforms.
 
 ### Reporting issues
 
