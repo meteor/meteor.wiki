@@ -2,7 +2,7 @@ Since Meteor 1.0 came out in October, we have been hard at work on supporting Wi
 
 ### Downloading the preview
 
-[Install Windows preview 0.1.9 (March 4, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.9/InstallMeteor.exe)
+[Install Windows preview 0.2.0 (March 4, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.2.0/InstallMeteor.exe)
 
 Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or any other shell (you might need to restart your shell for the new `PATH` value to come into effect).
 
@@ -36,7 +36,7 @@ Thanks to Stephen Darnell and all of the contributors to the community windows p
 
 ### All versions
 
-- [Installer for Windows preview 0.1.9](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.9/InstallMeteor.exe) - Fix for `meteor deploy`, brand new installer.
+- [Installer for Windows preview 0.2.0](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.9/InstallMeteor.exe) - Fix for `meteor deploy`, brand new installer.
 - [Installer for Windows preview 0.1.7](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.7/InstallMeteor.exe)
 - [Installer for Windows preview 0.1.6](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.6/InstallMeteor.exe) - Huge speed improvements on rebuilds.
 - [Installer for Windows preview 0.1.5](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.5/InstallMeteor.exe)
