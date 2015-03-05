@@ -10,12 +10,11 @@ If this is your first time using Meteor, try the [Meteor tutorial](https://www.m
 
 ### Things to try
 
-Some of the recently implemented features could use some testing! Try them out and see if they work for you.
+Some of the recently improved features could use some testing! Try them out and see if they work for you.
 
-1. `meteor deploy`
-2. `meteor shell` and `meteor debug`
-3. `meteor update` - Releases since 0.1.6 have been published on all supported platforms, so you should be able to collaborate on a project with someone who is using Mac or Linux. To do this, pin your app to the `WINDOWS-PREVIEW` track by running `meteor update --release WINDOWS-PREVIEW@0.1.6` on any platform.
-4. `meteor search` and `meteor show`
+1. The new installer, introduced in version 0.2.0
+2. `meteor mongo` - some people have been having problems with it, and we think they are fixed now
+3. `meteor deploy` - this should be working 100%
 
 ### Reporting issues
 
