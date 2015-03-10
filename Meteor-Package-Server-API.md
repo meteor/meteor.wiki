@@ -39,7 +39,7 @@ In addition to the sync method, the Meteor package server publishes the followin
 
 Meteor aims to provide easy user access to statistics on package installs. Specifically, every day, at slightly past UTC midnight, we run a job to aggregate package adds over the previous UTC day and store it in a publicly available file. To get it, make an HTTP GET request to:
 
- ` packages.meteor.com/stats/<YYYY-MM-DD>`
+ ` packages.meteor.com/stats/v1/<YYYY-MM-DD>`
 
 In the document, stats are represented as a series of JSON objects, separated by new lines, for example, as so:
 
