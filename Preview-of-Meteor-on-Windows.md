@@ -25,6 +25,7 @@ Help us test the previews by running your apps and letting us know what works an
 
 * Some commands in `meteor admin` might not work.
 * Meteor mobile features are not supported.
+* The Meteor command line tool doesn't run in PowerShell ISE, but it works fine in regular PowerShell.
 
 ### Uninstalling
 
