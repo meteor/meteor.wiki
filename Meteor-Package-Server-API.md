@@ -1,4 +1,4 @@
-Meteor Isobuild is a complete toolchain for building an app from its source code into a set of runnable programs. As part of that toolchain, we run the Meteor Packaging Server, which stores Meteor packages that have been published with `meteor publish` and keeps track of their usage.
+Meteor Isobuild is a complete toolchain for building an app from its source code into a set of runnable programs. As part of that toolchain, we run the Meteor Packaging Server, which stores Meteor packages that have been published with `meteor publish` and keeps track of their usage. 
 
 ## Package Metadata
 
@@ -32,7 +32,7 @@ In addition to the sync method, the Meteor package server publishes the followin
 
 `changes`: This dataset exposes the collection `changes` and takes no arguments. It contains several records, with the following keys:
 
-* `collection`: (String) collection name, such as `packages` or `versions` (see: Metadata Collections)
+* `collection`: (String) collection name, such as `packages` or `versions` (see: [Metadata Collections](https://github.com/meteor/meteor/wiki/Meteor-Package-Server-API#metadata-collections))
 * `changes`: (Number) Incremented every time a document in that collection is changed or added.
 
 ## Package Use Statistics
