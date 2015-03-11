@@ -37,7 +37,7 @@ $ mongo -u YourExistingAdminUserName -p YourExistingAdminPassword mongo-server-1
 
 Now run the following command to make an `oplogger` user with the ability to read collections in the `local` database.
 
-If you are using Mongo 2.6 (though see the "Note for Mongo 2.6 users" below if you are running Meteor 1.0.3.1 or earlier):
+If you are using Mongo 2.6 (though see the "Note for Mongo 2.6 users" below if you are running Meteor 1.0.3.2 or earlier):
 
 ```
 cluster:PRIMARY> db.createUser({user: "oplogger", pwd: "PasswordForOplogger", roles: [{role: "read", db: "local"}]})
@@ -57,7 +57,7 @@ MONGO_OPLOG_URL=mongodb://oplogger:PasswordForOplogger@mongo-server-1.example.co
 
 (You may be used to running `db.createUser` (or `db.addUser`) inside the actual database that you want the new user to be able to access (in this case, `local`), instead of running it in `admin` and using the `authSource` flag to specify that you want to authenticate against `admin`.  However, this doesn't work with the special case of the `local` database. Mongo 2.6 specifically prevents you from creating users in the `local` database, and while Mongo 2.4 would let you do it, you would find that you need to run `db.addUser` separately against each database replica (and risking ending up with different passwords on each), because the `local` database is not itself replicated across servers.)
 
-(Note for Mongo 2.6 users: currently released versions of Meteor (up through 1.0.3.1) were not tested with Mongo 2.6, and you will need to set up a custom user-defined role that can access the `system.replset` collection in order to use these versions of Meteor with Mongo 2.6. See [this comment by @rwillmer](https://github.com/meteor/meteor/issues/2036#issuecomment-40196242) for instructions. The next version of Meteor (presumably 1.0.4) will not require special permissions on `system.replset` and the simpler `createUser` call above will work.)
+(Note for Mongo 2.6 users: releases of Meteor prior to 1.0.4 were not tested with Mongo 2.6, and you will need to set up a custom user-defined role that can access the `system.replset` collection in order to use these versions of Meteor with Mongo 2.6. See [this comment by @rwillmer](https://github.com/meteor/meteor/issues/2036#issuecomment-40196242) for instructions. Meteor 1.0.4 does not require special permissions on `system.replset` and the simpler `createUser` call above will work.)
 
 `OplogObserveDriver` is currently not supported for apps deployed with `meteor deploy`.  Galaxy (the in-progress replacement for the `meteor deploy` servers which currently hosts some of Meteor Development Group's sites) will support `OplogObserveDriver`.
 
