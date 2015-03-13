@@ -1,3 +1,5 @@
+## Status: Feature complete release candidate
+
 Since Meteor 1.0 came out in October, we have been hard at work on supporting Windows as a first-class platform for Meteor development. We believe we are almost ready for the real release! In a few weeks, the release of Meteor 1.1.0 and all subsequent releases will support Windows.
 
 ### Installing the release candidate
