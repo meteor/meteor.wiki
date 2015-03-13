@@ -4,7 +4,7 @@ Since Meteor 1.0 came out in October, we have been hard at work on supporting Wi
 
 ### Installing the release candidate
 
-[Install Windows Release Candidate 0.3.0 (March 13, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.3.0/InstallMeteor.exe)
+[Install Windows release candidate 0.3.0 (March 13, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.3.0/InstallMeteor.exe)
 
 Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or PowerShell. You will need to restart your shell to get the new `PATH` value. Meteor does not support PowerShell ISE or Bash.
 
