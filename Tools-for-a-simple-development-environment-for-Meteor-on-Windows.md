@@ -23,3 +23,7 @@ Notepad++ is a free text editor for Windows that improves in every single way ov
 ![Screenshot of Sublime Text](http://i.imgur.com/xQc65Pi.png)
 
 Sublime Text is a nice text editor that gets out of your way at the right times and has lots of nice plugins for JavaScript programming. It's not free, but has an unlimited trial period.
+
+## Other tools
+
+You might find it useful to use Git or a different version control system to collaborate on your projects. The simplest ones that we found for Windows are [msysgit](https://msysgit.github.io/), which is used from the command line, and [GitHub for Windows](https://windows.github.com/), which has a GUI but only supports GitHub.
