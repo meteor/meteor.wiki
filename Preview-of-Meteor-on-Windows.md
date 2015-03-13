@@ -27,7 +27,7 @@ Let us know what works and what doesn't! Report issues at [meteor/windows-previe
 
 * Meteor mobile features are not supported.
 * The Meteor command line tool doesn't run in PowerShell ISE, but it works fine in regular PowerShell.
-* Meteor for Windows supports Windows 7, Windows 8.1, Windows Server 2008, and Windows Server 2012.
+* Meteor supports Windows 7, Windows 8.1, Windows Server 2008, and Windows Server 2012.
 
 ### Uninstalling
 
