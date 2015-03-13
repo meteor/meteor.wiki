@@ -1,4 +1,4 @@
-While working on the Windows port of Meteor, we came across a few simple tools that work particularly well for programming on Windows, especially for users that don't want to set up an IDE or complex environment.
+While working on the Windows port of Meteor, we came across a few simple tools that made programming on Windows more enjoyable for us. They might be particularly helpful to people coming from a Mac or Linux background where command-line development is more common.
 
 ## ConEmu
 
