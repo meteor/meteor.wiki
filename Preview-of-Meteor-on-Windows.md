@@ -1,17 +1,12 @@
-Since Meteor 1.0 came out in October, we have been hard at work on supporting Windows as a first-class platform for Meteor development. We will be releasing new previews of Windows support frequently until there is feature parity with the OSX and Linux versions. [Sign up for the windows mailing list](https://www.meteor.com/install#windows) or come to this page to get updates.
+Since Meteor 1.0 came out in October, we have been hard at work on supporting Windows as a first-class platform for Meteor development. We believe we are almost ready for the real release! In a few weeks, the release of Meteor 1.1.0 and all subsequent releases will support Windows.
 
-### Downloading the preview
+### Installing the release candidate
 
 [Install Windows preview 0.2.8 (March 12, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.2.8/InstallMeteor.exe)
 
-Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or PowerShell. Keep in mind you will need to restart your shell for the new `PATH` value to come into effect).
+Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or PowerShell. You will need to restart your shell to get the new `PATH` value. Meteor does not support PowerShell ISE or Bash.
 
 If this is your first time using Meteor, try the [Meteor tutorial](https://www.meteor.com/try). You can also create the Todos example app with `meteor create --example todos`.
-
-### Things to try
-
-1. Running your existing apps on Windows.
-2. Collaborating with users on Mac and Linux. If you both use the `WINDOWS-PREVIEW` release, everything should work like a charm - this release should be compatible with all platforms.
 
 ### Reporting issues
 
@@ -26,7 +21,6 @@ Let us know what works and what doesn't! Report issues at [meteor/windows-previe
 ### Known limitations
 
 * Meteor mobile features are not supported.
-* The Meteor command line tool doesn't run in PowerShell ISE, but it works fine in regular PowerShell.
 * Meteor supports Windows 7, Windows 8.1, Windows Server 2008, and Windows Server 2012.
 
 ### Uninstalling
@@ -39,6 +33,7 @@ Thanks to Stephen Darnell and all of the contributors to the community windows p
 
 ### All versions
 
+- [Installer for Windows preview 0.2.8](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.2.8/InstallMeteor.exe)
 - [Installer for Windows preview 0.2.0](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.2.0/InstallMeteor.exe) - Fix for `meteor deploy`, brand new installer.
 - [Installer for Windows preview 0.1.7](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.7/InstallMeteor.exe) - Had broken `meteor update`, you need to use the installer to update to 0.2.0.
 - [Installer for Windows preview 0.1.6](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.6/InstallMeteor.exe) - Huge speed improvements on rebuilds.
