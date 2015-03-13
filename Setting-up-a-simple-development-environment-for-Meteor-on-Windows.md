@@ -20,6 +20,6 @@ Notepad++ is a free text editor for Windows that improves in every single way ov
 
 <http://www.sublimetext.com/>
 
-![Screenshot of Sublime Text](https://dl-web.dropbox.com/get/Screenshots/Screenshot%202015-03-12%2021.28.05.png?_subject_uid=254212033&w=AABx5kwy6IbhDPpNscdgRMEmkq9MLoREggbnuvHBcAPFww)
+![Screenshot of Sublime Text](http://i.imgur.com/xQc65Pi.png)
 
 Sublime Text is a nice text editor that gets out of your way at the right times and has lots of nice plugins for JavaScript programming. It's not free, but has an unlimited trial period.
