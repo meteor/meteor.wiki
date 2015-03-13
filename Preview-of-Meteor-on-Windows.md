@@ -21,6 +21,7 @@ Let us know what works and what doesn't! Report issues at [meteor/windows-previe
 
 - [Publishing packages with binary dependencies](https://github.com/meteor/meteor/wiki/Publishing-a-package-with-binary-dependencies-for-the-Windows-preview)
 - [Advice for building cross-platform packages](https://github.com/meteor/meteor/wiki/Building-cross-platform-packages-for-Meteor)
+- [Some tools to make programming on Windows nicer](https://github.com/meteor/meteor/wiki/Tools-for-a-simple-development-environment-for-Meteor-on-Windows)
 
 ### Known limitations
 
