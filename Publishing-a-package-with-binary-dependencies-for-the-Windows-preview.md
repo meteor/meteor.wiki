@@ -6,4 +6,4 @@ We are about to release the official port of Meteor to the Windows operating sys
 2. Publish the package with `meteor publish --release WINDOWS-PREVIEW@XXX`. This will not change your package dependencies - those are set by `package.js` and will not be affected by the release you use to publish.
 3. Follow the directions printed in the terminal to publish your package on all 4 supported platforms, including Windows.
 
-Encourage Windows preview users to test your package so that it will work when the official release comes out!
+Encourage Windows preview users to test your package so that you know it will work when the official release comes out!
