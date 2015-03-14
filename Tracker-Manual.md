@@ -36,6 +36,7 @@ When writing modern HTML5 applications, Tracker is your new best friend!
 
 ## A Simple Example
 
+```js
     var favoriteFood = "apples";
     var favoriteFoodDep = new Tracker.Dependency;
 
@@ -51,6 +52,7 @@ When writing modern HTML5 applications, Tracker is your new best friend!
 
     getFavoriteFood();
     // "apples"
+```
 
 This code should look familiar. It keeps track of a single value, `favoriteFood`, which is the user's favorite food as a string. And it provides a function `getFavoriteFood` to get the current favorite food and a function `setFavoriteFood` to set it.
 
@@ -58,6 +60,7 @@ But it also contains three additional lines – the creation of a `Dependency` o
 
 So what's a "reactive value" and how do we use it?
 
+```js
     var handle = Tracker.autorun(function () {
       console.log("Your favorite food is " + getFavoriteFood());
     });
@@ -65,6 +68,7 @@ So what's a "reactive value" and how do we use it?
 
     setFavoriteFood("mangoes");
     // "Your favorite food is mangoes"
+```
 
 `Tracker.autorun` immediately runs the function passed to it, printing "Your favorite food is apples".
 
@@ -72,6 +76,7 @@ But wait, there's more! Whenever the user's favorite food changes, the autorun r
 
 Notice that this happens without registering for any events or setting up any bindings! The autorun simply logs the reactive values accessed while running its function, and reruns the function whenever any of those values change.
 
+```js
     setFavoriteFood("peaches");
     // "Your favorite food is peaches"
     setFavoriteFood("bananas");
@@ -79,6 +84,7 @@ Notice that this happens without registering for any events or setting up any bi
     handle.stop();
     setFavoriteFood("cake");
     // (nothing printed)
+```
 
 The autorun remains active, printing a line every time the favorite food changes.
 
@@ -86,6 +92,7 @@ Like `setTimeout` or `setInterval`, when `Tracker.autorun` is called, it returns
 
 What if the autorun doesn't call  `getFavoriteFood` directly? What if there is some other function – `getReversedFood` – in between `getFavoriteFood` and the autorun?
 
+```js
     var getReversedFood = function () {
       return getFavoriteFood().split("").reverse().join("");
     };
@@ -98,6 +105,7 @@ What if the autorun doesn't call  `getFavoriteFood` directly? What if there is s
     // Your favorite food is ekac when reversed
     setFavoriteFood("pizza");
     // Your favorite food is azzip when reversed
+```
 
 No problem at all. **Autoruns can make arbitrary blocks of JavaScript code reactive.** The code can call other functions, do arbitrary computations on the reactive values, or use the values of some reactive values to decide what other reactive values to look at. It's just plain JavaScript!
 
@@ -111,14 +119,17 @@ In the previous section we created a reactive value from scratch (the `getFavori
 
 One library you can use is [ReactiveDict](https://atmospherejs.com/meteor/reactive-dict). It provides a simple dictionary object whose `get(key)` and `set(key, value)` functions are fully reactive.
 
+```js
     var forecasts = new ReactiveDict;
     forecasts.set("san-francisco", "cloudy");
     forecasts.get("san-francisco");
     // "cloudy"
+```
 
 Now let's put the current forecast for San Francisco on the screen, and make it reactively update whenever the forecast changes. The code to do this is shockingly short.
 
 
+```js
     $('body').html("The weather here is <span class='forecast'></span>!");
     Tracker.autorun(function () {
       $('.forecast').text(forecasts.get('san-francisco'));
@@ -127,23 +138,29 @@ Now let's put the current forecast for San Francisco on the screen, and make it 
 
     forecasts.set("san-francisco", "foggy");
     // Page updates to say "The weather here is foggy!"
+```
 
 
 In a real application you'd probably never need to write even that much code. You'd use a library like [Meteor Blaze](https://www.meteor.com/blaze), which lets you instead use a templating syntax such as:
 
+```handlebars
     <template name="weather">
       The weather here is {{forecast}}!
     </template>
+```
 
+```js
     // In app.js
     Template.weather.forecast = function () {
       return forecasts.get("san-francisco");
     };
+```
 
 Blaze parses the template and sets up autoruns to update all of the elements as necessary. But fundamentally, what Blaze is doing is very simple – it's simply letting you express your app's interface in HTML templates instead of in JavaScript code.
 
 The power of Tracker comes from the fact that you can use arbitrary JavaScript to compute what will appear on the screen, and it will be automatically reactive. Here's a more complex example:
 
+```js
     var forecasts = new ReactiveDict;
     forecasts.set("Chicago", "cloudy");
     forecasts.set("Tokyo", "sunny");
@@ -160,11 +177,13 @@ The power of Tracker comes from the fact that you can use arbitrary JavaScript t
     });
     // Prints "Updating"
     // Page now says "The weather in Chicago is CLOUDY."
+```
 
 In this example, one reactive variable ("city" in `settings`) is used to determine what other reactive variable to look at (the appropriate `forecast` for that city), and also the forecast is changed to upper case before it's used.
 
 When we change any of the reactive values that actually went into rendering the page, the page automatically updates:
 
+```js
     settings.set("city", "Tokyo");
     // Prints "Updating"
     // Page updates to "The weather in Tokyo is SUNNY."
@@ -172,12 +191,15 @@ When we change any of the reactive values that actually went into rendering the 
     forecasts.set("Tokyo", "wet");
     // Prints "Updating"
     // Page updates to "The weather in Tokyo is WET."
+```
 
 But, when we change a reactive value that wasn't needed to render the page, nothing happens, because Tracker knows that that value wasn't actually used.
 
+```js
     forecasts.set("Chicago", "warm");
     // Does *not* print "Updating"
     // No work is done
+```
 
 Like any app written with Tracker, this code naturally breaks down into three parts:
 
@@ -213,6 +235,7 @@ Each call to `Tracker.autorun` creates a new  `Computation` object, which repres
 
 ### Autoruns Can Be Nested Inside Autorun
 
+```js
     var weather = new ReactiveDict;
 
     weather.set("sky", "sunny");
@@ -226,17 +249,22 @@ Each call to `Tracker.autorun` creates a new  `Computation` object, which repres
     });
     // "The sky is sunny"
     // "The temperature is cool"
+```
 
 In the example above, the `temperaturePrinter` autorun is nested inside the `weatherPrinter` autorun. The first time through, both autoruns run the functions passed to them, printing out "The sky is sunny" and "The temperature is cool".
 
+```js
     weather.set("temperature", "hot");
     // "The temperature is hot"
+```
 
 When there are nested autoruns, dependencies accrue to the innermost enclosing autorun. So changing `temperature` causes `temperaturePrinter` to rerun, but not `weatherPrinter`, because `temperaturePrinter` is the innermost autorun around the call to `weather.get("temperature")`.
 
+```js
     weather.set("sky", "stormy");
     // The sky is stormy
     // The temperature is hot
+```
 
 On the other hand, changing `sky` causes both messages to print. That's because the change to `sky` triggers a rerun of the outer `weatherPrinter` autorun, which tears down and recreates the inner `temperaturePrinter` autorun in the course of rerunning itself.
 
@@ -250,19 +278,23 @@ For a library to be fully compatible with Tracker, it should obey this conventio
 
 Here's an example of how this convention might be used inside a Meteor application:
 
+```js
     Tracker.autorun(function () {
       if (Session.get("subscribeToNewsFeed")) {
         Meteor.subscribe("newsFeed", Meteor.userId());
       }
     });
+```
 
 This code opens a <a href="http://docs.meteor.com/#publishandsubscribe">DDP subscription</a> to the current user's news feed,  but only if the "subscribeToNewsFeed" flag is set. If the "subscribeToNewsFeed" flag is set to false, the subscription, if any, is destroyed (because the autorun will rerun itself and will fail to recreate the subscription). Likewise, if the user logs in as a different user, the subscription is torn down (because of the automatic cleanup convention) and replaced with a new subscription that points to the newly logged in user (as a result of the autorun rerunning and calling `Meteor.subscribe` with the new value of `Meteor.userId()`).
 
 When you nest autoruns, autorun itself follows the automatic cleanup convention. Inner autoruns will be cleaned up when outer autoruns are rerun.
 
+```js
     weatherPrinter.stop();
     weather.set("temperature", "chilly");
     // Nothing happens
+```
 
 We stopped `weatherPrinter` but not `temperaturePrinter`. Nevertheless, when we change the temperature nothing is printed, because stopping `weatherPrinter` automatically stopped `temperaturePrinter` as the latter was created from inside the former.
 
@@ -276,6 +308,7 @@ If an autorun's already been run once without throwing an exception, it continue
 
 The autorun function is called with one argument: the `Computation` object that represents this particular autorun.
 
+```js
     var partyInfo = new ReactiveDict;
     partyInfo.set("status", "going-strong");
 
@@ -290,11 +323,13 @@ The autorun function is called with one argument: the `Computation` object that 
       crankTheMusic();
       eatPixieSticks();
     });
+```
 
 This autorun will self-destruct (stop itself) if the "status" flag of the party is ever set to "over".
 
 The following code will **not work**:
 
+```js
     // WRONG
     var partyRunner = Tracker.autorun(function () {
       if (partyInfo.equals("status", "over")) {
@@ -302,7 +337,8 @@ The following code will **not work**:
         return;
       }
       ...
-    })
+    });
+```
 
 This code is almost right, but will fail to stop the party if the "status" flag has already been set to "over" on the first  time the autorun runs. That's because that at that point, `Tracker.autorun` has not returned yet, so the value of `partyRunner` is still `undefined`. This is exactly the reason why the autorun function receives the current Computation as an argument.
 
@@ -310,6 +346,7 @@ This code is almost right, but will fail to stop the party if the "status" flag 
 
 Often, an autorun has logic that's specific to the first run. The `firstRun` flag on `Computation` reveals whether the autorun is being run for the first time.
 
+```js
     var book = new ReactiveDict;
     book.set("title", "A Game of Thrones");
     Tracker.autorun(function (c) {
@@ -320,11 +357,14 @@ Often, an autorun has logic that's specific to the first run. The `firstRun` fla
     });
     // "Curling up on the couch to read."
     // "Now reading: A Game of Thrones"
+```
 
 On the first run, the "Curling up on the couch to read" message is printed, because `firstRun` is true.
 
+```js
     book.set("title", "A Clash of Kings");
     // "Now reading: A Clash of Kings"
+```
 
 When we change `title`, the autorun runs again, but the "Curling up on the couch to read" message is not printed because it is not the first time through the function.
 
@@ -332,6 +372,7 @@ When we change `title`, the autorun runs again, but the "Curling up on the couch
 
 Occasionally it is useful for an autorun to ignore changes to a particular reactive value, even though that value was used in the course of running the autorun. This can be done by wrapping the code that accesses that value inside `Tracker.nonreactive`.
 
+```js
     var game = new ReactiveDict;
     game.set("score", 42);
     game.set("umpire", "Giraffe");
@@ -344,15 +385,18 @@ Occasionally it is useful for an autorun to ignore changes to a particular react
     });
     // "DEBUG: current game umpire is Giraffe"
     // "The game score is now 42!"
+```
 
 When "score" changes, the autorun is updated and new messages are printed. Changes to the umpire are considered less interesting, though, so even though we record the current umpire whenever we print the score, an umpire change is not sufficient to trigger an update.
 
+```js
       game.set("umpire", "Hippo");
       // (nothing printed)
 
       game.set("score", 137);
       // "DEBUG: current game umpire is Hippo"
       // "The game score is now 137!"
+```
 
 ## Fine-Grained Reactivity
 
@@ -375,6 +419,7 @@ Here are some examples of fine-grained reactivity in common Meteor APIs.
 
 What's the difference between these two ways of writing an autorun?
 
+```js
     var data = new ReactiveDict;
 
     // VERSION 1 (INEFFICIENT)
@@ -392,9 +437,11 @@ What's the difference between these two ways of writing an autorun?
       else
         console.log("Efficient code says: No pizza for you!");
     });
+```
 
 The first version ("Inefficient") prints a message whenever "favoriteFood" changes. The second ("More efficient") version is finer-grained: it prints a message only when "favoriteFood" changes to or from "pizza".
 
+```js
     data.set("favoriteFood", "apples");
     // Inefficient code says: No pizza for you!
     // Efficient code says: No pizza for you!
@@ -408,6 +455,7 @@ The first version ("Inefficient") prints a message whenever "favoriteFood" chang
     data.set("favoriteFood", "pancakes");
     // Inefficient code says: No pizza for you!
     // Efficient code says: No pizza for you!
+```
 
 The coarse-grained version calls `get("favoriteFood")` on the `ReactiveDict`, so it depends on the value of "favoriteFood", and whenever "favoriteFood" changes the autorun has to rerun. This results in a lot of wasted work, because the autorun doesn't actually care about the value of "favoriteFood". It only cares if "favoriteFood" is "pizza".
 
@@ -427,6 +475,7 @@ For example, calling `Posts.find()`  will return a cursor that _represents_ a qu
 
 In order to enable _fine-grained reactivity_, you can pass _selectors_ into `find()` to narrow the scope of the query. There are two main types of selectors, _property selectors_ and _field selectors_.  _Property selectors_ (in the format `{property: constraint}` are used to fetch documents whose `property` property satisfies some constraint. For example, the `{tag: "meteor"}` selector, when passed into `Posts.find`, returns only the Posts that have been tagged with "meteor". Alternatively, a selector `{tag: {$in: ["meteor", "node", "javascript"]}}` would return posts tagged with "meteor", "node", or "javascript".
 
+```js
     // VERSION 1 (INEFFICIENT)
     Tracker.autorun(function(){
       var allPosts = Posts.find().fetch();
@@ -442,17 +491,20 @@ In order to enable _fine-grained reactivity_, you can pass _selectors_ into `fin
         console.log(post.title);
       });
     });
+```
 
 The code above shows the advantage of using a _property selector_.  Both autoruns print out the titles of all posts tagged "kittens". However, the "inefficient" version reruns any time a Post (of any sort) is added or deleted, while the "efficient" version only reruns when a Post tagged with "kittens" is edited, added, or deleted. This is because the "inefficient" version calls`Posts.find().fetch()`, which makes the autorun depend on the values of all Posts, but the "efficient" version calls `Posts.find({tag:"kittens}).fetch()`, which only sets up dependencies on Posts tagged "kittens".
 
 In addition to _property selectors_, you can use a _field selector_ to reduce the number of fields in the documents returned by a query. Inside an autorun, using a field selector reduces the number of fields that can cause the autorun to rerun.
 
+```js
     Tracker.autorun(function(){
       var postAuthors = Posts.find({}, {fields: {tag: 0, author: 1, title: 0).fetch();
       postAuthors.forEach(function (post) {
         console.log(post.author);
       });
     });
+```
 
  Calling `Posts.find({}, {fields: {author: 1,title: 0}}).fetch()`  (where the fields selector is `{author: 1,title: 0}`) returns a list of all the authors of Posts. The autorun will rerun whenever the author of any Post changes, but not if the author decides to change the title of the Post.
 
@@ -460,6 +512,7 @@ In addition to _property selectors_, you can use a _field selector_ to reduce th
 
  `cursor.count()` returns the _number_ of documents matched by a cursor, as opposed to `fetch()`, `forEach()`, or `map()`, which return the documents themselves. Likewise, when called from inside an autorun, `cursor.count()` sets up a dependency specifically on the number of documents matched by the cursor. This means that if `cursor.count()` is called from within an autorun, the autorun only reruns when the number of documents matched by the cursor changes.
 
+```js
     // VERSION 1: INEFFICIENT
     Tracker.autorun(function(){
       console.log(Posts.find({tags:"kittens"}).fetch().length);
@@ -469,6 +522,7 @@ In addition to _property selectors_, you can use a _field selector_ to reduce th
     Tracker.autorun(function(){
       console.log(Posts.find({tags:"kittens"}).count());
     });
+```
 
 Both of the autoruns above print out the number of posts about kittens. However, the "inefficient" autorun will rerun any time a post about kittens is added, removed, _or edited_. The second autorun only reruns when the number of posts about kittens changes, which means that it won't rerun if a post is merely edited, but does rerun if a post is added or removed.
 
@@ -502,6 +556,7 @@ Finally, it covers a couple of topics mostly of interest to library implementors
 
 An incredibly simple way to create a reactive value is to use the `ReactiveDict` library.  Since `ReactiveDict` implements a reactive dictionary, making a reactive value is as simple as creating a `ReactiveDict` and using its `get()` and `set()` methods.
 
+```js
     var data = new ReactiveDict;
 
     var getFavoriteFood = function () {
@@ -511,6 +566,7 @@ An incredibly simple way to create a reactive value is to use the `ReactiveDict`
     var setFavoriteFood = function (newValue) {
       data.set("favoriteFood", newValue);
     };
+```
 
 This simple approach is often all that's needed to create a quick reactive value for an application. One limitation is that at present, values in a `ReactiveDict` may not be objects or arrays, only strings, numbers, booleans, Dates, null, and undefined.
 
@@ -520,6 +576,7 @@ This simple approach is often all that's needed to create a quick reactive value
 
 Here's a reactive value that gives the current time, with updates triggered every second:
 
+```js
     var data = new ReactiveDict;
 
     data.set("now", new Date);
@@ -530,9 +587,11 @@ Here's a reactive value that gives the current time, with updates triggered ever
     var currentTime = function () {
       data.get("now");
     };
+```
 
 Here's a reactive value that gives the current size of the browser window:
 
+```js
     var data = new ReactiveDict;
 
     var updateWindowSize = function () {
@@ -548,6 +607,7 @@ Here's a reactive value that gives the current size of the browser window:
         height: data.get("height")
       };
     };
+```
 
 ### Creating a Reactive Value Using Tracker.Dependency
 
@@ -555,6 +615,7 @@ The other common way to create reactive values is to use the `Tracker.Dependency
 
 To see how `Tracker.Dependency` is used, first suppose that we had a variable `favoriteFood` and getter and setter functions `getFavoriteFood` and `setFavoriteFood` that we could use to access it:
 
+```js
     var favoriteFood = "apples";
 
     var getFavoriteFood = function () {
@@ -580,6 +641,7 @@ To see how `Tracker.Dependency` is used, first suppose that we had a variable `f
         favoriteFoodDep.changed();              // FOURTH ADDED LINE
       favoriteFood = newValue;
     };
+```
 
 The first added line creates a new `Tracker.Dependency` object called `favoriteFoodDep` that will store the list of autoruns that care about the current value of `favoriteFood`.
 
@@ -612,6 +674,7 @@ A `Tracker.Dependency` also sets up an `onInvalidate` callback on every computat
 
 Sound simple? It is! `Tracker.Dependency` is something that you could have implemented yourself on top of the `Tracker.Computation` API. Here's how you might do it:
 
+```js
     Dependency = function () {
       this._nextId = 0;
       this._dependents = {};
@@ -633,6 +696,7 @@ Sound simple? It is! `Tracker.Dependency` is something that you could have imple
         this._dependents[id].invalidate();
       }
     };
+```
 
 A `Dependency` is just a set of `Tracker.Computation` objects, stored in `_dependents`. For easy removal of computations from the set, `_dependents`is structured as an object, with unique integers as keys and computations as values.
 
@@ -646,6 +710,7 @@ The code above is not exactly the same as the official implementation of  `Track
 
 In rare cases it's useful to bypass the convenience of `Tracker.Dependency` and use the `Tracker.Computation` object directly. Here's an example. This function returns a string like "17 minutes ago" giving the difference between a time in the past and the current time.
 
+```js
     var minutesAgo = function (timeInPast) {
     var now = new Date;
     var millisecondsAgo = now.getTime() - timeInPast.getTime();
@@ -672,11 +737,13 @@ In rare cases it's useful to bypass the convenience of `Tracker.Dependency` and 
         return minutesAgo + " minutes ago";
       }
     };
+```
 
 If this function is called from inside an autorun, it arranges for the autorun to be rerun in exactly one minute. If the autorun is stopped, the `onInvalidate` handler cleans up the timer so as to avoid wasting memory.
 
 To further understand how the timer is managed with `onInvalidate`, suppose we have an autorun that depends on both a call to `minutesAgo` and some other reactive value.
 
+```js
     var startTime = new Date;
     var data = new ReactiveDict;
     data.set("favoriteFood", "peaches");
@@ -687,6 +754,7 @@ To further understand how the timer is managed with `onInvalidate`, suppose we h
     });
     // Prints "The app started just now and my favorite food is peaches."
     // 60 seconds later: "The app started 1 minutes ago and my favorite food is peaches."
+```
 
 When the value of "favoriteFood" changes, the `minutesAgo` timer will be canceled and reset to one minute. The change to "favoriteFood" will cause the autorun to be invalidated (canceling the existing timer) and rerun (creating a new one).
 
@@ -694,6 +762,7 @@ When the value of "favoriteFood" changes, the `minutesAgo` timer will be cancele
 
 To fully understand Tracker, it is critical to understand why the following code is wrong:
 
+```js
     // WRONG
     Dependency = function () {
       this._nextId = 0;
@@ -714,6 +783,7 @@ To fully understand Tracker, it is critical to understand why the following code
       this._dependents = {};
     };
     // WRONG
+```
 
 Compare this code to the implementation of `Dependency` in the earlier section, *The `Tracker.Computation` Object*. Instead of using the computation's `onInvalidate` callback to clean up the `_dependents` list, it's done from `changed`. This is wrong.
 
@@ -723,20 +793,24 @@ But something more fundamental is wrong with this code. There is a many-to-many 
 
 Remember, when a Computation reruns, it will re-establish all of its Dependency relationships. Often this will mean that it tears down its dependencies and recreates exactly the same set every time, as in this code:
 
+```js
     var comp = Tracker.autorun(function () {
       console.log(data.get("favoriteFood"));
     });
+```
 
 Each time the autorun is invalidated, `comp` is removed from the dependent list for "favoriteFood", only to be immediately re-added as the autorun reruns.
 
 But that's only because the this autorun is very simple. In general, the dependencies could be different each time the autorun reruns:
 
+```js
     var comp = Tracker.autorun(function () {
       if (data.get("favoriteFood") === "banana")
         console.log(minutesAgo(someTime));
       else
         console.log("you should really give bananas a chance");
     });
+```
 
 In this code, setting "favoriteFood" will ultimately cause `minutesAgo` to start or stop a timer depending on the favorite food chosen, and it's all intermediated through the `onInvalidate` callback.
 
@@ -744,6 +818,7 @@ In this code, setting "favoriteFood" will ultimately cause `minutesAgo` to start
 
 This section shows a library that uses Tracker can improve performance by taking a "wait and see" approach with regard to recurring behaviors. Consider the example below, which automatically subscribes a user to a particular magazine based on their current interests. Users interested in either fashion or fitness are subscribed to _Cosmo_, while users that prefer gossip or celebrities are subscribed to _People_.
 
+```js
     var data = ReactiveDict;
     data.set("currentInterest", "fashion");
 
@@ -762,6 +837,7 @@ This section shows a library that uses Tracker can improve performance by taking
 
     data.set("currentInterest", "celebrities");
     // Nothing printed (People subscription is maintained, not canceled and restarted)
+```
 
 If a user that's interested in fashion decides they like celebrities instead, they are unsubscribed from _Cosmo_ and auto-subscribed to _People_. But when that user's interest changes again from "fashion" to "gossip", they stay subscribed to _People_. The _People_ subscription is maintained _without having to tear down and re-create the original subscription_.
 
@@ -769,6 +845,7 @@ This is what we mean by a "wait and see" approach. When a user's `currentInteres
 
 Below is an implementation of the `subscribeToMagazine` function that takes a "wait and see" approach to subscriptions. `subscribeToMagazine` uses the global variable `subscriptions` to track subscriptions; each key-value pair in `subscriptions` represents a different magazine subscription. Each key is a magazine's name, and each value contains object with a `stop()` handle for stopping the subscription.
 
+```js
     var subscriptions = {}; // keys are names of magazines
     var subscribeToMagazine = function (magazineName) {
       if (! _.has(subscriptions, magazineName)) {
@@ -816,6 +893,7 @@ Below is an implementation of the `subscribeToMagazine` function that takes a "w
 
       return subscriptions[magazineName];
     };
+```
 
 <img src="https://cdn.rawgit.com/meteor/meteor/ba41957243f28af624dca5fc8881f5ef9bb99800/packages/tracker/subscriptions.svg">
 
@@ -831,6 +909,7 @@ But how do we actually stop a subscription? We can do so by setting up an `after
 
 When – precisely – do autoruns rerun? In other words, when do changes to reactive values actually take effect? In this code:
 
+```js
     var data = new ReactiveDict;
     data.set("favoriteFood", "chicken");
 
@@ -842,6 +921,7 @@ When – precisely – do autoruns rerun? In other words, when do changes to rea
     data.set("favoriteFood", "waffles");
     data.set("favoriteFood", "pie");
     console.log("finish update");
+```
 
 will "waffles" and "pie" be printed before the word "finish", or after the word "finish"?
 
@@ -857,6 +937,7 @@ So the example code above will print:
 
 But if the example is changed by adding a call to `Tracker.flush()`:
 
+```js
     var data = new ReactiveDict;
     data.set("favoriteFood", "chicken");
 
@@ -869,6 +950,7 @@ But if the example is changed by adding a call to `Tracker.flush()`:
     data.set("favoriteFood", "pie");
     Tracker.flush(); // ADDED LINE
     console.log("finish update");
+```
 
 Then it will print:
 
@@ -896,6 +978,7 @@ A second reason is _consistency_. Flushing moves the system from one consistent 
 
 Take this example, which tracks the bank balances of two users, Alice and Bob.
 
+```js
     var balances = new ReactiveDict;
     balances.set("alice", "2");
     balances.set("bob", "1");
@@ -905,9 +988,11 @@ Take this example, which tracks the bank balances of two users, Alice and Bob.
                   "Total:", balances.get("alice") + balances.get("bob"));
     });
     // "Alice: 2 Bob: 1 Total: 3"
+```
 
 Here's a function that transfers money from Alice to Bob. The autorun doesn't trigger until all of the balances have been updated and a consistent snapshot can be read. We never do an update with an inconsistent state where the balances in the accounts don't add up to 3.
 
+```js
     var transferMoney = function (amount) {
       bank.set("alice", bank.get("alice") - amount);
       bank.set("bob", bank.get("bob") + amount);
@@ -915,9 +1000,11 @@ Here's a function that transfers money from Alice to Bob. The autorun doesn't tr
 
     transferMoney(1);
     // "Alice: 1 Bob: 2 Total: 3"
+```
 
 If we didn't want this consistency,  and really wanted the updates to happen immediately, we could manually flush after each change.
 
+```js
     bank.set("alice", bank.get("alice") + 1);
     Tracker.flush();
     // "Alice: 2 Bob: 2 Total: 4"
@@ -925,6 +1012,7 @@ If we didn't want this consistency,  and really wanted the updates to happen imm
     Tracker.flush();
 
     // "Alice: 2 Bob: 1 Total: 3"
+```
 
 Because a flush was manually performed before all of the account balances had been updated, we see the inconsistent state where the account balances momentarily add up to 4 instead of 3.
 
@@ -935,6 +1023,7 @@ Finally, batching up the updates is simply more efficient. For example, we may w
 
 You can use `Tracker.afterFlush()` to run a callback function once at the completion of the next flush cycle (after all the autoruns have been re-run).
 
+```js
     var data = new ReactiveDict;
     data.set("favoriteFood", "cake");
 
@@ -948,9 +1037,11 @@ You can use `Tracker.afterFlush()` to run a callback function once at the comple
         console.log("Sounds gross to you, but from where I'm from it's considered a delicacy!");
       });
     };
+```
 
 In this example, when `setUnpopularFood` is used – presumably to change the favorite food to something dubious – a message is printed defending the choice.
 
+```js
     set("favoriteFood", "candy");
     // "My favorite food is candy!"
     setUnpopularFood("lizards");
@@ -958,6 +1049,7 @@ In this example, when `setUnpopularFood` is used – presumably to change the fa
     // "Sounds gross to you, but from where I'm from it's considered a delicacy!"
     set("favoriteFood", "ice cream");
     // "My favorite food is ice cream!"
+```
 
 `Tracker.afterFlush` is one-shot. It runs the provided function once, at the end of the next flush cycle. It won't run again unless another call to `Tracker.afterFlush` is made. That's why the `afterFlush` handler doesn't run when "favoriteFood" is set to ice cream.
 
@@ -981,6 +1073,7 @@ These guarantees apply even if reactive values change during the flush cycle, or
 
 Here's an example that illustrates some of these guarantees . If the balance of the checking account goes below zero, an "insufficient funds" message will be printed and check writing will be disabled. However, there is an autorun that provides overdraft protection, transferring $25 from savings to checking whenever the checking account is empty.
 
+```js
     var bank = new ReactiveDict;
     bank.set("checking", 10);
     bank.set("savings", 50);
@@ -1037,6 +1130,7 @@ Here's an example that illustrates some of these guarantees . If the balance of 
     // "There is $-10 in your checking account."
     // "Insufficient funds! No more checks for you!"
     // "Your check writing privileges have been suspended!"
+```
 
 Because `Tracker.afterFlush` is used to do the insufficient funds check after all autoruns have finished running, the insufficient funds message will only be printed if the overdraft protection wasn't able to make the checking account balance positive again. (Because the call to `Tracker.afterFlush` is inside an autorun, the insufficient funds check happens every time the checking account balance changes, not just once.)
 
@@ -1048,6 +1142,7 @@ Just as carelessly written recursive code can recurse forever, carelessly writte
 #### Rule #1: Don't Call Tracker.changed() Unless Something Has Actually Changed
 If you are creating your own new type of reactive value, don't call `changed()` unless your reactive value has actually changed! (ReactiveDict and all of the standard reactive data sources handle this automatically for you.)
 
+```js
     // WRONG
     var firstVar = 0;
     var firstDep = new Tracker.Dependency();
@@ -1075,11 +1170,13 @@ If you are creating your own new type of reactive value, don't call `changed()` 
       secondVar = firstVar;
       secondDep.changed();
     });
+```
 
 In the example above, the first autorun sets `firstVar` to `secondVar` without checking to see if the two are different. If `secondVar` changes, the first autorun is rerun during flush, updating `firstVar`. This sets off the second autorun, which similarly sets `secondVar` to `firstVar` without confirming that they are different. Because `secondVar` was changed, the first autorun runs again, resulting in an infinite loop.
 
 This is easily fixed with two more lines of code:
 
+```js
     // RIGHT
     var firstVar = 0;
     var firstDep = new Tracker.Dependency();
@@ -1111,12 +1208,14 @@ This is easily fixed with two more lines of code:
         secondDep.changed();
       }
     });
+```
 
 In the example above, `firstVar` is only changed if it's different from `secondVar`, and vice versa. When `secondVar` changes, and `firstVar` is different from `secondVar`, the first autorun will set `firstVar` to be equal to `secondVar`. The change to `firstVar` sets off the second autorun, but this time it doesn't change the value of `secondVar` because it's equivalent to `firstVar`.
 
 #### Rule #2: Don't Create Any Circular References
 Beware of _circular references_ — situations where a reactive value (directly or indirectly) refers back to itself, resulting in a contradiction.
 
+```js
     var scores = new ReactiveDict;
 
     Tracker.autorun(function () {
@@ -1128,6 +1227,7 @@ Beware of _circular references_ — situations where a reactive value (directly 
     });
 
     Tracker.flush();
+```
 
 In this example, there are no possible values for "a" and "b" that will satisfy both autoruns! "a" wants to be higher than "b", but "b" wants to be higher than "a"! There's no way that both of these can be true simultaneously, so the system will never rest.
 
