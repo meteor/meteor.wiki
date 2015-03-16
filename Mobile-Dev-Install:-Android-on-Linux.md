@@ -33,7 +33,7 @@ If you're running on a 64 bit machine, the Android SDK & emulator also needs som
 ```sudo yum install -y glibc.i686 zlib.i686 libstdc++.i686 ncurses-libs.i686```
 
 <a name="haxm"></a>
-## Installing KVM
+## Installing Android emulator acceleration (KVM)
 
 KVM is the name of the software used on Linux to accelerate the Android emulator.
 
