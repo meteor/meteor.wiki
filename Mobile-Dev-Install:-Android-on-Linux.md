@@ -41,7 +41,7 @@ KVM is the name of the software used on Linux to accelerate the Android emulator
 
 KVM is a kernel module and on most modern Linuxes, if your hardware supports it, it will be enabled automatically.
 
-To check if your CPU supports the required virtualization extensions:
+To check if your CPU supports the required virtualization extensions, see if this prints a number other than 0:
 
 ```egrep -c '(vmx|svm)' /proc/cpuinfo```
 
