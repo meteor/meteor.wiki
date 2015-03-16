@@ -35,6 +35,8 @@ If you're running on a 64 bit machine, the Android SDK & emulator also needs som
 <a name="haxm"></a>
 ## Installing KVM
 
+KVM is the name of the software used on Linux to accelerate the Android emulator.
+
 `/dev/kvm` should exist if KVM is enabled.
 
 KVM is a kernel module and on most modern Linuxes, if your hardware supports it, it will be enabled automatically.
