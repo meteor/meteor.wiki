@@ -7,19 +7,3 @@ We are about to release the official port of Meteor to the Windows operating sys
 3. Follow the directions printed in the terminal to publish your package on all 4 supported platforms, including Windows.
 
 Encourage Windows preview users to test your package so that you know it will work when the official release comes out!
-
-### Dealing with long path lengths
-
-We have an internal API, `Npm.strip`, which lets you exclude paths from the resulting package bundle. Use this if you get the "Path too long" error:
-
-```
-Npm.strip({
-  "uglify-js": ["test/"],
-  "css-parse": ["test/"],
-  "css-stringify": ["test/"],
-});
-```
-
-This goes in your `package.js` file. See the example [here](https://github.com/meteor/meteor/blob/601f007922680f23d9af73966c3ad6057adaa7cd/packages/minifiers/package.js#L12).
-
-Currently, this solution does not work with build plugins, but we're on it.
