@@ -11,6 +11,9 @@ meteor admin get-machine os.linux.x86_64
 
 # Linux on 32-bit Intel
 meteor admin get-machine os.linux.x86_32
+
+# Windows on 32-bit Intel
+meteor admin get-machine os.windows.x86_32
 ```
 
 This will open a secure shell to build machines on all three platforms. From there, you can use publish-for-arch to publish the package.
