@@ -8,4 +8,4 @@ We are about to release the official port of Meteor to the Windows operating sys
 
 Encourage Windows preview users to test your package so that you know it will work when the official release comes out!
 
-If you have any issues publishing your package for Windows using the build machine, please post a comment on the [1.1 release comment thread](https://github.com/meteor/meteor/issues/4028).
+If you have any issues publishing your package for Windows using the build machine, please post a comment on the [Meteor 1.1 release candidate comment thread](https://github.com/meteor/meteor/issues/4028).
