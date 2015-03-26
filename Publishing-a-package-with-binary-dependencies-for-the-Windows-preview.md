@@ -7,3 +7,5 @@ We are about to release the official port of Meteor to the Windows operating sys
 3. Follow the directions printed in the terminal to publish your package on all 4 supported platforms, including Windows.
 
 Encourage Windows preview users to test your package so that you know it will work when the official release comes out!
+
+If you have any issues publishing your package for Windows using the build machine, please post a comment on the [1.1 release comment thread](https://github.com/meteor/meteor/issues/4028).
