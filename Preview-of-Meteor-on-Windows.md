@@ -1,10 +1,10 @@
 ### Status: Feature complete release candidate
 
-Since Meteor 1.0 came out in October, we have been hard at work on supporting Windows as a first-class platform for Meteor development. We believe we are almost ready for the real release! In a few weeks, the release of Meteor 1.1.0 and all subsequent releases will support Windows.
+Since Meteor 1.0 came out in October, we have been hard at work on supporting Windows as a first-class platform for Meteor development. We believe we are almost ready for the real release! In a few weeks, the release of Meteor 1.1 and all subsequent releases will support Windows.
 
 ### Installing the release candidate
 
-[Install Windows release candidate 0.3.0 (March 13, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.3.0/InstallMeteor.exe)
+[Install Meteor 1.1-rc.0 (March 25, 2015)](http://s3.amazonaws.com/meteor-windows/installers/1.1-rc.0/InstallMeteor.exe)
 
 Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or PowerShell. You will need to restart your shell to get the new `PATH` value. Meteor does not support PowerShell ISE or Bash.
 
@@ -35,6 +35,7 @@ Thanks to Stephen Darnell and all of the contributors to the community windows p
 
 ### All versions
 
+- [Install Windows release candidate 0.3.0 (March 13, 2015)](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.3.0/InstallMeteor.exe)
 - [Installer for Windows preview 0.2.8](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.2.8/InstallMeteor.exe)
 - [Installer for Windows preview 0.2.0](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.2.0/InstallMeteor.exe) - Fix for `meteor deploy`, brand new installer.
 - [Installer for Windows preview 0.1.7](http://s3.amazonaws.com/meteor-windows/installers/WINDOWS-PREVIEW@0.1.7/InstallMeteor.exe) - Had broken `meteor update`, you need to use the installer to update to 0.2.0.
