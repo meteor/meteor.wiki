@@ -12,4 +12,4 @@ If you have any issues publishing your package for Windows using the build machi
 
 ### SSH weirdness in Meteor 1.0.5
 
-While 1.1 is still in the RC stage, running `meteor admin get-machine os.windows.x86_32` will use the 1.0.5 version of the Meteor command line tool. In this version, there is a bug where the screen is not cleared when you SSH into a Windows machine, so you might not notice the prompt show up at the top of the terminal window.
+While 1.1 is still in the RC stage, running `meteor admin get-machine os.windows.x86_32` will use the 1.0.5 version of the Meteor command line tool. In this version, there is a bug where the screen is not cleared when you SSH into a Windows machine, so you might not notice the prompt show up at the top of the terminal window. See the screenshot here: https://camo.githubusercontent.com/e4bd2751cd7ff28100e6c467c45daba3c5d9645b/687474703a2f2f692e696d6775722e636f6d2f654e52796330782e706e67
