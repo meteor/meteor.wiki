@@ -9,3 +9,7 @@ We are about to release the official port of Meteor to the Windows operating sys
 Encourage Windows preview users to test your package so that you know it will work when the official release comes out!
 
 If you have any issues publishing your package for Windows using the build machine, please post a comment on the [Meteor 1.1 release candidate comment thread](https://github.com/meteor/meteor/issues/4028).
+
+### SSH weirdness in Meteor 1.0.5
+
+While 1.1 is still in the RC stage, running `meteor admin get-machine os.windows.x86_32` will use the 1.0.5 version of the Meteor command line tool. In this version, there is a bug where the screen is not cleared when you SSH into a Windows machine, so you might not notice the prompt show up at the top of the terminal window.
