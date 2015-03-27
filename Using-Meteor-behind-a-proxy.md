@@ -1,4 +1,4 @@
-This page describes how to use the Meteor tool (download packages, deploy your app, etc) behind a proxy server.
+This page describes how to use the Meteor command-line tool (for example, when downloading packages, deploying your app, etc) behind a proxy server.
 
 Like a lot of other command-line software, the Meteor tool reads the proxy configuration from the `HTTP_PROXY` and `HTTPS_PROXY` environment variables (the lower case variants work, too). Examples of running Meteor behind a proxy:
 
