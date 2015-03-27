@@ -1,3 +1,17 @@
 This page describes how to use the Meteor tool (download packages, deploy your app, etc) behind a proxy server.
 
-XXX
+Like a lot of other command-line software, the Meteor tool reads the proxy configuration from the `HTTP_PROXY` and `HTTPS_PROXY` environment variables (the lower case variants work, too). Examples of running Meteor behind a proxy:
+
+- on Linux or Mac OS X
+
+```bash
+env HTTP_PROXY=http://user:password@1.2.3.4:5678 HTTPS_PROXY=http://user:password@1.2.3.4:5678 meteor update
+```
+
+- on Windows
+
+```batch
+SET HTTP_PROXY=http://user:password@1.2.3.4:5678
+SET HTTPS_PROXY=http://user:password@1.2.3.4:5678
+meteor update
+```
