@@ -5,7 +5,9 @@ Like a lot of other command-line software, the Meteor tool reads the proxy confi
 - on Linux or Mac OS X
 
 ```bash
-env HTTP_PROXY=http://user:password@1.2.3.4:5678 HTTPS_PROXY=http://user:password@1.2.3.4:5678 meteor update
+export HTTP_PROXY=http://user:password@1.2.3.4:5678
+export HTTPS_PROXY=http://user:password@1.2.3.4:5678
+meteor update
 ```
 
 - on Windows
