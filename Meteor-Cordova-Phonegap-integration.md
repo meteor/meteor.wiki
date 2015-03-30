@@ -193,7 +193,7 @@ By default, Meteor will push new versions of an application to connected clients
 
 Every time the mobile app client notices a new version, the whole source-code of the new version is downloaded to application's internal storage. After the download is finished, the app reloads.
 
-Later, when the app boots up, before loading the bundled application code shipped through App Store or Play Store, app tries to load from the internal storage copy. In case of files not being found on disk, app falls-back to the code shipped with the app container.
+Later, when the app boots up, before loading the bundled application code shipped through App Store or Play Store, app tries to load from the internal storage copy. In case of files not being found on disk, the app falls-back to the code shipped with the app container.
 
 > If you push a malformed version of your app to the clients, your clients can get stuck in a state where they cannot download a newer (fixed) version. In that case your best bet is to either push a new version through App Store or Play Store, or tell your users to clean the application data (that's where the malformed version of the app is stored).
 
