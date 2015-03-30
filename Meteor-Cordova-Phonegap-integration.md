@@ -53,7 +53,7 @@ Both commands will start the Meteor server and an emulator, and connect the emul
 
 In order to test on a physical device, you must specify the host and port of the local server. Most likely, this will be the same as the local IP of your computer. Your device and the computer running the server should be connected to the same local network and the network configuration should allow such scenario.
 
-* `meteor run android-device -p <local port>`runs your app on an Android device and spawns a server locally. The Android device will connect to the server at <local IP>:<local port>. You can use the `--mobile-server` option to specify a different server for the Android device to connect to (e.g. `meteor run android-device --mobile-server https://example.com`).
+* `meteor run android-device -p <local port>`runs your app on an Android device and spawns a server locally. The Android device will connect to the server at `<local IP>:<local port>`. You can use the `--mobile-server` option to specify a different server for the Android device to connect to (e.g. `meteor run android-device --mobile-server https://example.com`).
 * `meteor run ios-device -p <local port>` will open the Meteor Cordova/Phonegap project in Xcode, allowing you to run on your iOS device from the Xcode interface. As with `meteor run android-device`, you can use the `--mobile-server` option to specify a server for the mobile client to connect to.
 
 Your mobile device and computer must be connected to the same network for client-server communication to work.
