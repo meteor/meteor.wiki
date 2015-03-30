@@ -205,7 +205,7 @@ Most of the build configuration can be done in [Mobile Configuration file](http:
 
 Sometimes you might need to override parts of the Cordova project that Meteor generates for you in the `project/.meteor/local/cordova-build` directory. For example, you might need to:
 
-* Include CrossWalk sources that replace the default `CordovaLib` folder
+* Include [CrossWalk](https://crosswalk-project.org/) sources that replace the default `CordovaLib` folder
 * Add some files to the build process in an ad-hoc way
 
 For these and other advanced purposes we have created a special top-level folder called `cordova-build-override`. The whole file tree of this directory will be `cp -R` (copied overwriting existing files) to the Cordova/Phonegap project right before the build and compilation step.
