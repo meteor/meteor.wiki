@@ -197,7 +197,7 @@ Later, when the app boots up, before loading the bundled application code shippe
 
 > If you push a malformed version of your app to the clients, your clients can get stuck in a state where they cannot download a newer (fixed) version. In that case your best bet is to either push a new version through App Store or Play Store, or tell your users to clean the application data (that's where the malformed version of the app is stored).
 
-> If you change the set of used Cordova/Phonegap plugins providing native functionality, there is no way to push such updates to the clients if a Hot Code Push reload. Such updates should be made to the app container and pushed through App Store or Play Store.
+> If you change the set of used Cordova/Phonegap plugins providing native functionality, there is no way to push such updates to the clients with a Hot Code Push reload. Such updates should be made to the app container and pushed through App Store or Play Store.
 
 # Advanced Build Customization
 
