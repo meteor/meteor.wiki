@@ -1,10 +1,10 @@
-### Status: Feature complete release candidate
+### Status: Released
 
-Since Meteor 1.0 came out in October, we have been hard at work on supporting Windows as a first-class platform for Meteor development. We believe we are almost ready for the real release! In a few weeks, the release of Meteor 1.1 and all subsequent releases will support Windows.
+[See the release blog post here.](https://www.meteor.com/blog/2015/03/31/meteor-11-microsoft-windows-mongodb-30)
 
-### Installing the release candidate
+### Installing
 
-[Install Meteor 1.1-rc.0 (March 25, 2015)](http://s3.amazonaws.com/meteor-windows/installers/1.1-rc.0/InstallMeteor.exe)
+[Install Meteor 1.1](http://s3.amazonaws.com/meteor-windows/installers/1.1/InstallMeteor.exe)
 
 Once you have downloaded the installer, run it to install Meteor for the current user. The `meteor` command will automatically be added to your `PATH` so that you can run it from Command Prompt or PowerShell. You will need to restart your shell to get the new `PATH` value. Meteor does not support PowerShell ISE or Bash.
 
