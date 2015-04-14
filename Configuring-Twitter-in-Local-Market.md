@@ -19,4 +19,4 @@
   }
   ```
 
-3. Now you can run or deploy your copy of Local Maker with the `--settings path/to/settings.json` option.
+3. Now you can run or deploy your copy of Local Market with the `--settings path/to/settings.json` option.
