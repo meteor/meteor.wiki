@@ -1,8 +1,8 @@
 Since Blaze's release with 0.8.0 we've gotten a lot of feedback on multiple channels: meteor-talk, meteor-core and GitHub issues. This feedback has been *very* helpful, but a lot of energy is spent making sense of the different things being said. To best use everyone's time, I'd like to clarify the best way to use each feedback channel:
 
-**meteor-talk:** General discussions of any kind. This is the place to ask questions like "How do I...?". Core developers read through many but not all of these messages.
+**[Meteor Forums](https://forums.meteor.com/):** General discussions of any kind. This is the place to ask questions like "How do I...?". Core developers read through many but not all of these messages.
 
-**meteor-core:** Discussions about specific issues in Meteor internals such as "this API doesn't support use-case X". If you post a question that's too general, you'll be kindly asked to move the discussion to meteor-talk. A discussion on meteor-talk can help narrow down the issue -- then you can post back to meteor-core. Core developers read all messages on meteor-core and frequently respond to them.
+**[Meteor Forums: Core](https://forums.meteor.com/c/core):** Discussions about specific issues in Meteor internals such as "this API doesn't support use-case X". If you post a question that's too general, you'll be kindly asked to move the discussion to the help section of the forums. A discussion on a general section of Forums can help narrow down the issue -- then you can post back to the Core section. Core developers read all messages on the Core section of the Forums and frequently respond to them.
 
 **GitHub issues**: For Blaze, we track confirmed bugs and feature requests as GitHub issues with the label "blaze". Like we ask for all bug reports, make sure to include a reproduction repository. Feature requests without prior discussion on meteor-core will very likely be closed.
 
