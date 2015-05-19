@@ -23,7 +23,7 @@ Let us know what works and what doesn't! Report issues at [meteor/windows-previe
 ### Known limitations
 
 * Meteor mobile features are not supported.
-* Meteor supports Windows 7, Windows 8.1, Windows Server 2008, and Windows Server 2012.
+* Meteor supports Windows 7, Windows 8.1, Windows Server 2008 R2, and Windows Server 2012.
 
 ### Uninstalling
 
