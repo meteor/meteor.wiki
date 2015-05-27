@@ -27,7 +27,10 @@ A reproduction recipe works like this:
 
  * Create a new Meteor app that displays the bug with as little code as
    possible. Try to delete any code that is unrelated to the precise bug
-   you're reporting, including extraneous Atmosphere packages.
+   you're reporting, including extraneous Atmosphere packages.  Ideally, try to use
+   as few source files as possible so that it's easy to see the whole reproduction
+   on one screen, rather than making a large number of small files, even if that's
+   not how you'd choose to structure an app.
 
  * Create a new GitHub repository with a name like
    `meteor-reactivity-bug` (or if you're adding a new reproduction
