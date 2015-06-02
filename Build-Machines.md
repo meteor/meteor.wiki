@@ -16,7 +16,7 @@ meteor admin get-machine os.linux.x86_32
 meteor admin get-machine os.windows.x86_32
 ```
 
-This will open a secure shell to build machines on all three platforms. From there, you can use publish-for-arch to publish the package.
+This will open a secure shell to build machines on all three platforms. From there, you can use ` meteor publish-for-arch` to publish the package; see `meteor help publish-for-arch` for more details.
 
 For more on Meteor Build, see https://www.meteor.com/services/build.
 
