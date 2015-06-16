@@ -1,0 +1,1 @@
+https://packages.meteor.com/bootstrap-link?arch=os.windows.x86_32
