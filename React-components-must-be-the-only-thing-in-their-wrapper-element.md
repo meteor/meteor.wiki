@@ -1,1 +1,1 @@
-See http://react-in-meteor.readthedocs.org/en/latest/react-template-helper/#react-components-must-be-the-only-thing-in-the-wrapper-element
+Read about [this in our guide](http://react-in-meteor.readthedocs.org/en/latest/react-template-helper/#react-components-must-be-the-only-thing-in-the-wrapper-element).
