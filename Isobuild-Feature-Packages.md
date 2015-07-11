@@ -4,4 +4,6 @@ This wiki page lists the known Isobuild feature "packages" and the first release
 
 | Name | Release | Description |
 | ---- | ------- | ----------- |
-| `compiler-plugin` | 1.2? | Allows use of `Plugin.registerCompiler`. |
+| `compiler-plugin@1.0.0` | 1.2? | Allows use of `Plugin.registerCompiler`. |
+| `linter-plugin@1.0.0` | 1.2? | Allows use of `Plugin.registerLinter`. |
+| `minifier-plugin@1.0.0` | 1.2? | Allows use of `Plugin.registerMinifier`. |
