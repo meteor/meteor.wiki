@@ -1,0 +1,7 @@
+Starting with version 1.x (1.2?) of Meteor, packages can declare that they need a version of the Meteor tool whose Isobuild build system supports a certain feature. For example, packages must write `api.use('isobuild:compiler-plugin@1.0.0')` in order to call `Plugin.registerCompiler`. This means that a package can transition from the old `registerSourceHandler` API to `registerCompiler` and Version Solver will properly prevent the `registerCompiler` version from being chosen by older tools that don't know how to handle it.
+
+This wiki page lists the known Isobuild feature "packages" and the first release of Meteor which supports them.
+
+| Name | Release | Description |
+| ---- | ------- | ----------- |
+| `compiler-plugin` | 1.2? | Allows use of `Plugin.registerCompiler`. |
