@@ -5,6 +5,7 @@
 
 ### Documentation
 - [Build machines](https://github.com/meteor/meteor/wiki/Build-Machines)
+- [Build Plugins API](https://github.com/meteor/meteor/wiki/Build-Plugins-API)
 - [CompileStep API for build plugins](https://github.com/meteor/meteor/wiki/CompileStep-API-for-Build-Plugin-Source-Handlers)
 - [File change watcher efficiency](https://github.com/meteor/meteor/wiki/File-Change-Watcher-Efficiency)
 - [Package server API](https://github.com/meteor/meteor/wiki/Meteor-Package-Server-API)
