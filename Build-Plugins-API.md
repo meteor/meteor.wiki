@@ -242,3 +242,22 @@ Right now, Meteor Core ships with the `standard-minifiers` package that can be
 replaced with a custom one. The
 [source](https://github.com/meteor/meteor/tree/devel/packages/standard-minifiers)
 of the package is a good example how to build your own minification plugin.
+
+
+## Caching
+
+Since the API allows build plugins to process multiple files at once, we encourage package authors to implement at least some in-memory caching for their plugins. Using the `getSourceHash` function for linters and compilers will allow quick incremental recompilations if the file is not reprocessed even when the contents didn't change.
+
+For the fast rebuilds between the Isobuild process runs, plugins can implement on-disk caching. If a plugin implements the `setDiskCacheDirectory` method, it will be called from time to time with a new path on disk where the plugin can write its offline cache. The folder is correctly reset when the plugin is rebuilt or cache should be invalidated for any reason (for example, picked package versions set has changed).
+
+### Caching-Compiler
+
+There is a core package called `caching-compiler` that implements most of the common logic of keeping both in-memory and on-disk caches. The easiest way to implement caching correctly is to subclass the `CachingCompiler` class from this package in your build plugin. To get this class in your plugin namespace, add a dependency to the plugin definition:
+
+```javascript
+Package.registerBuildPlugin({
+  name: "compileGG",
+  use: [ 'caching-compiler@1.0.0' ],
+  sources: [ 'plugin/compile-gg.js' ]
+});
+```
