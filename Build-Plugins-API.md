@@ -75,16 +75,97 @@ MyLinter.prototype.processFilesForPackage = function (files, options) {
 
   files.forEach(function (file) {
     // lint the file
-    ...
+    var lint = lintFile(file.getContentsAsString());
+    if (lint) {
+      // if there are linting errors, output them
+      file.error({
+        message: lint.text,
+        column: lint.column,
+        line: lint.line
+      });
+    }
   });
 }
 ```
 
+The globals are passed in the options object so that the linters can omit the
+warnings about the package imports that look like global variables.
+
 Each file in the list is an object that has all the methods provided by all
 build plugins, described above.
 
+See an example of a linting plugin implemented in Core: [jshint](https://github.com/meteor/meteor/tree/devel/packages/jshint).
+
 
 ## Compilers
-XXX
+
+Compilers are programs that take the source files and output JavaScript or
+CSS. They also can output parts of HTML that is added to the `<head>` tag and
+static assets. Examples for the compiler plugins are: CoffeeScript, Babel.js,
+JSX compilers, Jade templating compiler and others.
+
+To register a compiler plugin in your package, you need to do the following in
+your `package.js` file:
+- depend on the `isobuild:compiler-plugin@1.0.0` package
+- register a build plugin: `Package.registerBuildPlugin({name, sources, ... });`
+  (see [docs](http://docs.meteor.com/#/full/Package-registerBuildPlugin))
+
+In your build plugin source, register a Compiler Plugin: similar to other types
+of build plugins, provide the details, extensions and filenames and a factory
+function that returns an instance of the compiler. Ex.:
+
+```javascript
+Plugin.registerCompiler({
+  extensions: ["jade", "tpl.jade"],
+  filenames: []
+}, function () {
+  var compiler  = new JadeCompiler();
+  return JadeCompiler;
+});
+```
+
+The compiler class must implement the `processFilesForTarget` method that is
+given the source files for a target (server or client part of the package/app).
+
+```javascript
+function JadeCompiler() {}
+JadeCompiler.prototype.processFilesForTarget = function (files) {
+  files.forEach(function (file) {
+    // process and add the output
+    var output = compileJade(file.getContentsAsString());
+    file.addJavaScript({ data: output, path: file.getPathInPackage() + '.js' });
+  });
+};
+```
+
+Besides the common methods available on the input files' class, the following
+methods are available:
+
+ - `getExtension` - Returns the extension that matched the compiler plugin. The
+   longest prefix is preferred.
+ - `getDeclaredExports` - Returns a list of symbols declared as exports in this
+   target. The result of `api.export('symbol')` calls in target's control file
+   such as package.js.
+ - `getDisplayPath` Returns a relative path that can be used to form error
+ messages or other display properties. Can be used as an input to a source map.
+ - `addStlyesheet` - Web targets only. Add a stylesheet to the document. Not
+   available for linter build plugins.
+ - `addJavaScript` - Add JavaScript code. The code added will only see the
+   namespaces imported by this package as runtime dependencies using
+   ['api.use'](#PackageAPI-use). If the file being compiled was added with the
+   bare flag, the resulting JavaScript won't be wrapped in a closure.
+ - `addAsset` - Add a file to serve as-is to the browser or to include on the
+   browser, depending on the target. On the web, it will be served at the exact
+   path requested. For server targets, it can be retrieved using
+   `Assets.getText` or `Assets.getBinary`.
+ - `addHtml` - Works in web targets only. Add markup to the `head` or `body`
+   section of the document.
+
+Meteor implements a couple of compilers as Core packages, good examples would be
+the
+[Blaze templating](https://github.com/meteor/meteor/tree/devel/packages/templating)
+package and the
+[EcmaScript](https://github.com/meteor/meteor/tree/devel/packages/ecmascript)
+package (compiles ES6/7 to JavaScript that can run in the browsers).
+
 ## Minifiers
-XXX
