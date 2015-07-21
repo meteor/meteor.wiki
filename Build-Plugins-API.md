@@ -120,7 +120,7 @@ Plugin.registerCompiler({
   filenames: []
 }, function () {
   var compiler  = new JadeCompiler();
-  return JadeCompiler;
+  return compiler;
 });
 ```
 
@@ -169,3 +169,76 @@ package and the
 package (compiles ES6/7 to JavaScript that can run in the browsers).
 
 ## Minifiers
+
+Minifiers run last after the sources has been compiled and JavaScript code has
+been linked. Minifiers are only ran for the client programs (`web.browser` and
+`web.cordova`).
+
+There are two types of minifiers one can add: a minifier processing JavaScript
+(registered extensions: `['js']`) and a minifier processing CSS (extensions:
+`['css']`).
+
+To register a minifier plugin in your package, add the following in your
+`package.js` file:
+- depend on `isobuild:minifier-plugin@1.0.0` package
+- register a build plugin: `Package.registerBuildPlugin({name, sources, ... });`
+  (see [docs](http://docs.meteor.com/#/full/Package-registerBuildPlugin))
+
+In your build plugin source, register a Minifier Plugin. Similar to Linter and
+Compiler plugin, specify the interested extensions (`css` or `js`). The factory
+function returns an instance of the minifier class.
+
+```javascript
+Plugin.registerMinifier({
+  extensions: ["js"],
+  filenames: []
+}, function () {
+  var minifier  = new UglifyJsMinifier();
+  return minifier;
+});
+```
+
+The minifier class must implement the method `processFilesForBundle`. The first
+argument is a list of processed files and the options object specifies if the
+minifier is ran in production mode or development mode.
+
+```javascript
+function UglifyJsMinifier() {}
+UglifyJsMinifier.prototype.processFileForBundle = function (files, options) {
+var minifyMode = options.minifiyMode;
+  if (minifyMode === 'development') {
+    // don't minify in development
+    files.forEach(function (file) {
+      file.addJavaScript({
+        data: file.getContentsAsBuffer(),
+        sourceMap: file.getSourceMap(),
+        path: file.getPathInBundle()
+      });
+    });
+
+    return;
+  }
+
+  // in production mode minifiy:
+  files.forEach(function (file) {
+    file.addJavaScript({
+      data: uglifyjs.minify(file.getContentsAsBuffer()),
+      path: file.getPathInBundle()
+    });
+  });
+}
+```
+
+In this example, we re-add the same files in the development mode to avoid
+unnecessary work and then we minify the files in production mode.
+
+Besides the common input files' methods, these methods are available:
+- getPathInBundle - returns a path of the processed file in the bundle.
+- getSourceMap - returns the source-map for the processed file if there is such.
+- addJavaScript - same as compilers
+- addStylesheet - same as compilers
+
+Right now, Meteor Core ships with the `standard-minifiers` package that can be
+replaced with a custom one. The
+[source](https://github.com/meteor/meteor/tree/devel/packages/standard-minifiers)
+of the package is a good example how to build your own minification plugin.
