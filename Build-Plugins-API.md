@@ -252,7 +252,7 @@ For the fast rebuilds between the Isobuild process runs, plugins can implement o
 
 ### Caching-Compiler
 
-There is a core package called `caching-compiler` that implements most of the common logic of keeping both in-memory and on-disk caches. The easiest way to implement caching correctly is to subclass the `CachingCompiler` class from this package in your build plugin. To get this class in your plugin namespace, add a dependency to the plugin definition:
+There is a core package called `caching-compiler` that implements most of the common logic of keeping both in-memory and on-disk caches. The easiest way to implement caching correctly is to subclass the `CachingCompiler` or `MultiFileCachingCompiler` class from this package in your build plugin. `CachingCompiler` is for compilers that consider each file completely independently; `MultiFileCachingCompiler` is for compilers that allow files to reference each other. To get this class in your plugin namespace, add a dependency to the plugin definition:
 
 ```javascript
 Package.registerBuildPlugin({
