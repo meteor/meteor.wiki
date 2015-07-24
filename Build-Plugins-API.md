@@ -269,7 +269,7 @@ Since the build plugins run as part of the Meteor tool, they follow the same fil
 
 So whenever you get a path in your build plugin implementation, via `getPathInPackage` or in an argument of the `setDiskCacheDirectory` method, the path will be a Unix path.
 
-Now, on running on Windows, the usual node modules `fs` and `path` expect to get a DOS path. To assist you to write correct code, the `Plugin` symbol provides its own versions of `fs` and `path` that you can use instead (note that all methods on `fs` are fiberized).
+Now, on running on Windows, the usual node modules `fs` and `path` expect to get a DOS path. To assist you to write correct code, the `Plugin` symbol provides its own versions of `fs` and `path` that you can use instead (note that all methods on `fs` are fiberized and sync versions prefer using Fibers rather than freezing the whole event loop).
 
 Also `Plugin` provides helper functions `convertToStandardPath` and `convertToOSPath` to convert to a Unix path or to the path expected by the node libraries regardless of the path origin.
 
@@ -284,7 +284,7 @@ var filepath = path.join('/C/Program Files', 'Program/file.txt');
 
 console.log(filepath); // prints "/C/Program Files/Program/file.txt"
 
-fs.writeFile(filepath, "Hello."); // writes to C:\Program Files\Program\file.txt
+fs.writeFileSync(filepath, "Hello."); // writes to C:\Program Files\Program\file.txt
 
 console.log(Plugin.convertToOsPath(filepath)); // prints "C:\Program Files\Program\file.txt"
 ```
