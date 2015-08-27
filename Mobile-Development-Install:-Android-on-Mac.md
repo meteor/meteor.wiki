@@ -9,9 +9,39 @@
 
 Starting with Meteor 1.2, the bundled Android tools have been removed and a system-wide install of the Android SDK is now required. This should make it easier to keep the development toolchain up to date and helps avoid some difficult to diagnose failures. The `meteor install-sdk` command no longer attempts to download and install the Android tools for you (it has been deprecated and just points you to these instructions).
 
+<a name="jdk"></a>
 ## Installing the JDK
 
-You will need a Java Development Kit (JDK) installed. See [instructions below](#jdk) if you don't have one installed already.
+1. Open the [Oracle Java website](http://www.oracle.com/technetwork/java/javase/downloads/index.html), and select the Java Platform (JDK)
+
+  <img alt="Select JDK" src="images/screenflows/mac-install-jdk/1-pick-jdk.png" height=377 />
+
+2. Agree to the license terms and select the Mac OS X image file (`jdk-8u45-macosx-x64.dmg`)
+
+  <img alt="Download JDK" src="images/screenflows/mac-install-jdk/2-download-jdk.png" height=377 />
+
+3. Open the downloaded disk image.
+
+  <img alt="Open disk image" src="images/screenflows/mac-install-jdk/3-open-dmg.png" height=364 />
+
+4. Launch the Java package installer.
+
+  <img alt="Launch installer" src="images/screenflows/mac-install-jdk/4-open-pkg.png" height=379 />
+
+5. Click "Continue" then "Install".
+
+  <img alt="Click Continue" src="images/screenflows/mac-install-jdk/5-continue.png" height=414 />
+
+
+  <img alt="Click Install" src="images/screenflows/mac-install-jdk/6-install.png" height=414 />
+
+6. Type your password and press enter.
+
+  <img alt="Enter your password" src="images/screenflows/mac-install-jdk/7-password.png" height=347 />
+
+7. Finish the installation by clicking Close.
+
+  <img alt="Enter your password" src="images/screenflows/mac-install-jdk/8-close.png" height=414 />
 
 ## Installing Android Studio and completing the setup wizard
 
