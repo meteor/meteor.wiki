@@ -45,13 +45,30 @@ Starting with Meteor 1.2, the bundled Android tools have been removed and a syst
 
 ## Installing Android Studio and completing the setup wizard
 
-The easiest way to install the Android SDK is by installing [Android Studio](http://developer.android.com/sdk/installing/index.html?pkg=studio), which offers a setup wizard on first launch that install the SDK and any necessary SDK tools for you, and sets up a default virtual device (it also installs HAXM emulator acceleration). After downloading Android Studio, launch the app and go through the steps in the wizard to set up your Android development environment.
+The easiest way to install the Android SDK is by installing [Android Studio](http://developer.android.com/sdk/installing/index.html?pkg=studio), which offers a setup wizard on first launch that install the SDK and any necessary SDK tools for you, and sets up a default virtual device (it also installs HAXM emulator acceleration).
+
+<img alt="Install Android Studio" src="images/screenflows/mac-install-android-studio/android-studio-install.png" height=300 />
+
+After installing Android Studio, launch the app and go through the steps in the wizard to set up your Android development environment.
+
+<img alt="Android Studio Setup Wizard" src="images/screenflows/mac-install-android-studio/android-studio-setup-wizard.png" height=300 />
 
 ## Installing Android SDK Platform API 22
 
 Unfortunately, the Android Studio setup wizard only downloads the most recent SDK Platform (API 23), while Cordova requires API 22. That means you'll have to install the Android SDK Platform API 22 manually:
 * You can launch the SDK Manager from within Android Studio (see [here](http://developer.android.com/tools/help/sdk-manager.html)).
-* There might be other downloads selected. You don't need these, so click 'Deselect All' to deselect these. Open the 'Android 5.1.1 (API 22)' folder and select 'SDK Platform'. Then click the 'Install' button to start the installation and wait for it to complete. You can quit Android Studio after this is done.
+
+<img alt="Configure" src="images/screenflows/mac-install-android-studio/android-studio-configure.png" height=300 />
+
+<img alt="Launch SDK Manager" src="images/screenflows/mac-install-android-studio/android-studio-launch-sdk-manager.png" height=300 />
+
+* There might be other downloads selected. You don't need these, so click 'Deselect All' to deselect these. Open the 'Android 5.1.1 (API 22)' folder and select 'SDK Platform'. Then click the 'Install' button.
+
+<img alt="SDK Platform select" src="images/screenflows/mac-install-android-studio/android-sdk-platform-22-select.png" height=300 />
+
+You'll have to accept the license before you can start the installation. Then wait for it to complete. You can quit Android Studio after this is done.
+
+<img alt="SDK Platform accept license" src="images/screenflows/mac-install-android-studio/android-sdk-platform-22--accept-license.png" height=300 />
 
 ## Optionally: Setting ANDROID_HOME and adding the tools directories to your PATH
 
