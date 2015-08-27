@@ -43,11 +43,3 @@ Proceed to the next step once Xcode is installed. You will see the status in the
 4. Once Xcode has completed its installation and you see a "Welcome to Xcode" screen, you may quit Xcode.
 
   ![Quit Xcode](images/screenflows/agree-xcode/4-quit-xcode.png)
-
-
-
-## Confirm installation
-
-To confirm your installation, run ```meteor install-sdk ios``` on the command line.
-
-![Run meteor install-sdk ios](images/screenflows/mac-terminal-run-install-sdk-ios.png)
