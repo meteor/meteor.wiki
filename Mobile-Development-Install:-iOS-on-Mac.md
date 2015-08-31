@@ -1,4 +1,4 @@
-In order to target iOS from a Mac, you will need Xcode.
+In order to build iOS apps on a Mac, you will need to have Xcode installed.
 
 ## Key steps:
 
