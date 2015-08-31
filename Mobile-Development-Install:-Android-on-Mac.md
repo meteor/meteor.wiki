@@ -9,6 +9,12 @@
 
 Starting with Meteor 1.2, the bundled Android tools have been removed and a system-wide install of the Android SDK is now required. This should make it easier to keep the development toolchain up to date and helps avoid some difficult to diagnose failures. The `meteor install-sdk` command no longer attempts to download and install the Android tools for you (it has been deprecated and just points you to these instructions).
 
+### Android Studio
+
+The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device. 
+
+There is no need to use Android Studio if you prefer a stand-alone install however. Just make sure you install the most recent versions of the Android SDK Tools, SDK Platform API 22, and set up a virtual device.
+
 <a name="jdk"></a>
 ## Installing the JDK
 
@@ -44,8 +50,6 @@ Starting with Meteor 1.2, the bundled Android tools have been removed and a syst
   <img alt="Enter your password" src="images/screenflows/mac-install-jdk/8-close.png" height=414 />
 
 ## Installing Android Studio and completing the setup wizard
-
-The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device.
 
 1. Open the [Android Studio website](http://developer.android.com/sdk/index.html), and click on the 'Download Android Studio for Mac' button.
 
