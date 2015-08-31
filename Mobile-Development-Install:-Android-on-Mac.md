@@ -45,7 +45,7 @@ Starting with Meteor 1.2, the bundled Android tools have been removed and a syst
 
 ## Installing Android Studio and completing the setup wizard
 
-The easiest way to install the Android SDK and tools is by installing Android Studio.
+The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device.
 
 1. Open the [Android Studio website](http://developer.android.com/sdk/index.html), and click on the 'Download Android Studio for Mac' button.
 
