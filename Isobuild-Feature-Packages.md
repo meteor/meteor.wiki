@@ -4,9 +4,9 @@ This wiki page lists the known Isobuild feature "packages" sorted by the first r
 
 ### Introduced in Meteor 1.2
 
-- `compiler-plugin@1.0.0` Allows use of `Plugin.registerCompiler`.
-- `linter-plugin@1.0.0` Allows use of `Plugin.registerLinter`.
-- `minifier-plugin@1.0.0` Allows use of `Plugin.registerMinifier`.
-- `isopack-2@1.0.0` This package is published only in `isopack-2` format and won't work in versions
+- `compiler-plugin@1.0.0`: Allows use of `Plugin.registerCompiler`.
+- `linter-plugin@1.0.0`: Allows use of `Plugin.registerLinter`.
+- `minifier-plugin@1.0.0`: Allows use of `Plugin.registerMinifier`.
+- `isopack-2@1.0.0`: This package is published only in `isopack-2` format and won't work in versions
 of Meteor that don't support that format.
-- `prod-only@1.0.0` Allows use of the `prodOnly` flag in `Package.describe`.
+- `prod-only@1.0.0`: Allows use of the `prodOnly` flag in `Package.describe`.
