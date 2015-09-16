@@ -13,6 +13,7 @@
 - [Tracker manual](https://github.com/meteor/meteor/wiki/Tracker-Manual)
 
 ### Guides
+- [Breaking changes in Meteor 1.2](https://github.com/meteor/meteor/wiki/Breaking-changes-in-Meteor-1.2)
 - [Accessing Meteor provided build machines from Windows](https://github.com/meteor/meteor/wiki/Accessing-Meteor-provided-build-machines-from-Windows)
 - Submitting your app to the [Play Store](https://github.com/meteor/meteor/wiki/How-to-submit-your-Android-app-to-Play-Store) or [App Store](https://github.com/meteor/meteor/wiki/How-to-submit-your-iOS-app-to-App-Store)
 - [Meteor on Windows alternate installation](https://github.com/meteor/meteor/wiki/Meteor-on-Windows:-Alternate-installation)
