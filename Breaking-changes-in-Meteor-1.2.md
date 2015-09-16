@@ -1,6 +1,6 @@
-We've tried to make upgrading your app or package as painless as possible, but in some cases, you will have to make small modifications to your code to get it to run in Meteor 1.2.  This document outlines the breaking changes and potential compatibility issues in Meteor 1.2.
+We've tried to make upgrading your app or package as painless as possible, but in some cases, you will have to make small modifications to your Meteor 1.1 code to get it to run in Meteor 1.2.  This document outlines the breaking changes and potential compatibility issues in Meteor 1.2.
 
-This document is meant to be as short as possible so that you can read it all. If you want to learn about all of the new features in Meteor 1.2, read here: XXX to be posted
+This document is meant to be as short as possible so that you can read it all. If you want to learn about all of the new features in Meteor 1.2, read here: XXX to be posted later
 
 ## Build tool and package improvements
 
