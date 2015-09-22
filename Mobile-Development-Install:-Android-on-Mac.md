@@ -1,9 +1,9 @@
 ## Key steps
 
-* Install Java Development Kit (JDK)
-* Install Android Studio and complete the setup wizard
-* Install Android SDK Platform API 22
-* Optionally: Set `ANDROID_HOME` and add the tools directories to your `PATH`
+* [Install Java Development Kit (JDK)](#jdk)
+* [Install Android Studio and complete the setup wizard](#android-studio)
+* [Install Android SDK Platform API 22](#android-sdk-platform)
+* [Optionally: Set `ANDROID_HOME` and add the tools directories to your `PATH`](#set-env)
 
 ### Changes from previous versions
 
@@ -11,7 +11,7 @@ Starting with Meteor 1.2, the bundled Android tools have been removed and a syst
 
 ### Android Studio
 
-The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device. 
+The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device (see [below for more detailed instructions]((#android-studio))). 
 
 There is no need to use Android Studio if you prefer a stand-alone install however. Just make sure you install the most recent versions of the Android SDK Tools, SDK Platform API 22, and set up a virtual device.
 
@@ -49,6 +49,7 @@ There is no need to use Android Studio if you prefer a stand-alone install howev
 
   <img alt="Enter your password" src="images/screenflows/mac-install-jdk/8-close.png" height=414 />
 
+<a name="android-studio"></a>
 ## Installing Android Studio and completing the setup wizard
 
 1. Open the [Android Studio website](http://developer.android.com/sdk/index.html), and click on the 'Download Android Studio for Mac' button.
@@ -61,6 +62,7 @@ There is no need to use Android Studio if you prefer a stand-alone install howev
 
 4. Launch the Android Studio app. Select a standard installation and wait while the setup wizard downloads and installs the components that are needed for a working Android development environment.
 
+<a name="android-sdk-platform"></a>
 ## Installing Android SDK Platform API 22
 
 Unfortunately, the Android Studio setup wizard only downloads the most recent SDK Platform (API 23), while Cordova requires API 22. That means you'll have to install the Android SDK Platform API 22 manually.
@@ -81,6 +83,7 @@ Unfortunately, the Android Studio setup wizard only downloads the most recent SD
 
   <img alt="SDK Platform accept license" src="images/screenflows/mac-install-android-studio/android-sdk-platform-22--accept-license.png" height=500 />
 
+<a name="set-env"></a>
 ## Optionally: Setting ANDROID_HOME and adding the tools directories to your PATH
 
 Cordova will detect the Android SDK installed in various standard locations automatically, including the default directory Android Studio uses. So this step is not strictly required, although it is recommended if you plan on running the Android tools yourself from the command line.
