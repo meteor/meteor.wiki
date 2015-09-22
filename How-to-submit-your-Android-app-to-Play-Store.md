@@ -1,8 +1,4 @@
-In order to build your app for Android, you will need to have run
-```sh
-meteor install-sdk android
-```
-and have a file called `mobile-config.js` in the root directory of your app, with at least the following contents:
+In order to build your app for Android, you will need to have a file called `mobile-config.js` in the root directory of your app, with at least the following contents:
 ```js
 App.info({
   name: 'MyApp',
