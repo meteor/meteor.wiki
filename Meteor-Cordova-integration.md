@@ -1,4 +1,4 @@
-You can now build Meteor apps for iOS and Android!
+You can build Meteor apps for iOS and Android using the Cordova integration.
 
 ## Installation
 
