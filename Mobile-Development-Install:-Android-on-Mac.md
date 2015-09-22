@@ -1,7 +1,7 @@
 ## Key steps
 
 * [Install Java Development Kit (JDK)](#jdk)
-* [Install Android Studio and complete the setup wizard](#android-studio)
+* [Install Android Studio and complete the setup wizard](#installing-android-studio-and-completing-the-setup-wizard)
 * [Install Android SDK Platform API 22](#android-sdk-platform)
 * [Optionally: Set `ANDROID_HOME` and add the tools directories to your `PATH`](#set-env)
 
@@ -11,7 +11,7 @@ Starting with Meteor 1.2, the bundled Android tools have been removed and a syst
 
 ### Android Studio
 
-The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device (see [below for more detailed instructions](#android-studio)). 
+The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device (see [below for more detailed instructions](#installing-android-studio-and-completing-the-setup-wizard)). 
 
 There is no need to use Android Studio if you prefer a stand-alone install however. Just make sure you install the most recent versions of the Android SDK Tools, SDK Platform API 22, and set up a virtual device.
 
@@ -49,7 +49,6 @@ There is no need to use Android Studio if you prefer a stand-alone install howev
 
   <img alt="Enter your password" src="images/screenflows/mac-install-jdk/8-close.png" height=414 />
 
-<a name="android-studio"></a>
 ## Installing Android Studio and completing the setup wizard
 
 1. Open the [Android Studio website](http://developer.android.com/sdk/index.html), and click on the 'Download Android Studio for Mac' button.
