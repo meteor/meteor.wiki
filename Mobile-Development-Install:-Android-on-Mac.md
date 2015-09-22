@@ -1,10 +1,3 @@
-## Key steps
-
-* [Install Java Development Kit (JDK)](#jdk)
-* [Install Android Studio and complete the setup wizard](#installing-android-studio-and-completing-the-setup-wizard)
-* [Install Android SDK Platform API 22](#android-sdk-platform)
-* [Optionally: Set `ANDROID_HOME` and add the tools directories to your `PATH`](#set-env)
-
 ### Changes from previous versions
 
 Starting with Meteor 1.2, the bundled Android tools have been removed and a system-wide install of the Android SDK is now required. This should make it easier to keep the development toolchain up to date and helps avoid some difficult to diagnose failures. The `meteor install-sdk` command no longer attempts to download and install the Android tools for you (it has been deprecated and just points you to these instructions).
@@ -14,6 +7,13 @@ Starting with Meteor 1.2, the bundled Android tools have been removed and a syst
 The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device (see [below for more detailed instructions](#installing-android-studio-and-completing-the-setup-wizard)). 
 
 There is no need to use Android Studio if you prefer a stand-alone install however. Just make sure you install the most recent versions of the Android SDK Tools, SDK Platform API 22, and set up a virtual device.
+
+## Key steps
+
+* [Install Java Development Kit (JDK)](#jdk)
+* [Install Android Studio and complete the setup wizard](#installing-android-studio-and-completing-the-setup-wizard)
+* [Install Android SDK Platform API 22](#android-sdk-platform)
+* [Optionally: Set `ANDROID_HOME` and add the tools directories to your `PATH`](#set-env)
 
 <a name="jdk"></a>
 ## Installing the JDK
