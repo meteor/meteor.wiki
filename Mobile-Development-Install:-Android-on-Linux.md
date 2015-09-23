@@ -4,7 +4,7 @@ Starting with Meteor 1.2, the bundled Android tools have been removed and a syst
 
 ### Android Studio
 
-The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device (see [below for more detailed instructions](#installing-android-studio-and-completing-the-setup-wizard)).
+The easiest way to get a working Android development environment is by installing [Android Studio](http://developer.android.com/sdk/index.html), which offers a setup wizard on first launch that installs the Android SDK Tools for you, and sets up a default virtual device (see below for more detailed instructions).
 
 There is no need to use Android Studio if you prefer a stand-alone install however. Just make sure you install the most recent versions of the Android SDK Tools, SDK Platform API 22, and set up a virtual device.
 
