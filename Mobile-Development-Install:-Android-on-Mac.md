@@ -88,4 +88,4 @@ Unfortunately, the Android Studio setup wizard only downloads the most recent SD
 Cordova will detect the Android SDK installed in various standard locations automatically, including the default directory Android Studio uses. So this step is not strictly required, although it is recommended if you plan on running the Android tools yourself from the command line.
 
 * Set the `ANDROID_HOME` environment variable to the location of the Android SDK. If you've used the Android Studio setup wizard, it should be installed in `~/Library/Android/sdk` by default.
-* Add `ANDROID_HOME/tools`, and `ANDROID_HOME/platform-tools` to your PATH.
+* Add `$ANDROID_HOME/tools`, and `$ANDROID_HOME/platform-tools` to your PATH.
