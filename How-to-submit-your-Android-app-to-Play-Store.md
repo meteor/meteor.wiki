@@ -34,7 +34,7 @@ Now, you can sign your app:
 cd ~/build-output-directory/android/
 jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 unaligned.apk your-app-name
 
-~/.meteor/android_bundle/android-sdk/build-tools/20.0.0/zipalign 4 \
+$ANDROID_HOME/build-tools/23.0.0/zipalign 4 \
     unaligned.apk production.apk
 ```
 
