@@ -98,11 +98,11 @@ Any functionality which relies on a Cordova plugin should wrap code in a `Meteor
 ```js
 Meteor.startup(function () {
     // The correct way
-    navigator.geolocation.getCurrentPosition(success));
+    navigator.geolocation.getCurrentPosition(success);
 });
 
 // Will not work
-navigator.geolocation.getCurrentPosition(success));
+navigator.geolocation.getCurrentPosition(success);
 ```
 
 ## Using Meteor packages with mobile functionality
