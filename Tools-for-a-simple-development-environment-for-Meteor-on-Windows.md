@@ -2,7 +2,7 @@ While working on the Windows port of Meteor, we came across a few simple tools t
 
 ## ConEmu
 
-<https://code.google.com/p/conemu-maximus5/>
+<https://conemu.github.io/>
 
 ![Screenshot of ConEmu with PowerShell](http://i.imgur.com/Nfvdweu.png)
 
